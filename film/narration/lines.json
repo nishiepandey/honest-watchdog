@@ -1,0 +1,204 @@
+{
+ "_doc": "Single source of narration text for Honest Watchdog. make_ssml.py renders SSML from this file; make_srt.py and compose_hw.py read it for captions and placement. 'at' = planned start (s) on the film timeline for the chosen opening; after capture, compose_hw.py --timings film/narration/timings.json overrides it with measured scene timings. {SLOT} markers must be filled from evidence (film/facts.json, each value citing its evidence path) before synthesis; polly.sh refuses unfilled slots. Never type a number by hand.",
+ "version": 1,
+ "opening_in_use": "A",
+ "lines": [
+  {
+   "id": "OA1",
+   "section": "S0",
+   "opening": "A",
+   "at": 0.8,
+   "text": "This controller's heartbeat says it's alive."
+  },
+  {
+   "id": "OA2",
+   "section": "S0",
+   "opening": "A",
+   "at": 3.7,
+   "text": "Its work stopped. The watchdog is fed on a timer, so it never notices."
+  },
+  {
+   "id": "OB1",
+   "section": "S0",
+   "opening": "B",
+   "at": 1.0,
+   "text": "This computer just reset itself. On purpose."
+  },
+  {
+   "id": "OB2",
+   "section": "S0",
+   "opening": "B",
+   "at": 6.0,
+   "text": "And when it came back, it told us why."
+  },
+  {
+   "id": "L1",
+   "section": "S1",
+   "at": 12.8,
+   "text": "A hardware watchdog resets a computer unless software keeps kicking it."
+  },
+  {
+   "id": "L2",
+   "section": "S1",
+   "at": 18.4,
+   "text": "Most systems kick it on a timer. That only proves the kicking thread still runs."
+  },
+  {
+   "id": "L3",
+   "section": "S1",
+   "at": 24.9,
+   "text": "In a 2013 US court case over a car's throttle software, expert testimony criticised its watchdog design.",
+   "source": "Bookout v. Toyota Motor Corp., Oklahoma County District Court, 2013; expert testimony of Michael Barr (slides: safetyresearch.net/Library/BarrSlides_FINAL_SCRUBBED.pdf). Wording deliberately limited to 'criticised its watchdog design' (review/ADVERSARIAL-FINALISTS-S2.md:65). No company named in VO."
+  },
+  {
+   "id": "N1",
+   "section": "S2",
+   "at": 34.85,
+   "text": "Here is that timer pattern, running on QNX."
+  },
+  {
+   "id": "N2",
+   "section": "S2",
+   "at": 38.75,
+   "text": "Each task has a heartbeat thread that says alive."
+  },
+  {
+   "id": "N3",
+   "section": "S2",
+   "at": 42.55,
+   "text": "We deadlock the demo controller's main loop.",
+   "anchor": "event:fault_hang_naive+0.3"
+  },
+  {
+   "id": "N4",
+   "section": "S2",
+   "at": 45.75,
+   "text": "Its heartbeat keeps saying alive."
+  },
+  {
+   "id": "N5",
+   "section": "S2",
+   "at": 48.6,
+   "text": "Our monitor can see it. But this watchdog is fed on a timer, so the hardware never notices."
+  },
+  {
+   "id": "H1",
+   "section": "S3",
+   "at": 59.8,
+   "text": "Honest Watchdog feeds the hardware only when every task proves progress: a counter that must keep moving."
+  },
+  {
+   "id": "H2",
+   "section": "S3",
+   "at": 67.9,
+   "text": "Same fault.",
+   "anchor": "event:fault_hang_honest-1.0"
+  },
+  {
+   "id": "H3",
+   "section": "S3",
+   "at": 70.0,
+   "text": "The counter stops. The supervisor names the task and restarts it.",
+   "anchor": "event:detect_honest+0.3"
+  },
+  {
+   "id": "H4",
+   "section": "S3",
+   "at": 76.5,
+   "text": "Service is back. The hardware never had to act.",
+   "anchor": "event:healthy_honest+5.0"
+  },
+  {
+   "id": "E1",
+   "section": "S4",
+   "at": 83.8,
+   "text": "Now a fault a restart can't fix: the controller crashes every time it starts."
+  },
+  {
+   "id": "E2",
+   "section": "S4",
+   "at": 90.3,
+   "text": "After three tries, the supervisor writes down why, and stops feeding the dog.",
+   "anchor": "ends before event:qemu_reset (spoken over the 1.3 s restart burst and the withhold)"
+  },
+  {
+   "id": "E3",
+   "section": "S4",
+   "at": 96.3,
+   "text": "The emulated Intel watchdog chip resets the whole machine.",
+   "anchor": "event:qemu_reset+0.6"
+  },
+  {
+   "id": "E4",
+   "section": "S4",
+   "at": 100.6,
+   "text": "On the way back up, it reports the reason.",
+   "anchor": "event:boot_cause+0.3"
+  },
+  {
+   "id": "E5",
+   "section": "S4",
+   "at": 105.3,
+   "text": "Kill the supervisor, or starve the processor with a highest-priority runaway, and the kicks stop on their own."
+  },
+  {
+   "id": "Q1",
+   "section": "S5",
+   "at": 115.6,
+   "text": "QNX makes this practical."
+  },
+  {
+   "id": "Q2",
+   "section": "S5",
+   "at": 118.45,
+   "text": "The driver and the supervisor are ordinary user-space processes, not kernel code."
+  },
+  {
+   "id": "Q3",
+   "section": "S5",
+   "at": 124.45,
+   "text": "Tasks report progress with pulses."
+  },
+  {
+   "id": "Q4",
+   "section": "S5",
+   "at": 127.3,
+   "text": "If a task dies, the kernel sends the supervisor a disconnect pulse, at once."
+  },
+  {
+   "id": "Q5",
+   "section": "S5",
+   "at": 132.85,
+   "text": "Priorities let the supervisor preempt a task stuck in a loop.",
+   "note": "Primary: over CAP-07S (hwfault spin ctrl -> DETECT/RESTART while a FIFO-20 loop spins). Needs the spin take to succeed on target; else use Q5p over the pidin capture."
+  },
+  {
+   "id": "Q5p",
+   "section": "S5",
+   "alt_of": "Q5",
+   "at": 133.2,
+   "text": "And priorities keep the supervisor above the work it watches."
+  },
+  {
+   "id": "R1",
+   "section": "S6",
+   "at": 137.7,
+   "text": "Across {N_RUNS} injected hangs, the supervisor caught the stall in a median of {DETECT_MS_P50} milliseconds."
+  },
+  {
+   "id": "R2",
+   "section": "S6",
+   "at": 145.3,
+   "text": "This is QNX 8.0 on QEMU. The watchdog chip is emulated, not a physical board."
+  },
+  {
+   "id": "X1",
+   "section": "S7",
+   "at": 154.4,
+   "text": "Only real progress feeds the dog."
+  }
+ ],
+ "_anchors": "'anchor' = where the line must sit relative to a real event in the take (film time of the event from compose_hw.py --print-events). Planned 'at' assumes the provisional events in film/score/cues.json.",
+ "alternates_in_use": [],
+ "_alternates": "Lines with 'alt_of' are fallbacks; list their ids in alternates_in_use to swap them in (e.g. ['Q5p'] if the spin take fails)."
+}

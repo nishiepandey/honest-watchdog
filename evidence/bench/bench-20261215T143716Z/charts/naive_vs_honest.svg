@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="675" fill="#0b0f14"/>
+<text x="48" y="64" fill="#eef3f7" font-size="34" font-weight="700">Same deadlock, two watchdog policies</text>
+<text x="48" y="100" fill="#b4c0cb" font-size="19">ctrl main loop deadlocked; its heartbeat thread keeps reporting ALIVE</text>
+<rect x="950" y="36" width="202" height="40" rx="8" fill="none" stroke="#43e3b4" stroke-width="2"/>
+<text x="1051" y="63" fill="#43e3b4" font-size="19" font-weight="700" text-anchor="middle">LIVE RUN</text>
+<text x="48" y="230" fill="#eef3f7" font-size="22" font-weight="700">NAIVE (timer kicks)</text>
+<rect x="360" y="200" width="723.8" height="50" fill="#ff7b7b" fill-opacity="0.85"/>
+<text x="372" y="233" fill="#0b0f14" font-size="19" font-weight="700">still hung after 30 s · no reset · watchdog still fed</text>
+<text x="48" y="390" fill="#eef3f7" font-size="22" font-weight="700">HONEST (progress kicks)</text>
+<rect x="360" y="360" width="8.1" height="50" fill="#43e3b4"/>
+<text x="382.1" y="393" fill="#eef3f7" font-size="19" font-weight="700">detected + restarted + healthy again: p50 336 ms, max 388 ms (N=20)</text>
+<text x="360.0" y="579" fill="#8795a3" font-size="16" text-anchor="middle">0 s</text>
+<text x="480.6" y="579" fill="#8795a3" font-size="16" text-anchor="middle">5 s</text>
+<text x="601.3" y="579" fill="#8795a3" font-size="16" text-anchor="middle">10 s</text>
+<text x="721.9" y="579" fill="#8795a3" font-size="16" text-anchor="middle">15 s</text>
+<text x="842.5" y="579" fill="#8795a3" font-size="16" text-anchor="middle">20 s</text>
+<text x="963.2" y="579" fill="#8795a3" font-size="16" text-anchor="middle">25 s</text>
+<text x="1083.8" y="579" fill="#8795a3" font-size="16" text-anchor="middle">30 s</text>
+<text x="48" y="651" fill="#8795a3" font-size="15">QNX 8.0 on QEMU x86_64 (KVM, 1 vCPU), emulated Intel 6300ESB · run bench-20261215T143716Z · honest recovery measured on the target clock</text>
+</svg>

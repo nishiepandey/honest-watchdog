@@ -1,0 +1,1 @@
+<speak><prosody rate="95%"><s>This is <sub alias="Q N X eight">QNX 8.0</sub> on <sub alias="Q E M U">QEMU</sub>.</s><break time="250ms"/><s>The watchdog chip is emulated, not a physical board.</s></prosody></speak>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="675" fill="#0b0f14"/>
+<text x="48" y="64" fill="#eef3f7" font-size="34" font-weight="700">Fault → detection, per run</text>
+<text x="48" y="100" fill="#b4c0cb" font-size="19">Supervisor DETECT/EXIT/DISCONNECT minus injected-fault MARK · same target clock (honestwd)</text>
+<rect x="950" y="36" width="202" height="40" rx="8" fill="none" stroke="#43e3b4" stroke-width="2"/>
+<text x="1051" y="63" fill="#43e3b4" font-size="19" font-weight="700" text-anchor="middle">LIVE RUN</text>
+<line x1="140" x2="1140" y1="565.0" y2="565.0" stroke="#1f2a35"/>
+<text x="128" y="571.0" fill="#8795a3" font-size="16" text-anchor="end">0 ms</text>
+<line x1="140" x2="1140" y1="480.0" y2="480.0" stroke="#1f2a35"/>
+<text x="128" y="486.0" fill="#8795a3" font-size="16" text-anchor="end">100 ms</text>
+<line x1="140" x2="1140" y1="395.0" y2="395.0" stroke="#1f2a35"/>
+<text x="128" y="401.0" fill="#8795a3" font-size="16" text-anchor="end">200 ms</text>
+<line x1="140" x2="1140" y1="310.0" y2="310.0" stroke="#1f2a35"/>
+<text x="128" y="316.0" fill="#8795a3" font-size="16" text-anchor="end">300 ms</text>
+<line x1="140" x2="1140" y1="225.0" y2="225.0" stroke="#1f2a35"/>
+<text x="128" y="231.0" fill="#8795a3" font-size="16" text-anchor="end">400 ms</text>
+<line x1="140" x2="1140" y1="140.0" y2="140.0" stroke="#1f2a35"/>
+<text x="128" y="146.0" fill="#8795a3" font-size="16" text-anchor="end">500 ms</text>
+<line x1="140" x2="1140" y1="310.0" y2="310.0" stroke="#ff7b7b" stroke-dasharray="8 6" stroke-width="2"/>
+<text x="148" y="332.0" fill="#ff7b7b" font-size="16">ctrl deadline 300 ms (detection = deadline + ≤100 ms tick)</text>
+<circle cx="265.0" cy="251.4" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="331.7" cy="298.9" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="310.8" cy="293.9" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="290.0" cy="294.7" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="269.2" cy="287.1" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="335.8" cy="289.6" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="315.0" cy="287.9" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="294.2" cy="297.2" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="273.3" cy="288.8" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="340.0" cy="294.7" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="319.2" cy="286.2" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="298.3" cy="295.6" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="277.5" cy="298.1" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="344.2" cy="299.8" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="323.3" cy="303.2" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="302.5" cy="295.6" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="281.7" cy="287.9" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="348.3" cy="296.4" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="327.5" cy="299.8" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<circle cx="306.7" cy="315.1" r="6" fill="#f2b84b" fill-opacity="0.8"/>
+<line x1="213.3" x2="400.0" y1="295.1" y2="295.1" stroke="#eef3f7" stroke-width="3"/>
+<text x="406.7" y="301.1" fill="#eef3f7" font-size="17">p50 318 ms</text>
+<text x="306.7" y="599" fill="#eef3f7" font-size="20" text-anchor="middle" font-weight="700">Deadlock (heartbeat alive)</text>
+<text x="306.7" y="625" fill="#b4c0cb" font-size="17" text-anchor="middle">N=20 · p95 330 · max 369 ms</text>
+<circle cx="598.3" cy="304.1" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="665.0" cy="295.6" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="644.2" cy="292.1" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="623.3" cy="296.4" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="602.5" cy="295.6" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="669.2" cy="298.9" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="648.3" cy="296.4" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="627.5" cy="293.9" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="606.7" cy="298.1" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<circle cx="673.3" cy="295.6" r="6" fill="#c9adff" fill-opacity="0.8"/>
+<line x1="546.7" x2="733.3" y1="296.0" y2="296.0" stroke="#eef3f7" stroke-width="3"/>
+<text x="740.0" y="302.0" fill="#eef3f7" font-size="17">p50 317 ms</text>
+<text x="640.0" y="599" fill="#eef3f7" font-size="20" text-anchor="middle" font-weight="700">Infinite loop</text>
+<text x="640.0" y="625" fill="#b4c0cb" font-size="17" text-anchor="middle">N=10 · p95 320 · max 321 ms</text>
+<circle cx="931.7" cy="468.9" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="998.3" cy="435.8" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="977.5" cy="464.7" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="956.7" cy="465.6" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="935.8" cy="467.2" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="1002.5" cy="461.3" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="981.7" cy="473.2" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="960.8" cy="460.4" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="940.0" cy="465.6" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="1006.7" cy="465.6" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="985.8" cy="426.4" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="965.0" cy="463.9" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="944.2" cy="469.8" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="1010.8" cy="447.7" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="990.0" cy="468.9" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="969.2" cy="426.4" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="948.3" cy="461.3" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="1015.0" cy="392.4" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="994.2" cy="435.8" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<circle cx="973.3" cy="468.1" r="6" fill="#6fb3ff" fill-opacity="0.8"/>
+<line x1="880.0" x2="1066.7" y1="464.3" y2="464.3" stroke="#eef3f7" stroke-width="3"/>
+<text x="1073.3" y="470.3" fill="#eef3f7" font-size="17">p50 119 ms</text>
+<text x="973.3" y="599" fill="#eef3f7" font-size="20" text-anchor="middle" font-weight="700">Crash (SIGSEGV)</text>
+<text x="973.3" y="625" fill="#b4c0cb" font-size="17" text-anchor="middle">N=20 · p95 165 · max 203 ms</text>
+<text x="48" y="651" fill="#8795a3" font-size="15">QNX 8.0 on QEMU x86_64 (KVM, 1 vCPU), emulated Intel 6300ESB · run bench-20261215T143716Z · QEMU timing is not representative of silicon</text>
+</svg>

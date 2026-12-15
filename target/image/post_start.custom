@@ -1,0 +1,6 @@
+# local/snippets/post_start.custom (Honest Watchdog)
+# Start the watchdog stack at the end of boot if it has been deployed to the
+# persistent /data partition. Without /data/hw/autostart.sh this does nothing.
+if [ -x /data/hw/autostart.sh ]; then
+    /data/hw/autostart.sh &
+fi

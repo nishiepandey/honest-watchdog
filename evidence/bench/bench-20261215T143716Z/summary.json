@@ -1,0 +1,153 @@
+{
+ "run_id": "bench-20261215T143716Z",
+ "where": "QNX 8.0 on QEMU x86_64 (KVM, 1 vCPU), emulated Intel 6300ESB",
+ "hang": {
+  "detect_ms": {
+   "n": 20,
+   "min": 294.0,
+   "p50": 317.5,
+   "p95": 330.1,
+   "p99": 361.2,
+   "max": 369.0
+  },
+  "recover_ms": {
+   "n": 20,
+   "min": 314.0,
+   "p50": 336.0,
+   "p95": 349.1,
+   "p99": 380.2,
+   "max": 388.0
+  },
+  "recovered": 20,
+  "runs": 20
+ },
+ "spin": {
+  "detect_ms": {
+   "n": 10,
+   "min": 307.0,
+   "p50": 316.5,
+   "p95": 320.1,
+   "p99": 320.8,
+   "max": 321.0
+  },
+  "recover_ms": {
+   "n": 10,
+   "min": 327.0,
+   "p50": 335.0,
+   "p95": 338.1,
+   "p99": 338.8,
+   "max": 339.0
+  },
+  "recovered": 10,
+  "runs": 10
+ },
+ "crash": {
+  "detect_ms": {
+   "n": 20,
+   "min": 108.0,
+   "p50": 118.5,
+   "p95": 165.0,
+   "p99": 195.4,
+   "max": 203.0
+  },
+  "recover_ms": {
+   "n": 20,
+   "min": 135.0,
+   "p50": 230.0,
+   "p95": 241.3,
+   "p99": 246.7,
+   "max": 248.0
+  },
+  "recovered": 20,
+  "runs": 20
+ },
+ "crashloop": {
+  "reset_ms": {
+   "n": 5,
+   "min": 4105.2,
+   "p50": 4120.4,
+   "p95": 4206.1,
+   "p99": 4207.5,
+   "max": 4207.9
+  },
+  "service_ms": {
+   "n": 5,
+   "min": 1076.7,
+   "p50": 1193.6,
+   "p95": 1514.5,
+   "p99": 1568.1,
+   "max": 1581.5
+  },
+  "ok": 5,
+  "runs": 5,
+  "prev_reset": [
+   "WATCHDOG: ctrl: 3 restarts in 3s, still dying"
+  ]
+ },
+ "runaway": {
+  "reset_ms": {
+   "n": 5,
+   "min": 3031.9,
+   "p50": 3121.1,
+   "p95": 3125.3,
+   "p99": 3126.0,
+   "max": 3126.2
+  },
+  "service_ms": {
+   "n": 5,
+   "min": 1153.8,
+   "p50": 1217.9,
+   "p95": 1655.1,
+   "p99": 1727.4,
+   "max": 1745.5
+  },
+  "ok": 5,
+  "runs": 5,
+  "prev_reset": [
+   "WATCHDOG: no last words (supervisor could not run)"
+  ]
+ },
+ "killsup": {
+  "reset_ms": {
+   "n": 5,
+   "min": 3102.2,
+   "p50": 3117.9,
+   "p95": 3126.0,
+   "p99": 3126.9,
+   "max": 3127.1
+  },
+  "service_ms": {
+   "n": 5,
+   "min": 1126.5,
+   "p50": 1204.8,
+   "p95": 1276.4,
+   "p99": 1288.5,
+   "max": 1291.5
+  },
+  "ok": 5,
+  "runs": 5,
+  "prev_reset": [
+   "WATCHDOG: no last words (supervisor could not run)"
+  ]
+ },
+ "naive": [
+  {
+   "condition": "naive-hang",
+   "ctrl_age_ms": "30163",
+   "ctrl_state": "STALLED",
+   "detect_line": "",
+   "detect_ms": "",
+   "hang_secs": "30",
+   "hw_reset": "False",
+   "kicks_during": "414",
+   "outcome": "hung-undetected",
+   "prev_reset": "",
+   "rc": "",
+   "recover_ms": "",
+   "reset_ms": "",
+   "run": "0",
+   "service_ms": "",
+   "task": "ctrl"
+  }
+ ]
+}

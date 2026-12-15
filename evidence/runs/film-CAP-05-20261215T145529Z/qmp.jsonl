@@ -1,0 +1,3 @@
+{"host_mono": 20712.599, "utc": "2026-12-15T14:55:44.930563Z", "timestamp": {"seconds": 1797346544, "microseconds": 930311}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20712.6058, "utc": "2026-12-15T14:55:44.937397Z", "timestamp": {"seconds": 1797346544, "microseconds": 937172}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20712.6166, "utc": "2026-12-15T14:55:44.948198Z", "timestamp": {"seconds": 1797346544, "microseconds": 947967}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}

@@ -1,0 +1,5 @@
+2026-12-15T14:52:05.474544Z 20493.142970 | [honestwd    151.155] MARK FAULT hang ctrl (from pid 819230)
+2026-12-15T14:52:05.775461Z 20493.443887 | [honestwd    151.509] DETECT ctrl: ctrl made no progress (progress age 359 ms, deadline 300 ms)
+2026-12-15T14:52:05.775698Z 20493.444129 | [honestwd    151.514] RESTART ctrl -> pid 843794 (restart #1)
+2026-12-15T14:52:05.775781Z 20493.444212 | [honestwd    151.516] REGISTER ctrl pid 843794
+2026-12-15T14:52:05.775949Z 20493.444380 | [honestwd    151.531] HEALTHY ctrl (progress 1)

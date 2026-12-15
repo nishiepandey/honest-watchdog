@@ -1,0 +1,4 @@
+out/build/
+out/*.mp4
+tmp_chrome/
+captures/*/browser/

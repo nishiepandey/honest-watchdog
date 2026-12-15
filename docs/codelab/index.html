@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a health-gated hardware watchdog for QNX 8.0 on QEMU</title>
+<meta name="description" content="Codelab: write a QNX 8.0 hardware-watchdog driver and a supervisor that kicks it only for real progress, on QEMU.">
+<style>
+:root { --fg:#1b1f24; --muted:#5b6672; --bg:#ffffff; --soft:#f5f7fa; --line:#dde3ea; --accent:#0f9d6b; --accent2:#0b7a53;
+        --ink:#0b1016; --code:#0f1620; --codefg:#e6edf3; --ok:#e7f6ee; --okb:#13865a; --warn:#fff6e0; --warnb:#a86200; --bad:#fdecea; --badb:#c0392b; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); }
+.hero { background:radial-gradient(1200px 400px at 80% -10%,#1f3b2f 0,transparent 60%),linear-gradient(180deg,#0b1016,#111a24); color:#eef3f7; padding:44px 36px 34px; }
+.hero .eyebrow { color:#7ee0b4; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; }
+.hero h1 { margin:.35em 0 .2em; font-size:2.1rem; line-height:1.2; max-width:900px; }
+.hero .tag { color:#b8c4cf; font-size:1.1rem; margin:0 0 18px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.chip { border:1px solid #2d3a47; background:#141e29; color:#cfd8e1; border-radius:999px; padding:3px 12px; font-size:.85rem; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; }
+.btn { display:inline-block; background:var(--accent); color:#fff !important; text-decoration:none; font-weight:600; padding:9px 16px; border-radius:8px; font-size:.95rem; }
+.btn:hover { background:var(--accent2); }
+.btn.ghost { background:transparent; color:var(--fg) !important; border:1px solid var(--line); }
+.hero .btn.ghost { color:#e6edf3 !important; border-color:#3a4855; }
+.progress { position:sticky; top:0; z-index:5; height:4px; background:#e9eef3; }
+.progress span { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+.wrap { display:flex; align-items:flex-start; }
+nav { position:sticky; top:4px; width:310px; flex:none; max-height:calc(100vh - 4px); overflow:auto; background:var(--soft);
+       border-right:1px solid var(--line); padding:18px 10px; }
+nav .navhead { display:block; width:100%; text-align:left; background:none; border:none; cursor:default; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:0 10px 8px; }
+nav ol { list-style:none; margin:0; padding:0; }
+nav a { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border-radius:8px; color:var(--fg); text-decoration:none; font-size:.9rem; line-height:1.35; }
+nav a:hover { background:#e8edf2; }
+nav a.active { background:#dff3ea; font-weight:600; }
+nav a.done .num { background:var(--okb); }
+nav .dur { margin-left:auto; color:var(--muted); font-size:.78rem; padding-left:6px; white-space:nowrap; }
+.num { flex:none; display:inline-block; width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%;
+        background:#8a96a3; color:#fff; font-size:.76rem; font-weight:700; }
+nav a.active .num { background:var(--accent); }
+main { flex:1; min-width:0; max-width:920px; padding:18px 44px 90px; }
+section.step { padding:18px 0 34px; border-bottom:1px solid var(--line); }
+.kicker { color:var(--accent2); font-weight:700; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+h2 { font-size:1.65rem; margin:.2em 0 .1em; line-height:1.25; }
+h3 { font-size:1.15rem; margin-top:1.8em; }
+.duration { color:var(--muted); font-size:.88rem; margin:0 0 14px; }
+pre { position:relative; background:var(--code); color:var(--codefg); border-radius:10px; padding:34px 18px 16px; overflow:auto; font-size:.84rem; line-height:1.5; }
+pre .copy { position:absolute; top:8px; right:8px; border:1px solid #2f3b47; background:#18222d; color:#c7d2dc; border-radius:6px; font-size:.75rem; padding:2px 8px; cursor:pointer; opacity:.85; }
+pre .copy:hover { opacity:1; }
+code { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; }
+p code, li code, td code, aside code { background:#eef1f4; color:#1b1f24; padding:1px 5px; border-radius:4px; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 22px; }
+.card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:linear-gradient(180deg,#fff,#f7faf9); }
+.card .cv { font-size:1.6rem; font-weight:800; color:var(--accent2); line-height:1.1; }
+.card .cl { font-weight:600; margin-top:4px; font-size:.92rem; }
+.card .cs { color:var(--muted); font-size:.8rem; margin-top:2px; }
+figure { margin:18px 0; }
+figure img { width:100%; border:1px solid var(--line); border-radius:10px; }
+figcaption { color:var(--muted); font-size:.85rem; margin-top:6px; }
+table { border-collapse:collapse; margin:14px 0; font-size:.9rem; display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:7px 11px; text-align:left; vertical-align:top; }
+th { background:var(--soft); }
+blockquote { margin:14px 0; padding:10px 18px; border-left:4px solid var(--line); background:var(--soft); border-radius:0 8px 8px 0; }
+aside { margin:16px 0; padding:12px 18px; border-radius:10px; }
+aside p { margin:.3em 0; }
+.aside-label { display:block; font-weight:700; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px; }
+aside.positive { background:var(--ok); border-left:4px solid var(--okb); } aside.positive .aside-label { color:var(--okb); }
+aside.negative { background:var(--bad); border-left:4px solid var(--badb); } aside.negative .aside-label { color:var(--badb); }
+.badge { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:999px; padding:1px 9px; margin-right:8px; vertical-align:1px; }
+.badge.ok { background:var(--ok); color:var(--okb); border:1px solid var(--okb); }
+p.obs { margin-bottom:4px; }
+.verify { display:inline-block; background:var(--warn); color:var(--warnb); border:1px solid var(--warnb); border-radius:999px;
+           padding:0 9px; font-size:.75rem; font-weight:700; }
+.pending { background:var(--warn); border:1px solid #e6c37a; border-radius:10px; padding:10px 16px; margin:18px 0; font-size:.92rem; }
+.stepnav { display:flex; justify-content:space-between; gap:12px; margin-top:26px; }
+a { color:#0a6e4a; }
+body.paged section.step { display:none; border-bottom:none; }
+body.paged section.step.current { display:block; }
+body.paged .preamble { display:none; }
+.viewall { display:block; margin:14px 10px 0; font-size:.82rem; color:var(--muted); background:none; border:none; cursor:pointer; text-decoration:underline; padding:0; }
+footer { color:var(--muted); font-size:.85rem; padding:24px 44px 40px; border-top:1px solid var(--line); }
+@media (max-width: 900px) { body { font-size:16px; } .hero .tag { font-size:1rem; } .cards { grid-template-columns:repeat(2,1fr); } .wrap { display:block; } nav .navhead { cursor:pointer; font-size:.9rem; padding:4px 10px; } nav .navhead::after { content:" \25BE"; } nav:not(.open) ol, nav:not(.open) .viewall { display:none; } nav { padding:10px 8px; } nav { position:static; width:auto; max-height:none; border-right:none; border-bottom:1px solid var(--line); }
+  main { padding:10px 18px 70px; } .hero { padding:30px 20px 24px; } .hero h1 { font-size:1.6rem; } }
+@media print { body.paged section.step { display:block; } nav, .progress, .stepnav, pre .copy { display:none; } }
+</style></head>
+<body>
+<header class="hero">
+<div class="eyebrow">QNX 8.0 codelab &middot; Honest Watchdog</div>
+<h1>Build a health-gated hardware watchdog for QNX 8.0 on QEMU</h1>
+<p class="tag">Only real progress feeds the dog. Write a hardware-watchdog driver and a supervisor that kicks it only when every critical process proves progress &mdash; then watch the hardware reset a hung machine.</p>
+<div class="chips"><span class="chip">QNX SDP 8.0</span><span class="chip">QEMU x86_64 &middot; emulated Intel 6300ESB</span><span class="chip">15 steps</span><span class="chip">about 1 h 58 min</span><span class="chip">C &middot; libpci &middot; resource manager &middot; pulses</span></div>
+<div class="actions"><a class="btn" href="#overview">Start the codelab &rarr;</a><a class="btn ghost" href="https://github.com/nishiepandey/honest-watchdog">Source on GitHub</a></div>
+</header>
+<div class="progress"><span id="bar"></span></div>
+<div class="wrap">
+<nav id="nav"><button class="navhead" id="navtoggle" type="button">Steps <span class="navcount">15</span></button><ol>
+<li><a href="#overview" data-step="0"><span class="num">1</span><span class="t">Overview</span><span class="dur">3:00</span></a></li>
+<li><a href="#get-the-code-and-build-it" data-step="1"><span class="num">2</span><span class="t">Get the code and build it</span><span class="dur">5:00</span></a></li>
+<li><a href="#boot-a-qemu-target-with-an-emulated-intel-6300esb" data-step="2"><span class="num">3</span><span class="t">Boot a QEMU target with an emulated Intel 6300ESB</span><span class="dur">10:00</span></a></li>
+<li><a href="#find-the-watchdog-on-the-pci-bus" data-step="3"><span class="num">4</span><span class="t">Find the watchdog on the PCI bus</span><span class="dur">5:00</span></a></li>
+<li><a href="#walk-through-the-driver" data-step="4"><span class="num">5</span><span class="t">Walk through the driver</span><span class="dur">15:00</span></a></li>
+<li><a href="#when-a-read-back-is-not-proof-pci-config-cycle-width" data-step="5"><span class="num">6</span><span class="t">When a read-back is not proof: PCI config-cycle width</span><span class="dur">8:00</span></a></li>
+<li><a href="#start-the-stack-and-watch-the-hardware-reset-the-vm" data-step="6"><span class="num">7</span><span class="t">Start the stack and watch the hardware reset the VM</span><span class="dur">8:00</span></a></li>
+<li><a href="#read-the-boot-cause-after-the-reset" data-step="7"><span class="num">8</span><span class="t">Read the boot cause after the reset</span><span class="dur">4:00</span></a></li>
+<li><a href="#the-supervisor-progress-not-liveness" data-step="8"><span class="num">9</span><span class="t">The supervisor: progress, not liveness</span><span class="dur">15:00</span></a></li>
+<li><a href="#inject-faults" data-step="9"><span class="num">10</span><span class="t">Inject faults</span><span class="dur">15:00</span></a></li>
+<li><a href="#naive-versus-honest" data-step="10"><span class="num">11</span><span class="t">Naive versus honest</span><span class="dur">10:00</span></a></li>
+<li><a href="#challenge-predict-then-observe" data-step="11"><span class="num">12</span><span class="t">Challenge: predict, then observe</span><span class="dur">10:00</span></a></li>
+<li><a href="#reset" data-step="12"><span class="num">13</span><span class="t">Reset</span><span class="dur">3:00</span></a></li>
+<li><a href="#troubleshooting" data-step="13"><span class="num">14</span><span class="t">Troubleshooting</span><span class="dur">5:00</span></a></li>
+<li><a href="#what-you-built-and-where-it-leads" data-step="14"><span class="num">15</span><span class="t">What you built, and where it leads</span><span class="dur">2:00</span></a></li>
+</ol><button class="viewall" id="viewall" type="button">Show all steps on one page</button></nav>
+<main>
+<div class="pending">Every block marked <strong>Observed on target</strong> is real output from QNX 8.0 on QEMU. 3 expected-output block(s) are marked <strong>Expected, not yet verified</strong>.</div>
+<div class="preamble"><p><strong>Verification status (2026-12-15).</strong> The build, image, boot, PCI, driver, hardware-reset, boot-cause and fault steps were run on <strong>QNX 8.0 on QEMU x86_64</strong> (QEMU 10.2.1, KVM, 1 vCPU, emulated Intel 6300ESB, x86_64 Linux host) between about 14:26 and 14:35 UTC, with programs built by QNX SDP 8.0 <code>qcc</code> 12.2.0. Every block labelled <strong>OBSERVED</strong> is real output from that run, trimmed where marked. Raw files: <code>evidence/target/build-1/</code>, <code>evidence/target/image-20261215T142549Z/</code>, <code>evidence/target/first-run/</code>, and the run's serial console log (<code>evidence/target/first-run/console-all-first-session.txt</code>). Blocks still marked <code>&lt;!-- TO-VERIFY on target --&gt;</code> (shown as "Expected, not yet verified" in the HTML) have <strong>not</strong> been observed: the priority value the runaway prints, the naive-mode <code>wdtop</code> frame, and the challenge (which is yours to run). Times are from one VM on one host, not hardware guarantees.</p>
+<p><strong>Source file:</strong> <code>docs/codelab/index.md</code> is the single source. <code>index.html</code> is generated from it by <code>python3 docs/codelab/build_html.py</code>. Edit this file, not the HTML.</p>
+<p>Companion project: Honest Watchdog (the sources under <code>target/</code> in this repository).</p></div>
+<section class="step" id="overview"><div class="kicker">Step 1 of 15</div><h2>Overview</h2><p class="duration">&#9201; 3:00</p><p>Most embedded systems have a hardware watchdog: a timer that resets the machine unless software "kicks" it in time. Many systems kick it on a timer. A timer-driven kick proves the kicker runs; it cannot prove the work progresses. The control loop can be deadlocked while the kicker keeps running.</p>
+<p>QNX ships <code>wdtkick</code>, a useful BSP tool that kicks a watchdog on a fixed period to show that the OS is running. This codelab builds on the same hardware path and adds a second question: is the application making progress?</p>
+<h3>What you'll see</h3>
+<p>By the end, a controller that crash-loops on QNX gets the whole machine reset by the watchdog chip, and the next boot says why:</p>
+<figure><img src="img/05-new-boot-previous-reset-watchdog-last-words.jpg" alt="Live capture, QNX 8.0 on QEMU (run film-CAP-04): after the hardware reset, the new boot reports &quot;Previous reset: WATCHDOG: ctrl: 3 restarts in 60s, still dying&quot;" loading="lazy"><figcaption>Live capture, QNX 8.0 on QEMU (run film-CAP-04): after the hardware reset, the new boot reports "Previous reset: WATCHDOG: ctrl: 3 restarts in 60s, still dying"</figcaption></figure>
+<p>Measured on QNX 8.0 on QEMU x86_64 (KVM, 1 vCPU) over 66 injected faults (run <code>bench-20261215T143716Z</code>):</p>
+<div class="cards"><div class="card"><div class="cv">318 ms</div><div class="cl">deadlock detected</div><div class="cs">median of 20, heartbeat still "alive"</div></div><div class="card"><div class="cv">336 ms</div><div class="cl">healthy again</div><div class="cs">detect + restart + first progress</div></div><div class="card"><div class="cv">119 ms</div><div class="cl">crash detected</div><div class="cs">median of 20, via the disconnect pulse</div></div><div class="card"><div class="cv">3.1 s</div><div class="cl">to a hardware reset</div><div class="cs">runaway or dead supervisor, median of 10</div></div><div class="card"><div class="cv">1.2 s</div><div class="cl">back in service</div><div class="cs">after the reset, median of 15</div></div><div class="card"><div class="cv">15 / 15</div><div class="cl">boot cause correct</div><div class="cs">"Previous reset: WATCHDOG: …"</div></div></div>
+<h3>What you'll build</h3>
+<p>In this codelab you build the other design on QNX 8.0. <strong>The dog is kicked only when every critical process proves that it made progress.</strong> You write and run:</p>
+<figure><img src="../diagrams/architecture.png" alt="Processes and IPC: wdtd owns the 6300ESB, honestwd decides every kick, tasks report progress by pulses" loading="lazy"><figcaption>Processes and IPC: wdtd owns the 6300ESB, honestwd decides every kick, tasks report progress by pulses</figcaption></figure>
+<ul><li><strong><code>wdtd</code></strong>: a driver and resource manager for the Intel 6300ESB watchdog. It finds the chip on the PCI bus, maps its registers and exposes <code>/dev/wdt0</code> with three <code>devctl()</code> commands: START, KICK and STATUS. There is no STOP.</li><li><strong><code>honestwd</code></strong>: the supervisor. It owns <code>/dev/wdt0</code>, spawns the supervised tasks, and kicks the hardware only while each task's progress counter keeps advancing within its deadline.</li><li><strong><code>include/hw_client.h</code></strong>: the integration API. Three calls make any process supervisable: <code>hw_client_register()</code>, <code>hw_client_progress()</code> and <code>hw_client_alive()</code>.</li><li><strong><code>hwtask</code></strong>: a <strong>simulated</strong> workload (a stand-in for a controller, sensor or comms task) built on <code>hw_client.h</code>. Its IPC with the supervisor is real QNX message passing.</li><li><strong><code>hwfault</code></strong>: injects real faults: a genuine deadlock, a genuine <code>SIGSEGV</code>, an endless loop at the task's own priority, a crash loop, a runaway at the highest FIFO priority an application may use, and the death of the supervisor itself.</li><li><strong><code>wdtop</code></strong>: a live text view of the supervisor and the hardware.</li></ul>
+<h3>What you'll learn</h3>
+<ul><li>How to find a PCI device with <code>libpci</code> (<code>pci_device_find</code>, <code>pci_device_attach</code>, <code>pci_device_read_ba</code>) and map its registers with <code>mmap_device_memory()</code>.</li><li>The Intel 6300ESB register protocol: the unlock sequence, the reload (kick), the timeout flag and the lock bit that makes an armed watchdog impossible to stop.</li><li>How to write a resource manager with custom <code>devctl()</code> commands and a single owner, and how <code>close_ocb</code> tells you that the owner has gone.</li><li>How a supervisor uses <code>name_attach()</code>, pulses, a timer that delivers a pulse at an explicit priority, and the disconnect pulse to tell <strong>progress</strong> from mere <strong>liveness</strong>.</li><li>How to make your own process supervisable with a three-call client header.</li><li>How to build a bounded escalation ladder (restart, then stop kicking) and report the boot cause honestly after the hardware resets the machine.</li></ul>
+<h3>Honest scope</h3>
+<ul><li>This is a teaching example, not a safety system. QNX SDP 8.0 (non-commercial) is not QNX OS for Safety, and nothing here is certified.</li><li>The watchdog is real driver code for a real Intel part, but the part is <strong>emulated by QEMU</strong> (<code>-device i6300esb</code>). Everything in this codelab runs in QEMU on your machine.</li><li>The supervised tasks are demo workloads. The faults are injected on purpose.</li><li>Times you see describe this VM on your machine, not hardware guarantees.</li></ul>
+<h3>What you'll need</h3>
+<ul><li>An x86_64 Linux host with KVM (Ubuntu 22.04 or 24.04 are the hosts QNX tests), about 2 GB free.</li><li>A free <strong>QNX Everywhere</strong> non-commercial licence, deployed in QNX Software Center. See the <a href="https://qnx.github.io/codelabs/get-non-commercial-qnx-license/">licence codelab</a>.</li><li><strong>QNX SDP 8.0</strong> installed through QNX Software Center (default <code>~/qnx800</code>). It provides <code>qcc</code> and <code>mkqnximage</code>.</li><li><code>qemu-system-x86_64</code> from your distribution (<code>sudo apt install qemu-system-x86</code>). No bridge, libvirt or sudo is needed: this codelab uses QEMU user-mode networking.</li><li>An ssh key pair. The commands use <code>~/.ssh/id_ed25519.pub</code>. Create one with <code>ssh-keygen -t ed25519</code> if you have none.</li><li>Basic C and shell. Two or three terminal windows.</li></ul><div class="stepnav"><span></span><a class="btn" href="#get-the-code-and-build-it">Next: Get the code and build it &rarr;</a></div></section>
+<section class="step" id="get-the-code-and-build-it"><div class="kicker">Step 2 of 15</div><h2>Get the code and build it</h2><p class="duration">&#9201; 5:00</p><p>Clone the repository and run the host unit tests of the decision core first. They need only a C11 compiler and no QNX licence. <code>core/hw_policy.c</code> is pure C with an injected clock: the same file is compiled into the QNX supervisor and into the host test.</p>
+<pre><code class="lang-bash">git clone https://github.com/nishiepandey/honest-watchdog.git honest-watchdog &amp;&amp; cd honest-watchdog
+make test</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (host Linux, a fresh clone, 2026-12-15):</p>
+<pre><code>PASS: 67 checks, 0 failures</code></pre>
+<p>Now cross-compile the five QNX programs. The Makefile calls <code>qcc -Vgcc_ntox86_64</code> and links the driver with <code>-lpci</code>:</p>
+<pre><code class="lang-bash">source ~/qnx800/qnxsdp-env.sh
+qcc -V
+make target</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (host Linux, QNX SDP 8.0; <code>evidence/target/build-1/</code>; no warnings with <code>-Wall -Wextra</code>; <code>qcc -V</code> trimmed to the x86_64 lines):</p>
+<pre><code>cc: targets available in ~/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntox86_64_gpp
+	12.2.0,gcc_ntox86_64	(default)
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/wdtd target/wdt/wdtd.c -lpci
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/honestwd target/supervisor/honestwd.c core/hw_policy.c
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/hwtask target/demo/hwtask.c
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/hwfault target/tools/hwfault.c
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/wdtop target/tools/wdtop.c core/hw_policy.c
+sha256sum out/x86_64/wdtd out/x86_64/honestwd out/x86_64/hwtask out/x86_64/hwfault out/x86_64/wdtop &gt; out/x86_64/SHA256SUMS
+e43e5a2aca328eb361aabd1832e87fbde3dfb3e8276ef9b7045dcfcef2247921  out/x86_64/wdtd
+...</code></pre>
+<p>Your hashes will differ: they depend on the exact source revision and SDP.</p>
+<aside class="positive"><span class="aside-label">Tip</span><p>Building for a 64-bit Arm target instead? <code>make target VARIANT=gcc_ntoaarch64le ARCH=aarch64le</code>. This codelab runs only the x86_64 build, because the 6300ESB exists only on the x86 QEMU target.</p></aside>
+<aside class="negative"><span class="aside-label">Watch out</span><p><code>tools/qnx/qnxenv.sh</code> wraps the <code>source</code> line above: set <code>QNX_SDP</code> to your SDP 8.0 install (default <code>~/qnx800</code>) and source it, or source your own <code>qnxsdp-env.sh</code> directly.</p></aside><div class="stepnav"><a class="btn ghost" href="#overview">&larr; Back</a><a class="btn" href="#boot-a-qemu-target-with-an-emulated-intel-6300esb">Next: Boot a QEMU target with an emulated Intel 6300ESB &rarr;</a></div></section>
+<section class="step" id="boot-a-qemu-target-with-an-emulated-intel-6300esb"><div class="kicker">Step 3 of 15</div><h2>Boot a QEMU target with an emulated Intel 6300ESB</h2><p class="duration">&#9201; 10:00</p><p>First check that your QEMU can emulate the watchdog. Both devices used in this codelab should be listed:</p>
+<pre><code class="lang-bash">qemu-system-x86_64 -device help | grep -iE &#x27;i6300esb|ib700&#x27;</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (host Linux, QEMU 10.2.1 from Ubuntu, 2026-12-15):</p>
+<pre><code>name &quot;i6300esb&quot;, bus PCI, desc &quot;Intel 6300ESB&quot;
+name &quot;ib700&quot;, bus ISA, desc &quot;iBASE 700&quot;</code></pre>
+<p>Build a QNX 8.0 x86_64 image with <code>mkqnximage</code>. Put the snippet <code>target/image/post_start.custom</code> in <code>local/snippets/</code> first: it runs <code>/data/hw/autostart.sh</code> at the end of every boot, if that file exists.</p>
+<pre><code class="lang-bash">source ~/qnx800/qnxsdp-env.sh
+export REPO=$PWD                       # the honest-watchdog checkout
+export VM=$HOME/hw-qemu
+mkdir -p $VM/local/snippets &amp;&amp; cp $REPO/target/image/post_start.custom $VM/local/snippets/
+cd $VM
+mkqnximage --type=qemu --arch=x86_64 --cpu=1 --ram=1G \
+           --ssh-ident=$HOME/.ssh/id_ed25519.pub --noprompt
+grep -rn autostart output/build/</code></pre>
+<p>This is what <code>tools/qnx/make_image.sh</code> does on the project's own machine.</p>
+<p class="obs"><span class="badge ok">Observed on target</span> (<code>evidence/target/image-20261215T142549Z/</code>, trimmed):</p>
+<pre><code>Options changed
+Generating output/build/mount_fs.sh
+Generating output/build/post_startup.sh
+...
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+...
+--cpu=&#x27;1&#x27;
+
+output/build/post_startup.sh:9:# persistent /data partition. Without /data/hw/autostart.sh this does nothing.
+output/build/post_startup.sh:10:if [ -x /data/hw/autostart.sh ]; then
+output/build/post_startup.sh:11:    /data/hw/autostart.sh &amp;</code></pre>
+<p>The snippet landed in <code>post_startup.sh</code>, so the stack can start itself at boot.</p>
+<p>Now boot it with the repository's launcher. Read it first; it is about 35 lines:</p>
+<pre><code class="lang-bash">cat $REPO/tools/qnx/run_qemu.sh</code></pre>
+<p>The parts that matter:</p>
+<pre><code class="lang-bash">wdt=(); case &quot;${WDT:-i6300esb}&quot; in
+  i6300esb) wdt=(-device i6300esb -action watchdog=reset) ;;
+  ib700)    wdt=(-device ib700 -action watchdog=reset) ;;
+  none)     wdt=() ;;
+esac
+cpus=&quot;${QEMU_SMP:-1}&quot;
+nice -n 5 qemu-system-x86_64 -smp &quot;$cpus&quot; &quot;${kvm[@]}&quot; -m &quot;${ram:-1G}&quot; \
+  -netdev user,id=net0,hostfwd=tcp:127.0.0.1:11022-:22 \
+  ...
+  -kernel output/ifs.bin -display none -vga none -serial file:output/qemu.out -monitor none \
+  -qmp unix:output/qmp.sock,server=on,wait=off \</code></pre>
+<ul><li><code>-device i6300esb</code> puts an Intel 6300ESB watchdog on the guest's PCI bus.</li><li><code>-action watchdog=reset</code> says what QEMU does when the watchdog fires: a full machine reset, like the reset line on a real board. The QEMU process keeps running; the guest reboots.</li><li><code>-smp 1</code>: one virtual CPU. This matters in the fault step, where a top-priority runaway must be able to starve everything.</li><li><code>hostfwd=...11022-:22</code>: ssh to the guest through <code>127.0.0.1:11022</code>. No bridge, no sudo.</li><li><code>-serial file:output/qemu.out</code>: the serial console goes to a file on the host. It survives the guest's resets, so you can read what happened right before each one.</li><li><code>-qmp unix:output/qmp.sock</code>: QEMU's machine protocol. QEMU reports a <code>WATCHDOG</code> event there, on the host clock, when the device model fires. You will use it as ground truth.</li></ul>
+<p>Boot it and log in. <code>tools/qnx/tssh.sh</code> wraps <code>ssh -p 11022 root@127.0.0.1</code>; an alias is handy for interactive sessions:</p>
+<pre><code class="lang-bash">bash $REPO/tools/qnx/run_qemu.sh $VM start
+alias qssh=&#x27;ssh -p 11022 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@127.0.0.1&#x27;
+sleep 20; qssh &#x27;uname -a; pidin info&#x27;</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (<code>evidence/target/first-run/target-identity.txt</code>):</p>
+<pre><code>QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:867MB/1023MB BootTime:Dec 15 14:26:04 UTC 2026
+Processes: 22, Threads: 101
+Processor1: 197294 Core i7/5/3 Stepping 9 2295MHz FPU</code></pre>
+<p>Deploy the binaries to the persistent <code>/data</code> partition. <code>deploy.sh</code> copies the five programs and <code>autostart.sh</code> to <code>/data/hw</code> and writes the start mode. Use <code>off</code> for now so that nothing starts at boot until you have read the code:</p>
+<pre><code class="lang-bash">cd $REPO
+bash tools/qnx/deploy.sh off esb       # uses tools/qnx/tssh.sh -&gt; 127.0.0.1:11022</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (<code>evidence/target/first-run/deploy.txt</code>):</p>
+<pre><code>-rwxr-xr-x  1 root root  1325 2026-12-15 14:26 autostart.sh
+-rw-r--r--  1 root root     4 2026-12-15 14:26 backend
+-rwxr-xr-x  1 root root 28184 2026-12-15 14:26 honestwd
+-rwxr-xr-x  1 root root 14128 2026-12-15 14:26 hwfault
+-rwxr-xr-x  1 root root 14544 2026-12-15 14:26 hwtask
+-rw-r--r--  1 root root     7 2026-12-15 14:26 mode
+-rwxr-xr-x  1 root root 19112 2026-12-15 14:26 wdtd
+-rwxr-xr-x  1 root root 18552 2026-12-15 14:26 wdtop</code></pre>
+<p>On the next boot the console says <code>honestwd: autostart off</code>.</p><div class="stepnav"><a class="btn ghost" href="#get-the-code-and-build-it">&larr; Back</a><a class="btn" href="#find-the-watchdog-on-the-pci-bus">Next: Find the watchdog on the PCI bus &rarr;</a></div></section>
+<section class="step" id="find-the-watchdog-on-the-pci-bus"><div class="kicker">Step 4 of 15</div><h2>Find the watchdog on the PCI bus</h2><p class="duration">&#9201; 5:00</p><p>On QNX 8.0, PCI is owned by <code>pci-server</code> (the boot log shows <code>---&gt; Starting PCI Services</code>). Drivers talk to it through <code>libpci</code>. List the bus and look for vendor <code>8086</code>, device <code>25ab</code>:</p>
+<pre><code class="lang-bash">qssh &#x27;pci-tool -v&#x27;          # look for 8086/25ab</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (<code>pci-tool -v</code>, <code>evidence/target/first-run/target-identity.txt</code>, the watchdog's entry only):</p>
+<pre><code>	vid/did: 8086/25ab
+		Intel Corporation, 6300ESB Watchdog Timer
+	class/subclass/reg: 08/80/00
+		Other Base Systems Peripheral</code></pre>
+<p>Now ask for that one device in detail. Its location is bus 0, device 4, function 0:</p>
+<pre><code class="lang-bash">qssh &#x27;pci-tool -d 0:4:0 -vvv&#x27;</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (QNX 8.0 on QEMU, 2026-12-15; two lines of the output, the rest trimmed):</p>
+<pre><code>... cmd/status 103/0 ...
+[0] MEM, addr=feb82000, size=10 ... ENABLED</code></pre>
+<p>Command <code>0x103</code> has bit 1 (memory decode) set, so the BAR is live. BAR 0 is a memory window at <code>0xfeb82000</code> of size <code>0x10</code> (16 bytes): the watchdog's timer and reload registers.</p>
+<p>The driver you are about to read finds the same device by itself and prints where it is:</p>
+<p class="obs"><span class="badge ok">Observed on target</span> (serial console, first start of <code>wdtd</code>):</p>
+<pre><code>[wdtd     14.970] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause normal</code></pre>
+<p>BDF <code>0x20</code> is bus 0, device 4, function 0 (<code>bus&lt;&lt;8 | dev&lt;&lt;3 | fn</code>), the same device and the same 16-byte BAR that <code>pci-tool</code> showed.</p>
+<aside class="positive"><span class="aside-label">Tip</span><p>Want the device at a fixed slot every time? Change <code>-device i6300esb</code> in <code>run_qemu.sh</code> to <code>-device i6300esb,addr=05.0</code>. The <code>addr</code> option is listed by <code>qemu-system-x86_64 -device i6300esb,help</code>.</p></aside><div class="stepnav"><a class="btn ghost" href="#boot-a-qemu-target-with-an-emulated-intel-6300esb">&larr; Back</a><a class="btn" href="#walk-through-the-driver">Next: Walk through the driver &rarr;</a></div></section>
+<section class="step" id="walk-through-the-driver"><div class="kicker">Step 5 of 15</div><h2>Walk through the driver</h2><p class="duration">&#9201; 15:00</p><p>Open <code>target/wdt/wdtd.c</code>. It is about 300 lines with two backends: the 6300ESB (PCI) and the IB700 (ISA, a fallback). This step reads the 6300ESB path.</p>
+<h3>1. Find, attach, map</h3>
+<pre><code class="lang-c">g.bdf = pci_device_find(0, ESB_VID, ESB_DID, PCI_CCODE_ANY);          /* 8086:25ab */
+if (g.bdf == PCI_BDF_NONE) { logf_(&quot;esb: no 8086:25ab on the PCI bus&quot;); return -1; }
+g.hdl = pci_device_attach(g.bdf, pci_attachFlags_OWNER, &amp;err);
+
+pci_ba_t ba[7];
+int_t nba = (int_t)(sizeof ba / sizeof ba[0]);
+err = pci_device_read_ba(g.hdl, &amp;nba, ba, pci_reqType_e_UNSPECIFIED);
+...
+g.mmio = mmap_device_memory(NULL, (size_t)ba[bar].size,
+                            PROT_READ | PROT_WRITE | PROT_NOCACHE, 0, ba[bar].addr);</code></pre>
+<ul><li><code>pci_device_find()</code> searches by vendor and device ID; index <code>0</code> means the first match.</li><li><code>pci_attachFlags_OWNER</code> asks <code>pci-server</code> for exclusive ownership. A second driver for the same chip is refused.</li><li><code>pci_device_read_ba()</code> returns the base-address registers. The driver picks the first memory BAR and maps it uncached with <code>mmap_device_memory()</code>. Every register access after this is a plain volatile load or store.</li><li>Before any of this, <code>main()</code> calls <code>ThreadCtl(_NTO_TCTL_IO, 0)</code> to get I/O privileges. That needs root (or the matching abilities).</li></ul>
+<h3>2. The 6300ESB register protocol</h3>
+<p>The watchdog has a two-stage down-counter. Some of its registers are in PCI configuration space, others in the memory BAR:</p>
+<table><thead><tr><th>Register</th><th>Where</th><th>Used for</th></tr></thead><tbody><tr><td><code>0x60</code> config</td><td>PCI config (16-bit)</td><td>mode: watchdog, reset output enabled, ~1 kHz prescaler, no interrupt</td></tr><tr><td><code>0x68</code> lock</td><td>PCI config (8-bit)</td><td>bit 1 ENABLE, bit 0 LOCK</td></tr><tr><td><code>0x00</code> / <code>0x04</code></td><td>BAR (32-bit)</td><td>stage-1 and stage-2 preload values</td></tr><tr><td><code>0x0c</code> reload</td><td>BAR (16-bit)</td><td>bit 8 RELOAD (the kick), bit 9 TIMEOUT (previous timeout flag)</td></tr></tbody></table>
+<p>Writes to the BAR registers are protected. Each write must be preceded by an <strong>unlock sequence</strong>: <code>0x80</code> then <code>0x86</code> written to the reload register.</p>
+<pre><code class="lang-c">static void esb_unlock(void) { esb_w16(ESB_RELOAD_REG, ESB_UNLOCK1); esb_w16(ESB_RELOAD_REG, ESB_UNLOCK2); }
+static void esb_kick(void)   { esb_unlock(); esb_w16(ESB_RELOAD_REG, ESB_WDT_RELOAD); }</code></pre>
+<p>Setting the timeout loads both stages. With the ~1 kHz prescaler, one count is about 0.983 ms (2^15 PCI clocks of 30 ns), so the total timeout is about <code>2 * preload * 0.983 ms</code>:</p>
+<pre><code class="lang-c">uint64_t preload = ((uint64_t)ms * 1000000ull) / (2 * ESB_NS_PER_COUNT);
+esb_unlock(); esb_w32(ESB_TIMER1_REG, (uint32_t)preload);
+esb_unlock(); esb_w32(ESB_TIMER2_REG, (uint32_t)preload);
+esb_unlock(); esb_w16(ESB_RELOAD_REG, ESB_WDT_RELOAD);</code></pre>
+<p>So a request for 3000 ms becomes a preload of 1525 counts and the driver reports 2998 ms. That is arithmetic from the code, not a measurement.</p>
+<p>Arming sets ENABLE and LOCK together, then reads the lock register back and refuses to report "armed" unless it says so. Note the <code>cfg_out8()</code>: it is the subject of the next step.</p>
+<pre><code class="lang-c">static int esb_start(void)
+{
+    esb_unlock(); esb_w16(ESB_RELOAD_REG, ESB_WDT_RELOAD);
+    /* ENABLE + LOCK: once armed the dog cannot be stopped until reset. */
+    cfg_out8(ESB_LOCK_REG, ESB_WDT_ENABLE | ESB_WDT_LOCK);
+    uint8_t now = cfg_in8(ESB_LOCK_REG);
+    logf_(&quot;esb: lock 0x68 &lt;- 0x%02x (8-bit cycle), register now 0x%02x&quot;, ESB_WDT_ENABLE | ESB_WDT_LOCK, now);
+    if ((now &amp; (ESB_WDT_ENABLE | ESB_WDT_LOCK)) != (ESB_WDT_ENABLE | ESB_WDT_LOCK)) return -1;
+    return 0;
+}</code></pre>
+<p>Once LOCK is set, the chip ignores any further change to the lock register until the next reset. No software can disarm it through the driver, not even a buggy <code>wdtd</code>. If <code>wdtd</code> itself is restarted within one boot, <code>esb_probe()</code> finds the lock bit already set and refuses to hand the dog to a new owner, so the reset still follows.</p>
+<aside class="negative"><span class="aside-label">Watch out</span><p>Honest caveat: a root process could map the same BAR itself and kick the chip directly. The single-owner rule holds for <code>/dev/wdt0</code>. Closing that gap is a job for a security policy (secpol), which this codelab does not cover.</p></aside>
+<h3>3. Reading the boot cause</h3>
+<p>The chip keeps a "previous timeout" flag across the reset that it caused. The driver reads it once at start-up, then clears it:</p>
+<pre><code class="lang-c">esb_unlock();
+uint16_t rl = esb_r16(ESB_RELOAD_REG);
+g.st.boot_cause = (rl &amp; ESB_WDT_TIMEOUT) ? HW_BOOT_WATCHDOG : HW_BOOT_NORMAL;
+esb_unlock();
+esb_w16(ESB_RELOAD_REG, ESB_WDT_TIMEOUT | ESB_WDT_RELOAD);   /* clear flag */</code></pre>
+<p>Only the first <code>wdtd</code> run after a reset sees the flag. Keep that in mind in the next steps.</p>
+<h3>4. The resource manager: START, KICK, STATUS, and no STOP</h3>
+<p><code>main()</code> registers <code>/dev/wdt0</code> with <code>resmgr_attach()</code>, overrides two handlers and runs the dispatch loop at <code>SCHED_FIFO</code> priority 63, above everything it guards:</p>
+<pre><code class="lang-c">iofuncs.devctl = io_devctl;
+iofuncs.close_ocb = io_close_ocb;
+iofunc_attr_init(&amp;attr, S_IFCHR | 0600, NULL, NULL);
+resmgr_attach(dpp, &amp;rattr, HW_WDT_PATH, _FTYPE_ANY, 0, &amp;cfuncs, &amp;iofuncs, &amp;attr);</code></pre>
+<p>The commands are defined in <code>include/honestwd.h</code>:</p>
+<pre><code class="lang-c">#define DCMD_HW_WDT_START   __DIOT(_DCMD_MISC, 0x0a1, uint32_t)   /* timeout_ms in */
+#define DCMD_HW_WDT_KICK    __DION(_DCMD_MISC, 0x0a2)
+#define DCMD_HW_WDT_STATUS  __DIOF(_DCMD_MISC, 0x0a3, hw_wdt_status_t)</code></pre>
+<p>START needs an open for writing, arms the chip, and records <strong>which open file</strong> armed it. The open control block (OCB) is the identity: only that open may kick. The owner's pid comes from the kernel (<code>ctp-&gt;info.pid</code>), not from the message.</p>
+<pre><code class="lang-c">case DCMD_HW_WDT_START: {
+    if (g.st.armed) return EBUSY;
+    if (!(ocb-&gt;ioflag &amp; _IO_FLAG_WR)) return EPERM;
+    ...
+    if ((g.backend == HW_BACKEND_I6300ESB ? esb_start() : ib700_start()) != 0) {
+        logf_(&quot;START failed: hardware did not report enabled+locked; NOT armed&quot;);
+        return EIO;
+    }
+    g.st.armed = 1;
+    g.owner_ocb = ocb;
+    g.st.owner_pid = (uint32_t)ctp-&gt;info.pid;
+    ...
+case DCMD_HW_WDT_KICK:
+    if (!g.st.armed || ocb != g.owner_ocb) { g.st.rejected++; return EPERM; }</code></pre>
+<p>When the owner closes the file, or dies (the kernel closes its files for it), <code>close_ocb</code> runs. The driver does <strong>not</strong> stop the dog. It just logs that nobody can kick it any more:</p>
+<pre><code class="lang-c">static int io_close_ocb(resmgr_context_t *ctp, void *reserved, iofunc_ocb_t *ocb)
+{
+    if (ocb == g.owner_ocb) {
+        g.owner_ocb = NULL;
+        g.st.owner_pid = 0;
+        logf_(&quot;owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in &lt;= %u ms&quot;, ...);
+    }
+    return iofunc_close_ocb_default(ctp, reserved, ocb);
+}</code></pre>
+<p>That is the whole safety argument of the driver: <strong>one owner, and no way out.</strong> If the owner stops kicking for any reason (a bug, a crash, starvation, a <code>kill -9</code>), the hardware wins.</p><div class="stepnav"><a class="btn ghost" href="#find-the-watchdog-on-the-pci-bus">&larr; Back</a><a class="btn" href="#when-a-read-back-is-not-proof-pci-config-cycle-width">Next: When a read-back is not proof: PCI config-cycle width &rarr;</a></div></section>
+<section class="step" id="when-a-read-back-is-not-proof-pci-config-cycle-width"><div class="kicker">Step 6 of 15</div><h2>When a read-back is not proof: PCI config-cycle width</h2><p class="duration">&#9201; 8:00</p><p>This step is a real bug we hit on the target, and the most useful lesson in this codelab.</p>
+<h3>The symptom</h3>
+<p>The first version of <code>wdtd</code> wrote the two configuration registers through <code>libpci</code>:</p>
+<pre><code class="lang-c">/* esb_probe(): watchdog mode, then disabled */
+pci_device_cfg_wr16(g.hdl, ESB_CONFIG_REG, ESB_CONFIG_VAL, &amp;cfg_rb);
+pci_device_cfg_wr8(g.hdl, ESB_LOCK_REG, 0x00, &amp;lock_rb);
+/* esb_start(): ENABLE + LOCK */
+pci_device_cfg_wr8(g.hdl, ESB_LOCK_REG, ESB_WDT_ENABLE | ESB_WDT_LOCK, &amp;rb);</code></pre>
+<p>Everything looked right. The lock register read back as <code>0x03</code> (ENABLE + LOCK), the driver reported ARMED, the supervisor kicked. Then we killed the supervisor, which stops every kick, and waited. <strong>Nothing happened.</strong> No reset, and no <code>WATCHDOG</code> event on QEMU's QMP socket, 40 seconds after the last kick (<code>evidence/target/first-run/README.md</code>). The timer had never been armed.</p>
+<h3>The cause</h3>
+<p>PCI configuration space is written in cycles of 1, 2 or 4 bytes. QEMU's 6300ESB model acts on the lock register (<code>0x68</code>) only when it sees a <strong>1-byte</strong> configuration write, and on the config register (<code>0x60</code>) only on a <strong>2-byte</strong> one. Any other write lands in the generic configuration storage that every emulated PCI device has. A read of that storage returns what was written, so the read-back said <code>0x03</code> while the watchdog logic never saw the write. The <code>libpci</code> write evidently did not reach the device model as a 1-byte cycle.</p>
+<h3>The fix: issue the cycle yourself</h3>
+<p>x86 has a standard way to make a configuration cycle of an exact width: configuration mechanism #1. Write the target address (bus, device, function, register) to I/O port <code>0xCF8</code>, then read or write the data at <code>0xCFC</code> plus the byte offset, with the access width you want. <code>wdtd</code> now does exactly that for those two registers (<code>target/wdt/wdtd.c</code>):</p>
+<pre><code class="lang-c">static void cfg_select(unsigned off)
+{
+    unsigned bus = (g.bdf &gt;&gt; 8) &amp; 0xff, dev = (g.bdf &gt;&gt; 3) &amp; 0x1f, fn = g.bdf &amp; 7;
+    out32(cf8_port, 0x80000000u | (bus &lt;&lt; 16) | (dev &lt;&lt; 11) | (fn &lt;&lt; 8) | (off &amp; 0xfc));
+}
+static void cfg_out8(unsigned off, uint8_t v)  { cfg_select(off); out8(cfc_port + (off &amp; 3), v); }
+static void cfg_out16(unsigned off, uint16_t v) { cfg_select(off); out16(cfc_port + (off &amp; 2), v); }</code></pre>
+<p>The ports are mapped with <code>mmap_device_io(4, 0xcf8)</code> and <code>mmap_device_io(4, 0xcfc)</code>, which works because <code>main()</code> already called <code>ThreadCtl(_NTO_TCTL_IO, 0)</code>. <code>pci-server</code> still owns the device; the driver issues only these two kinds of cycle. The log now says which width was used:</p>
+<p class="obs"><span class="badge ok">Observed on target</span> (serial console):</p>
+<pre><code>[wdtd     14.967] esb: config 0x60 &lt;- 0x0003 (16-bit cycle), lock 0x68 &lt;- 0x00 (8-bit cycle), lock now 0x00
+[wdtd     14.977] esb: lock 0x68 &lt;- 0x03 (8-bit cycle), register now 0x03</code></pre>
+<p>The read-back is the same <code>0x03</code> as before. The difference is that this time the hardware reset the VM when the kicks stopped (next step).</p>
+<aside class="negative"><span class="aside-label">Watch out</span><p>Writing directly to <code>0xCF8</code>/<code>0xCFC</code> bypasses <code>pci-server</code>'s serialisation of configuration accesses. It is acceptable here because the driver does it twice, at start-up and when arming, but in a real BSP this belongs in the PCI hardware module, or should be done under its lock.</p></aside>
+<h3>The lesson</h3>
+<p><strong>A configuration read-back does not prove that the device latched the write.</strong> Verify a watchdog by its behaviour: stop kicking and watch for the reset. On QEMU, the <code>WATCHDOG</code> event on the QMP socket is the device model's own statement that it fired. Test the failure path, not just the success path.</p><div class="stepnav"><a class="btn ghost" href="#walk-through-the-driver">&larr; Back</a><a class="btn" href="#start-the-stack-and-watch-the-hardware-reset-the-vm">Next: Start the stack and watch the hardware reset the VM &rarr;</a></div></section>
+<section class="step" id="start-the-stack-and-watch-the-hardware-reset-the-vm"><div class="kicker">Step 7 of 15</div><h2>Start the stack and watch the hardware reset the VM</h2><p class="duration">&#9201; 8:00</p><p>Switch the start mode to <code>honest</code> and start the stack. This is the same command the README and <code>docs/REPRODUCE.md</code> use. <code>autostart.sh</code> sends its output, and the output of everything it starts, to the serial console (<code>/dev/ser1</code>), so you read the log on the host in <code>qemu.out</code>:</p>
+<pre><code class="lang-bash">cd $REPO
+tools/qnx/tssh.sh &#x27;echo honest &gt; /data/hw/mode; sync&#x27;
+tools/qnx/tssh.sh &#x27;nohup /data/hw/autostart.sh &gt; /dev/null 2&gt;&amp;1 &amp;&#x27;
+tail -f $VM/output/qemu.out          # terminal 1: the console</code></pre>
+<p><code>autostart.sh</code> sets <code>PCI_HW_MODULE</code> if it is unset (libpci needs it), starts <code>wdtd</code>, waits for <code>/dev/wdt0</code>, then starts <code>honestwd</code> with three tasks:</p>
+<pre><code class="lang-sh">exec /data/hw/honestwd -m &quot;$mode&quot; -T 3000 -p 100 -r 3 -w &quot;$window&quot; -j /data/honestwd -x /tmp/hw/hwtask \
+    ctrl:300:100 sensor:500:50 comms:1000:10</code></pre>
+<p>Each task spec is <code>name:deadline_ms:rate_hz</code>. <code>-T</code> is the hardware timeout, <code>-r</code> the restart budget and <code>-w</code> the crash-loop window (default 60 000 ms).</p>
+<p class="obs"><span class="badge ok">Observed on target</span> (serial console; <code>evidence/target/first-run/killsup-console.txt</code>):</p>
+<pre><code>honestwd: boot Tue Dec 15 14:31:23 UTC 2026 mode=honest backend=esb
+[wdtd     14.967] esb: config 0x60 &lt;- 0x0003 (16-bit cycle), lock 0x68 &lt;- 0x00 (8-bit cycle), lock now 0x00
+[wdtd     14.970] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause normal
+[wdtd     14.973] /dev/wdt0 ready (disarmed until an owner sends START)
+[honestwd     14.977] BOOT previous reset: normal power-on
+[wdtd     14.977] esb: lock 0x68 &lt;- 0x03 (8-bit cycle), register now 0x03
+[wdtd     14.978] ARMED backend=i6300esb timeout=2998 ms owner pid 864277 (no way out until reset)
+[honestwd     14.978] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+[honestwd     14.979] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+[honestwd     14.980] SPAWN ctrl pid 970770 deadline 300 ms rate 100 Hz
+[honestwd     14.981] SPAWN sensor pid 970771 deadline 500 ms rate 50 Hz
+[honestwd     14.983] SPAWN comms pid 970774 deadline 1000 ms rate 10 Hz
+[honestwd     14.984] REGISTER ctrl pid 970770
+[honestwd     14.984] REGISTER sensor pid 970771
+[honestwd     14.985] REGISTER comms pid 970774
+[honestwd     15.015] HEALTHY ctrl (progress 1)
+[honestwd     15.025] HEALTHY sensor (progress 1)
+[honestwd     15.105] HEALTHY comms (progress 1)</code></pre>
+<p>The requested 3000 ms became 2998 ms, as the preload arithmetic predicted. Now look at it live (terminal 2):</p>
+<pre><code class="lang-bash">qssh -t /data/hw/wdtop        # or, one frame: tools/qnx/tssh.sh /data/hw/wdtop -1</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (<code>evidence/target/first-run/wdtop-first.txt</code>):</p>
+<pre><code>HONEST WATCHDOG  QNX 8.0  /dev/wdt0  t=26.3s
+  mode: HONEST (progress kicks)   prev reset: normal power-on
+
+  TASK     STATE          PID   PROGRESS    ALIVE    AGE ms  RESTART
+  ctrl     HEALTHY     1036306        410       81     2/300       0
+  sensor   HEALTHY     1036308        205       81     2/500       0
+  comms    HEALTHY     1036310         41       81     2/1000      0
+
+  kicks sent 41   withheld 0
+
+  hardware: Intel 6300ESB  ARMED  timeout 2998 ms  last kick 3 ms ago</code></pre>
+<p>(The pids differ from the console capture: this frame is from an earlier start in the same session.)</p>
+<h3>Watch QEMU itself (optional, terminal 3)</h3>
+<p>QMP accepts one client at a time; do not run this while the project's dashboard or bench is connected. This listener is the same code as <code>class QMP</code> in <code>host/bench/bench.py</code> (its <code>run()</code> loop), printing each event instead of recording it:</p>
+<pre><code class="lang-bash">python3 - &quot;$VM/output/qmp.sock&quot; &lt;&lt;&#x27;EOF&#x27;
+# same code as host/bench/bench.py, class QMP.run()
+import json, socket, sys, time
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect(sys.argv[1])
+f = s.makefile(&quot;rwb&quot;, buffering=0)
+f.readline()  # greeting
+f.write(b&#x27;{&quot;execute&quot;:&quot;qmp_capabilities&quot;}\n&#x27;)
+for raw in f:
+    now = time.monotonic()
+    try:
+        msg = json.loads(raw)
+    except ValueError:
+        continue
+    if &quot;event&quot; in msg:
+        print(json.dumps({&quot;host_mono&quot;: round(now, 4), **msg}), flush=True)
+EOF</code></pre>
+<h3>Stop kicking</h3>
+<p>Kill the supervisor. Nothing in software can now kick the dog through <code>/dev/wdt0</code>:</p>
+<pre><code class="lang-bash">tools/qnx/tssh.sh /data/hw/hwfault killsup</code></pre>
+<p class="obs"><span class="badge ok">Observed on target</span> (serial console, then QMP; <code>evidence/target/first-run/</code>):</p>
+<pre><code>[honestwd     23.736] MARK FAULT killsup honestwd (from pid 987162)
+[wdtd     23.739] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in &lt;= 2998 ms
+
+{&quot;timestamp&quot;: {&quot;seconds&quot;: 1797345095, &quot;microseconds&quot;: 310764}, &quot;event&quot;: &quot;WATCHDOG&quot;, &quot;data&quot;: {&quot;action&quot;: &quot;reset&quot;}}
+{&quot;timestamp&quot;: {&quot;seconds&quot;: 1797345095, &quot;microseconds&quot;: 315443}, &quot;event&quot;: &quot;RESET&quot;, &quot;data&quot;: {&quot;guest&quot;: true, &quot;reason&quot;: &quot;guest-reset&quot;}}
+
+non UEFI or UEFI+CSM boot
+...
+---&gt; Starting PCI Services
+...
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64</code></pre>
+<p>In that run the <code>WATCHDOG</code> event came about 3 seconds after the kill (host clock), which is the 2998 ms hardware timeout doing its job. The guest rebooted; the QEMU process stayed the same (<code>bash $REPO/tools/qnx/run_qemu.sh $VM status</code> still says <code>running</code>). Your ssh sessions drop.</p>
+<figure><img src="img/04-hardware-watchdog-fired-qemu-event.jpg" alt="Live capture, QNX 8.0 on QEMU (run film-CAP-04): kicks stopped, QEMU raised its WATCHDOG event and reset the machine" loading="lazy"><figcaption>Live capture, QNX 8.0 on QEMU (run film-CAP-04): kicks stopped, QEMU raised its WATCHDOG event and reset the machine</figcaption></figure><div class="stepnav"><a class="btn ghost" href="#when-a-read-back-is-not-proof-pci-config-cycle-width">&larr; Back</a><a class="btn" href="#read-the-boot-cause-after-the-reset">Next: Read the boot cause after the reset &rarr;</a></div></section>
+<section class="step" id="read-the-boot-cause-after-the-reset"><div class="kicker">Step 8 of 15</div><h2>Read the boot cause after the reset</h2><p class="duration">&#9201; 4:00</p><p>Because <code>/data/hw/mode</code> is still <code>honest</code>, the stack started again by itself at the end of boot. Its first lines answer the question "why did we reboot?":</p>
+<p class="obs"><span class="badge ok">Observed on target</span> (serial console, the boot after <code>killsup</code>):</p>
+<pre><code>honestwd: boot Tue Dec 15 14:31:35 UTC 2026 mode=honest backend=esb
+[wdtd      0.982] esb: config 0x60 &lt;- 0x0003 (16-bit cycle), lock 0x68 &lt;- 0x00 (8-bit cycle), lock now 0x00
+[wdtd      0.985] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+[wdtd      0.988] /dev/wdt0 ready (disarmed until an owner sends START)
+[honestwd      0.993] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)
+[wdtd      0.994] esb: lock 0x68 &lt;- 0x03 (8-bit cycle), register now 0x03
+[wdtd      0.994] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)</code></pre>
+<ul><li><code>boot cause WATCHDOG</code> comes from the chip: bit 9 of the reload register survived the reset the chip caused. <code>wdtd</code> reads it once and clears it, so only the first <code>wdtd</code> start after a reset sees it.</li><li><code>no last words</code> comes from the supervisor: it was killed, so it could not write <code>/data/honestwd/lastwords</code>. When the supervisor gives up on purpose (the crash-loop fault), it writes the reason first, and this line names the task.</li><li><code>wdtop -j -1</code> reports the same cause as <code>&quot;boot_cause&quot;:2</code> (<code>HW_BOOT_WATCHDOG</code> in <code>include/honestwd.h</code>).</li></ul>
+<aside class="negative"><span class="aside-label">Watch out</span><p>The IB700 fallback has no timeout flag. With <code>-b ib700</code> the boot cause is always <code>unknown (no chip flag)</code>.</p></aside><div class="stepnav"><a class="btn ghost" href="#start-the-stack-and-watch-the-hardware-reset-the-vm">&larr; Back</a><a class="btn" href="#the-supervisor-progress-not-liveness">Next: The supervisor: progress, not liveness &rarr;</a></div></section>
+<section class="step" id="the-supervisor-progress-not-liveness"><div class="kicker">Step 9 of 15</div><h2>The supervisor: progress, not liveness</h2><p class="duration">&#9201; 15:00</p><p>Open <code>target/supervisor/honestwd.c</code> and <code>core/hw_policy.c</code>. The supervisor is a single-threaded message loop. It sets itself to <code>SCHED_FIFO</code> 50, above the tasks (20) and below the driver (63); as you will see, what really matters is the priority of what it receives.</p>
+<h3>1. One channel, many kinds of event</h3>
+<pre><code class="lang-c">name_attach_t *att = name_attach(NULL, HW_SERVICE_NAME, 0);
+int self_coid = ConnectAttach(0, 0, att-&gt;chid, _NTO_SIDE_CHANNEL, 0);
+/* O_CLOEXEC: spawned tasks must not inherit (and share) the owner&#x27;s open of /dev/wdt0. */
+wdt_fd = open(HW_WDT_PATH, O_RDWR | O_CLOEXEC);
+...
+struct sigevent sev;
+/* Explicit priority: PRIO_INHERIT would mean the process&#x27;s *initial* priority. */
+SIGEV_PULSE_INIT(&amp;sev, self_coid, 50, HW_PULSE_TICK, 0);
+timer_create(CLOCK_MONOTONIC, &amp;sev, &amp;tid);</code></pre>
+<ul><li><code>name_attach()</code> creates a channel and registers the name <code>honestwd</code>. Tasks find it with <code>name_open(&quot;honestwd&quot;, 0)</code>.</li><li>A channel created by <code>name_attach()</code> also receives a <code>_PULSE_CODE_DISCONNECT</code> pulse when a client's connection goes away, for example because the process died.</li><li>A POSIX timer delivers a <code>HW_PULSE_TICK</code> pulse every 100 ms (<code>-p</code>) to the same channel. So the timer, task reports, task deaths and status queries are all handled one at a time, in one <code>MsgReceive()</code> loop, with no locks.</li><li><strong>Pulse priority matters.</strong> A QNX server thread runs at the priority of the message or pulse it receives (client-driven priority inheritance). Task pulses arrive at the tasks' priority (20). The tick pulse is given priority 50 explicitly, so the decision to kick or not is always made at 50, above the tasks, even when a task spins at its own priority. With <code>SIGEV_PULSE_PRIO_INHERIT</code>, the tick would carry the process's initial priority instead.</li><li>You can see this on the target with <code>pidin</code>. While idle, <code>honestwd</code>'s thread showed priority <code>20f</code> (the last thing it received was a task pulse at 20) and <code>wdtd</code>'s showed <code>50f</code> (its last client was the supervisor's kick at 50), although <code>wdtd</code> set itself to 63. A receiving thread's priority follows its clients. The kick decision itself always runs at the tick's 50.<p class="obs"><span class="badge ok">Observed on target</span> (<code>evidence/target/first-run/pidin-priorities.txt</code>, trimmed):</p><pre><code>  282643 honestwd             1  20f
+  389122 wdtd                 1  50f
+  405522 hwtask               1  20f</code></pre></li><li><strong><code>O_CLOEXEC</code>.</strong> The supervisor spawns the tasks. Without close-on-exec, every task would inherit the supervisor's open of <code>/dev/wdt0</code>, which shares the owner's OCB. Any task could then kick as the owner, and the driver would not see the supervisor's death, because the OCB would stay open inside its children.</li><li><code>MsgReceive()</code> returns an <code>rcvid_t</code>. 0 means a pulse; anything else is a message to reply to.</li></ul>
+<h3>2. The integration API: three calls</h3>
+<p>A process becomes supervisable by including <code>include/hw_client.h</code>, a header-only client:</p>
+<pre><code class="lang-c">int coid = hw_client_register(&quot;ctrl&quot;, 300);   // once, after start (retries ~2 s)
+hw_client_progress(coid, ++work_counter);     // after each unit of REAL work
+hw_client_alive(coid, ++beat);                // optional liveness (shown, never trusted)</code></pre>
+<p>Inside, <code>hw_client_register()</code> is <code>name_open(&quot;honestwd&quot;)</code> plus one <code>MsgSend()</code> of a REGISTER message. The other two are <code>MsgSendPulse()</code> calls, which never block, so a slow supervisor can never stall the caller:</p>
+<pre><code class="lang-c">static inline int hw_client_progress(int coid, uint32_t counter)
+{
+    return MsgSendPulse(coid, -1, HW_PULSE_PROGRESS, (int)counter);
+}</code></pre>
+<p>The demo task <code>target/demo/hwtask.c</code> uses exactly these calls. Its main loop reports progress after each unit of work; a separate heartbeat thread reports ALIVE every 50 ms, no matter what the main loop does:</p>
+<pre><code class="lang-c">/* main loop, at &lt;hz&gt;, FIFO 20 */
+do_work(progress);
+hw_client_progress(coid, ++progress);
+
+/* heartbeat thread */
+hw_client_alive(coid, ++seq);</code></pre>
+<p>The heartbeat is the classic "I'm alive" signal. The supervisor records it for display and <strong>never</strong> counts it as health. Only a progress counter that <strong>advances</strong> counts:</p>
+<pre><code class="lang-c">/* Replayed or frozen counters are not progress (wrap-safe comparison). */
+if (t-&gt;have_progress &amp;&amp; (int32_t)(counter - t-&gt;progress) &lt;= 0) return 0;
+t-&gt;have_progress = 1;
+t-&gt;progress = counter;
+t-&gt;last_progress_ns = now_ns;</code></pre>
+<h3>3. Only the spawned process may speak for a task</h3>
+<p>The supervisor spawns each task with <code>posix_spawn()</code>, remembers its pid, and accepts a registration only from that pid (<code>info.pid</code> comes from the kernel, not from the message):</p>
+<pre><code class="lang-c">if (i &lt; 0 || T[i].pid != info.pid) {
+    ev(&quot;REJECT register &#x27;%s&#x27; from pid %d (not the supervised process)&quot;, msg.reg.name, (int)info.pid);
+    MsgError(rcvid, EPERM);</code></pre>
+<p>Pulses are then matched to tasks by the server connection ID (<code>scoid</code>) of the registered connection, so another process cannot send progress on a task's behalf.</p>
+<h3>4. Every tick: decide, act, then kick or not</h3>
+<p>On each timer pulse, <code>hw_policy_tick()</code> checks every task:</p>
+<ul><li>HEALTHY, but no advancing progress for longer than its deadline: STALLED.</li><li>STALLED or DEAD (disconnect pulse or <code>waitpid</code>): restart it (SIGKILL, reap, <code>posix_spawn</code>). A restarted task gets a 2-second grace window to register and prove progress afresh.</li><li>After <code>-r</code> restarts (default 3) within the crash-loop window (<code>-w</code>, default 60 s), the next failure makes the task FAILED and <strong>escalates</strong>.</li></ul>
+<p>Then the kick decision for honest mode:</p>
+<pre><code class="lang-c">*kick = !p-&gt;escalated &amp;&amp; recovering_ok;
+/* A stalled/dead task that is being restarted this tick is inside the
+ * bounded ladder: allow the kick so the restart can complete. */</code></pre>
+<p>Escalation writes one line of "last words" to <code>/data/honestwd/lastwords</code>, <code>fsync()</code>s it, and withholds kicks for the rest of this boot. The hardware does the rest.</p>
+<p>The escalation ladder:</p>
+<table><thead><tr><th>Fault</th><th>Who notices</th><th>What happens</th></tr></thead><tbody><tr><td>A task stops making progress (deadlock, or an endless loop at its own priority)</td><td>supervisor, within deadline + one tick</td><td>kill and restart the task; kicks continue</td></tr><tr><td>A task crashes</td><td>disconnect pulse / <code>waitpid</code></td><td>restart; kicks continue</td></tr><tr><td>A task keeps failing (crash loop): 3 restarts within 60 s, then a 4th failure</td><td>restart budget</td><td>last words, kicks withheld, <strong>hardware reset</strong></td></tr><tr><td>The supervisor dies or cannot run</td><td>nobody, by design</td><td>kicks stop by themselves, <strong>hardware reset</strong></td></tr></tbody></table>
+<p><code>-m naive</code> turns the same program into a timer-driven kicker: it records the same states but kicks on every tick and never restarts anything. That is the pattern you compare against later.</p>
+<figure><img src="../diagrams/escalation-ladder.png" alt="Escalation ladder: restart within a bounded grace, crash-loop, withhold kicks, hardware reset, honest boot cause" loading="lazy"><figcaption>Escalation ladder: restart within a bounded grace, crash-loop, withhold kicks, hardware reset, honest boot cause</figcaption></figure><div class="stepnav"><a class="btn ghost" href="#read-the-boot-cause-after-the-reset">&larr; Back</a><a class="btn" href="#inject-faults">Next: Inject faults &rarr;</a></div></section>
+<section class="step" id="inject-faults"><div class="kicker">Step 10 of 15</div><h2>Inject faults</h2><p class="duration">&#9201; 15:00</p><p>Keep terminal 1 on <code>tail -f $VM/output/qemu.out</code> and <code>wdtop</code> open in terminal 2. Every <code>hwfault</code> command first stamps a <code>MARK</code> line into the supervisor's log on the target clock, so detection latency can be read straight from the log: <code>DETECT</code> time minus <code>MARK</code> time.</p>
+<p>All blocks in this step are <strong>OBSERVED</strong> in one session on the serial console (QNX 8.0 on QEMU x86_64, KVM, 1 vCPU, 2026-12-15 ~14:32–14:35 UTC), in the order shown. The numbers are single runs, not statistics.</p>
+<h3>Fault 1: deadlock (<code>hang</code>)</h3>
+<pre><code class="lang-bash">tools/qnx/tssh.sh /data/hw/hwfault hang ctrl</code></pre>
+<p><code>ctrl</code>'s main loop and its logger thread take two mutexes in opposite orders: a real ABBA deadlock. The heartbeat thread keeps sending ALIVE. In <code>wdtop</code>, ALIVE keeps climbing while AGE climbs past 300.</p>
+<pre><code>[honestwd     46.428] MARK FAULT hang ctrl (from pid 679962)
+[honestwd     46.801] DETECT ctrl: ctrl made no progress (progress age 379 ms, deadline 300 ms)
+[honestwd     46.805] RESTART ctrl -&gt; pid 704530 (restart #1)
+[honestwd     46.806] REGISTER ctrl pid 704530
+[honestwd     46.820] HEALTHY ctrl (progress 1)</code></pre>
+<p>Detection took 373 ms here: the 300 ms deadline plus up to one 100 ms tick. Fault to healthy again took 392 ms. The machine was not reset: a deadlock that a restart can fix is fixed by a restart.</p>
+<h3>Fault 2: an endless loop at the task's own priority (<code>spin</code>)</h3>
+<pre><code class="lang-bash">tools/qnx/tssh.sh /data/hw/hwfault spin ctrl</code></pre>
+<p><code>ctrl</code>'s main loop now spins forever at <code>SCHED_FIFO</code> 20. On one vCPU, its own heartbeat thread and the other tasks at 20 stop running too. The supervisor does not: its tick pulse arrives at priority 50, preempts the spinning task, sees no progress past the deadline, and kills and restarts <code>ctrl</code>. It does not escalate.</p>
+<pre><code>[honestwd     50.569] MARK FAULT spin ctrl (from pid 720922)
+[honestwd     50.901] DETECT ctrl: ctrl made no progress (progress age 330 ms, deadline 300 ms)
+[honestwd     50.904] RESTART ctrl -&gt; pid 729106 (restart #2)
+[honestwd     50.905] REGISTER ctrl pid 729106
+[honestwd     50.919] HEALTHY ctrl (progress 1)</code></pre>
+<p><code>sensor</code> (deadline 500 ms) was starved too while <code>ctrl</code> spun, but <code>ctrl</code>'s shorter deadline expired first, so only <code>ctrl</code> was restarted. The challenge asks you to predict what happens when the task with the longest deadline spins instead.</p>
+<figure><img src="img/06-spin-loop-preempted-and-restarted.jpg" alt="Live capture (run film-CAP-07S): the supervisor&#x27;s higher-priority tick preempts the spinning task, detects it and restarts it" loading="lazy"><figcaption>Live capture (run film-CAP-07S): the supervisor's higher-priority tick preempts the spinning task, detects it and restarts it</figcaption></figure>
+<h3>Fault 3: crash</h3>
+<pre><code class="lang-bash">tools/qnx/tssh.sh /data/hw/hwfault crash ctrl</code></pre>
+<pre><code>[honestwd     55.051] MARK FAULT crash ctrl (from pid 761882)
+[honestwd     55.206] DISCONNECT ctrl (process gone)
+[honestwd     55.301] EXIT ctrl pid 729106 signal 11
+[honestwd     55.302] DETECT ctrl: ctrl died (progress age 252 ms, deadline 300 ms)
+[honestwd     55.303] RESTART ctrl -&gt; pid 786450 (restart #3)
+[honestwd     55.304] REGISTER ctrl pid 786450
+[honestwd     55.320] HEALTHY ctrl (progress 1)</code></pre>
+<p>The kernel's disconnect pulse reports the death first; the next tick reaps the process (<code>signal 11</code> is <code>SIGSEGV</code>) and restarts it.</p>
+<h3>Fault 4: crash loop, then a hardware reset</h3>
+<p><code>ctrl</code> has now been restarted three times. Restarts count against its budget only while they are inside the 60 s window, so <strong>wait a minute</strong> before this fault to see the full sequence. (Try it without waiting, too, and count the RESTART lines.)</p>
+<pre><code class="lang-bash">tools/qnx/tssh.sh /data/hw/hwfault crashloop ctrl</code></pre>
+<p><code>hwfault</code> creates <code>/tmp/hw_crashloop_ctrl</code> and crashes <code>ctrl</code>. Every new <code>ctrl</code> process sees the flag and crashes about 150 ms after it starts. The supervisor restarts it three times within 60 s; the fourth failure escalates.</p>
+<pre><code>[honestwd    126.816] MARK FAULT crashloop ctrl (from pid 839706)
+[honestwd    126.937] DISCONNECT ctrl (process gone)
+[honestwd    127.001] EXIT ctrl pid 786450 signal 11
+[honestwd    127.002] DETECT ctrl: ctrl died (progress age 191 ms, deadline 300 ms)
+[honestwd    127.004] RESTART ctrl -&gt; pid 864274 (restart #4)
+...
+[honestwd    127.403] RESTART ctrl -&gt; pid 868370 (restart #5)
+...
+[honestwd    127.803] RESTART ctrl -&gt; pid 872466 (restart #6)
+[honestwd    127.804] REGISTER ctrl pid 872466
+[honestwd    127.821] HEALTHY ctrl (progress 1)
+[honestwd    128.118] DISCONNECT ctrl (process gone)
+[honestwd    128.201] EXIT ctrl pid 872466 signal 11
+[honestwd    128.202] ESCALATE ctrl: 3 restarts in 60s, still dying
+[honestwd    128.246] WITHHOLD kicks permanently; hardware reset in &lt;= 2998 ms
+[honestwd    128.247] NO-KICK: not every task proved progress
+
+non UEFI or UEFI+CSM boot
+...
+Startup complete
+honestwd: boot Tue Dec 15 14:33:47 UTC 2026 mode=honest backend=esb
+[wdtd      1.974] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+[honestwd      1.982] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 60s, still dying</code></pre>
+<p>(The restart numbers are #4 to #6 because the counter in the message counts every restart this boot; the budget counts only those inside the window.) After the reset the system says why it rebooted: the chip's flag says WATCHDOG, and the supervisor's last words say which task and why. <code>autostart.sh</code> deletes the crash-loop flags at boot, so the stack comes back healthy.</p>
+<figure><img src="img/03-crashloop-escalated-kicks-withheld.jpg" alt="Live capture (run film-CAP-04): three restarts in 60 s, then the supervisor escalates and withholds every kick" loading="lazy"><figcaption>Live capture (run film-CAP-04): three restarts in 60 s, then the supervisor escalates and withholds every kick</figcaption></figure>
+<h3>Fault 5: a runaway at the highest application priority</h3>
+<pre><code class="lang-bash">tools/qnx/tssh.sh /data/hw/hwfault runaway &amp;</code></pre>
+<p><code>hwfault</code> raises itself to the highest <code>SCHED_FIFO</code> priority it is allowed, at most 253 (QNX 8 reserves 254 and 255), and spins. On one vCPU, nothing at a lower priority runs again: not the tasks, not the supervisor, not the driver, not <code>sshd</code>. No software decides anything. The emulated chip keeps counting, and resets the VM.</p>
+<pre><code>[honestwd     28.539] MARK FAULT runaway fifo-max (from pid 679962)
+
+non UEFI or UEFI+CSM boot
+...
+Startup complete
+honestwd: boot Tue Dec 15 14:34:18 UTC 2026 mode=honest backend=esb
+[honestwd      1.334] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)</code></pre>
+<p><code>hwfault</code> also prints the priority it actually got (<code>runaway: spinning at SCHED_FIFO &lt;n&gt; forever</code>) to its own terminal. <span class="verify" title="on target: the priority value printed">Expected, not yet verified: on target: the priority value printed</span></p>
+<aside class="negative"><span class="aside-label">Watch out</span><p>This fault depends on <code>-smp 1</code>. With more vCPUs the runaway takes one CPU, the supervisor keeps running on another, and (correctly) nothing is reset. Try it in the challenge.</p></aside>
+<p><code>killsup</code>, the sixth fault, is the one you already ran in "Start the stack and watch the hardware reset the VM".</p>
+<figure><img src="../../evidence/bench/bench-20261215T143716Z/charts/detect.png" alt="Measured over 66 faults (bench-20261215T143716Z): detection per run for deadlock, endless loop and crash" loading="lazy"><figcaption>Measured over 66 faults (bench-20261215T143716Z): detection per run for deadlock, endless loop and crash</figcaption></figure>
+<figure><img src="../../evidence/bench/bench-20261215T143716Z/charts/ladder.png" alt="Measured: unrecoverable faults end in a hardware reset and service returns about 1.2 s later" loading="lazy"><figcaption>Measured: unrecoverable faults end in a hardware reset and service returns about 1.2 s later</figcaption></figure><div class="stepnav"><a class="btn ghost" href="#the-supervisor-progress-not-liveness">&larr; Back</a><a class="btn" href="#naive-versus-honest">Next: Naive versus honest &rarr;</a></div></section>
+<section class="step" id="naive-versus-honest"><div class="kicker">Step 11 of 15</div><h2>Naive versus honest</h2><p class="duration">&#9201; 10:00</p><p>Now run the same faults against a timer-driven kick. Switch the mode and reboot:</p>
+<pre><code class="lang-bash">tools/qnx/tssh.sh &#x27;echo naive &gt; /data/hw/mode; sync&#x27;
+bash tools/qnx/run_qemu.sh $VM stop; bash tools/qnx/run_qemu.sh $VM start
+# the stack starts at boot in naive mode
+tools/qnx/tssh.sh /data/hw/hwfault hang ctrl</code></pre>
+<p>The project's bench ran this once on the target (<code>evidence/bench/bench-20261215T143716Z</code>): in naive mode the deadlocked <code>ctrl</code> stayed STALLED for the whole 30 s test (progress age 30 163 ms), the watchdog kept being fed every 100 ms throughout the hang, and the VM was never reset. The <code>wdtop</code> frame below shows what to expect; it is drawn from the code, not a capture.</p>
+<p>In naive mode the supervisor kicks on every timer tick. A timer-driven kick proves the kicker runs; it cannot prove the work progresses. <code>wdtop</code> shows the mode in red. Watch three columns for a minute:</p>
+<ul><li><code>ctrl</code> ALIVE keeps climbing: the heartbeat says all is well.</li><li><code>kicks sent</code> keeps climbing and <code>withheld</code> stays at 0: the hardware is fed.</li><li><code>ctrl</code> PROGRESS is frozen and AGE grows without limit. The controller is dead in all but name, and nothing will ever reset it.</li></ul>
+<p>(Our naive mode still computes the STALLED state, so that <code>wdtop</code> can show you what a plain timer kicker cannot see. A real timer kicker has no such column.)</p>
+<p><strong>Expected output</strong> (wdtop after ~60 s) <span class="verify" title="on target">Expected, not yet verified: on target</span></p>
+<pre><code>  mode: NAIVE (timer kicks)   prev reset: normal power-on
+  TASK     STATE          PID   PROGRESS    ALIVE    AGE ms  RESTART
+  ctrl     STALLED      &lt;pid&gt;     &lt;frozen&gt;   &lt;climbing&gt; &lt;~60000&gt;/300   0
+  ...
+  kicks sent &lt;climbing&gt;   withheld 0
+  hardware: Intel 6300ESB  ARMED  timeout 2998 ms  last kick &lt;~100&gt; ms ago</code></pre>
+<p>Fill in the comparison as you go (one row per fault, same commands in both modes):</p>
+<table><thead><tr><th>Fault</th><th>Naive (timer kicks)</th><th>Honest (progress kicks)</th></tr></thead><tbody><tr><td><code>hang ctrl</code></td><td>stays hung; kicks continue; no reset</td><td>restart; detected p50 318 ms over 20 bench runs (373 ms in the single run shown above)</td></tr><tr><td><code>crash ctrl</code></td><td>stays dead; kicks continue</td><td>restart; service back</td></tr><tr><td><code>spin ctrl</code></td><td>spins forever; kicks continue (the tick at 50 preempts it)</td><td>restart; service back</td></tr><tr><td><code>crashloop ctrl</code></td><td>stays dead; kicks continue</td><td>3 restarts within 60 s, the 4th failure escalates: hardware reset with last words</td></tr><tr><td><code>killsup</code></td><td>hardware reset (no owner)</td><td>hardware reset (no owner)</td></tr><tr><td><code>runaway</code> (1 vCPU)</td><td>hardware reset</td><td>hardware reset</td></tr></tbody></table>
+<p>The last two rows are the same in both modes. That is the point of the hardware: some failures leave no software able to act. The first four rows are what a timer-driven kick cannot see. That is not a flaw of timer kickers such as QNX's <code>wdtkick</code>, which is the right tool to show that the OS is running; it is a different question, and this codelab adds the application's answer.</p>
+<p>When you are done, go back to honest mode:</p>
+<pre><code class="lang-bash">qssh &#x27;echo honest &gt; /data/hw/mode; sync&#x27;</code></pre>
+<figure><img src="img/01-naive-watchdog-still-fed-ctrl-stalled.jpg" alt="Live capture (run film-CAP-02): naive mode — the watchdog is still fed while ctrl has made no progress" loading="lazy"><figcaption>Live capture (run film-CAP-02): naive mode — the watchdog is still fed while ctrl has made no progress</figcaption></figure>
+<figure><img src="img/02-honest-hang-detected-restarted-healthy.jpg" alt="Live capture (run film-CAP-03): honest mode — the same deadlock is detected, ctrl is restarted and healthy again" loading="lazy"><figcaption>Live capture (run film-CAP-03): honest mode — the same deadlock is detected, ctrl is restarted and healthy again</figcaption></figure>
+<figure><img src="../../evidence/bench/bench-20261215T143716Z/charts/naive_vs_honest.png" alt="Measured: the same deadlock under the two policies" loading="lazy"><figcaption>Measured: the same deadlock under the two policies</figcaption></figure><div class="stepnav"><a class="btn ghost" href="#inject-faults">&larr; Back</a><a class="btn" href="#challenge-predict-then-observe">Next: Challenge: predict, then observe &rarr;</a></div></section>
+<section class="step" id="challenge-predict-then-observe"><div class="kicker">Step 12 of 15</div><h2>Challenge: predict, then observe</h2><p class="duration">&#9201; 10:00</p><p>For each change, <strong>write your prediction down first</strong>, then run it. Run the stack by hand so that you can change the arguments: set the mode to <code>off</code>, reboot, then in an interactive session (<code>qssh -t</code>) start the driver and the supervisor in the foreground:</p>
+<pre><code class="lang-bash">export PCI_HW_MODULE=${PCI_HW_MODULE:-/lib/dll/pci/pci_hw-Intel_x86.so}
+mkdir -p /tmp/hw &amp;&amp; cp /data/hw/hwtask /tmp/hw/
+/data/hw/wdtd -b esb &amp;
+waitfor /dev/wdt0 5
+/data/hw/honestwd -T 3000 -r 3 -w 60000 -x /tmp/hw/hwtask ctrl:300:100 sensor:500:50 comms:1000:10</code></pre>
+<ol><li><strong>Loosen a deadline.</strong> Use <code>ctrl:1000:100</code> and run <code>hwfault hang ctrl</code> from another session. When does DETECT appear relative to the MARK? Why can it never be less than the deadline?</li><li><strong>A deadline the task cannot meet.</strong> Use <code>ctrl:300:2</code> (two progress reports a second against a 300 ms deadline). Predict the sequence of events and how it ends. (Hint: count restarts.)</li><li><strong>Smaller restart budget.</strong> Use <code>-r 1</code> and <code>hwfault crashloop ctrl</code>. How many RESTART lines do you get before ESCALATE?</li><li><strong>Same-priority starvation.</strong> Run <code>hwfault spin comms</code> (deadline 1000 ms). <code>ctrl</code> and <code>sensor</code> run at the same FIFO priority 20 on one vCPU. Which tasks get restarted, in what order, and why? Compare with <code>hwfault spin ctrl</code>.</li><li><strong>Longer and shorter hardware timeouts.</strong> Use <code>-T 10000</code>, then <code>-T 400</code>. What does the driver report for each, and why does one of them fail? (Read the range check in <code>io_devctl</code>.)</li><li><strong>More CPUs.</strong> Stop the VM, start it with <code>QEMU_SMP=2 bash $REPO/tools/qnx/run_qemu.sh $VM start</code>, and run <code>hwfault runaway</code>. Does the VM reset? Is that right?</li></ol>
+<p><strong>Observed results</strong> <span class="verify" title="on target: fill one line per challenge">Expected, not yet verified: on target: fill one line per challenge</span></p>
+<pre><code>1. DETECT - MARK = &lt;your result&gt; ms
+2. &lt;sequence&gt;
+3. RESTART lines before ESCALATE: &lt;your result&gt;
+4. spin comms: &lt;which tasks restarted, in order&gt;
+5. -T 10000 -&gt; &lt;your result&gt; ms; -T 400 -&gt; WDT START failed: Invalid argument
+6. -smp 2 runaway: {reset or not}</code></pre><div class="stepnav"><a class="btn ghost" href="#naive-versus-honest">&larr; Back</a><a class="btn" href="#reset">Next: Reset &rarr;</a></div></section>
+<section class="step" id="reset"><div class="kicker">Step 13 of 15</div><h2>Reset</h2><p class="duration">&#9201; 3:00</p><p><strong>Back to a clean state on the target:</strong></p>
+<pre><code class="lang-bash">qssh &#x27;echo off &gt; /data/hw/mode; rm -f /tmp/hw_crashloop_*; rm -f /data/honestwd/lastwords; sync&#x27;</code></pre>
+<p>If the watchdog is armed, it cannot be stopped. Either let it reset the guest (<code>qssh /data/hw/hwfault killsup</code>) or restart QEMU from the host:</p>
+<pre><code class="lang-bash">bash $REPO/tools/qnx/run_qemu.sh $VM stop
+bash $REPO/tools/qnx/run_qemu.sh $VM start</code></pre>
+<p><strong>Remove the project from the target completely:</strong> <code>qssh &#x27;rm -rf /data/hw /data/honestwd; sync&#x27;</code>.</p>
+<p><strong>Start again from a fresh image</strong> (on the host):</p>
+<pre><code class="lang-bash">cd $VM &amp;&amp; mkqnximage --wipe     # or: rm -rf $VM and repeat the boot step</code></pre>
+<p><code>qemu.out</code> may be overwritten when QEMU starts again. Copy it first if you want to keep a run.</p><div class="stepnav"><a class="btn ghost" href="#challenge-predict-then-observe">&larr; Back</a><a class="btn" href="#troubleshooting">Next: Troubleshooting &rarr;</a></div></section>
+<section class="step" id="troubleshooting"><div class="kicker">Step 14 of 15</div><h2>Troubleshooting</h2><p class="duration">&#9201; 5:00</p><p><strong><code>qcc</code> fails with a licence error, or <code>mkqnximage</code> refuses to run</strong></p>
+<ul><li>Your licence is not deployed. Open QNX Software Center, go to <em>Manage licenses</em>, deploy it, then open a new shell and <code>source ~/qnx800/qnxsdp-env.sh</code> again.</li><li>No licence at all? You can still read the code and run <code>make test</code> on the host. Every target step needs SDP 8.0.</li></ul>
+<p><strong><code>mkqnximage</code> refuses to build in a directory that is not empty</strong></p>
+<ul><li>The only thing that should be in the directory before the first build is <code>local/snippets/post_start.custom</code>, as shown (that is how the observed image was built). If <code>mkqnximage</code> still refuses, see <code>mkqnximage --help</code> for your SDP's option to force a build.</li></ul>
+<p><strong><code>ssh: connect to host 127.0.0.1 port 11022: Connection refused</code>, or QEMU fails with "Could not set up host forwarding rule"</strong></p>
+<ul><li>The guest is still booting: wait and retry. Check <code>$VM/output/qemu.out</code>.</li><li>Something else uses port 11022: <code>ss -ltnp | grep 11022</code>. Stop it, or change <code>11022</code> in <code>run_qemu.sh</code>, <code>tools/qnx/tssh.sh</code> and your <code>qssh</code> alias.</li></ul>
+<p><strong>ssh asks for a password</strong></p>
+<ul><li>The image was built without <code>--ssh-ident</code> or with another key. Rebuild with <code>--ssh-ident=$HOME/.ssh/id_ed25519.pub</code>.</li></ul>
+<p><strong><code>pci-server</code> is not running, or <code>wdtd</code> says <code>esb: no 8086:25ab on the PCI bus</code></strong></p>
+<ul><li>Check that QEMU was started with the device: <code>ps -ef | grep [i]6300esb</code> on the host.</li><li>The default <code>mkqnximage</code> QEMU image starts <code>pci-server</code>: the boot log prints <code>---&gt; Starting PCI Services</code> (observed). If yours does not, check <code>pidin ar | grep pci</code> and the image's startup scripts in <code>output/build/</code>.</li><li><code>wdtd</code> crashes or <code>libpci</code> reports a missing hardware module when started by hand: <code>PCI_HW_MODULE</code> is not set in your shell. <code>autostart.sh</code> sets it if it is unset; by hand, export the same value that <code>pci-server</code> was started with (look at the image's startup script in <code>output/build/</code>; <code>autostart.sh</code> looks for <code>/lib/dll/pci/pci_hw-Intel_x86.so</code>, then <code>/proc/boot/pci_hw-Intel_x86.so</code>).</li></ul>
+<p><strong>The 6300ESB cannot be used at all: use the IB700 fallback</strong></p>
+<ul><li>Start QEMU with the ISA watchdog and tell the driver to use it:<pre><code class="lang-bash">bash $REPO/tools/qnx/run_qemu.sh $VM stop
+WDT=ib700 bash $REPO/tools/qnx/run_qemu.sh $VM start
+qssh &#x27;echo ib700 &gt; /data/hw/backend; sync&#x27;      # autostart then runs wdtd -b ib700</code></pre></li><li><code>autostart.sh</code> never falls back to the IB700 by itself: that ISA part cannot be detected, so <code>wdtd</code> could "arm" a chip that is not there. Choose it explicitly, as above.</li><li>By hand: <code>/data/hw/wdtd -b ib700 &amp;</code>. The IB700 uses I/O ports <code>0x441</code>/<code>0x443</code>, rounds the timeout to a whole even number of seconds (2 to 30 s), and has no boot-cause flag.</li></ul>
+<p><strong><code>ThreadCtl(_NTO_TCTL_IO): Operation not permitted</code>, <code>mmap_device_memory</code> fails, or <code>pci_device_attach</code> is refused</strong></p>
+<ul><li>Run <code>wdtd</code> as root. On an image with security policies, <code>wdtd</code> needs the I/O privilege and physical-memory mapping abilities, and <code>honestwd</code> needs to change priorities and spawn.</li><li><code>pci_device_attach: ...</code> with an "owner" error means another driver already owns the chip, for example a second <code>wdtd</code>. <code>slay wdtd</code> and start one.</li></ul>
+<p><strong><code>honestwd: WDT START failed: Device or resource busy</code></strong></p>
+<ul><li>The driver is already armed by another owner in this boot, or <code>wdtd</code> was restarted and found the chip already locked. It cannot be disarmed: reboot.</li></ul>
+<p><strong><code>WDT START failed</code> with <code>EPERM</code> ("Operation not permitted")</strong></p>
+<ul><li>START needs an open for writing. Open <code>/dev/wdt0</code> with <code>O_RDWR</code> (as <code>honestwd</code> does), and run as root: the device node is mode <code>0600</code>.</li></ul>
+<p><strong><code>WDT START failed</code> with <code>EIO</code> (an I/O error)</strong></p>
+<ul><li>The driver wrote ENABLE + LOCK but the lock register did not read back as armed, so it refused to report "armed". Check the <code>esb: lock 0x68 &lt;- 0x03 ... register now 0x..</code> line in the driver's log, and that QEMU really has <code>-device i6300esb</code>.</li></ul>
+<p><strong>The VM resets over and over</strong></p>
+<ul><li>Something in the boot-time configuration fails every time: for example a task binary missing from <code>/data/hw</code>, or a deadline the task cannot meet left in <code>autostart.sh</code>. Each boot the supervisor restarts the task, gives up and lets the dog fire.</li><li>Crash-loop flags are not the cause: they live in <code>/tmp</code> and <code>autostart.sh</code> deletes them at boot. <code>hwfault clear</code> removes them during a session.</li><li>To break the loop, boot once <strong>without</strong> a watchdog device. The 6300ESB backend then finds no chip and exits, <code>/dev/wdt0</code> never appears, and <code>autostart.sh</code> gives up (<code>honestwd: /dev/wdt0 did not appear</code>). Log in and switch the stack off:<pre><code class="lang-bash">bash $REPO/tools/qnx/run_qemu.sh $VM stop
+WDT=none bash $REPO/tools/qnx/run_qemu.sh $VM start
+sleep 20; qssh &#x27;echo off &gt; /data/hw/mode; sync&#x27;
+bash $REPO/tools/qnx/run_qemu.sh $VM stop; bash $REPO/tools/qnx/run_qemu.sh $VM start</code></pre></li></ul>
+<p><strong><code>honestwd: already running</code></strong></p>
+<ul><li><code>autostart.sh</code> does nothing if <code>/dev/wdt0</code> already exists. The stack is up; use <code>wdtop</code>.</li></ul>
+<p><strong><code>wdtop</code> shows <code>supervisor: STALE</code></strong></p>
+<ul><li>The supervisor did not answer within 300 ms: it is dead or starved. That is what <code>wdtop</code> is for. Check the console log in <code>qemu.out</code>.</li></ul><div class="stepnav"><a class="btn ghost" href="#reset">&larr; Back</a><a class="btn" href="#what-you-built-and-where-it-leads">Next: What you built, and where it leads &rarr;</a></div></section>
+<section class="step" id="what-you-built-and-where-it-leads"><div class="kicker">Step 15 of 15</div><h2>What you built, and where it leads</h2><p class="duration">&#9201; 2:00</p><p>You built:</p>
+<ul><li>a PCI device driver for a real Intel watchdog part, with <code>libpci</code> and <code>mmap_device_memory()</code>;</li><li>a resource manager with custom <code>devctl()</code> commands, one owner, and no way to disarm;</li><li>a supervisor that uses <code>name_attach()</code>, pulses, a timer pulse at an explicit priority and disconnect pulses to kick the hardware only for proven progress, with bounded restarts and escalation;</li><li>a three-call client API (<code>include/hw_client.h</code>) that makes any process supervisable;</li><li>an honest boot-cause report that survives the reset;</li><li>and a habit: verify hardware by its behaviour, not by a register read-back (the config-cycle width step);</li></ul>
+<p>and you watched a VM get reset by its (emulated) hardware when software could no longer act.</p>
+<p>Where to take it next:</p>
+<ul><li>Drive the watchdog of a physical board with the same supervisor. That has not been done in this project.</li><li>Make the progress report richer: for example require each control cycle to report its output and check it against a plausibility bound.</li><li>Read QNX's <code>wdtkick</code> utility documentation. <code>wdtkick</code> is a useful BSP tool that kicks a watchdog on a fixed period to show the OS is running. This codelab builds on the same hardware path and makes the kick conditional on proof of application progress.</li></ul>
+<p>Reference documentation:</p>
+<ul><li>QNX 8.0 <code>libpci</code>: <code>pci_device_find()</code>, <code>pci_device_attach()</code>, <code>pci_device_read_ba()</code>.</li><li><code>mmap_device_memory()</code>, <code>ThreadCtl()</code>, <code>resmgr_attach()</code>, <code>iofunc_devctl_default()</code>.</li><li><code>name_attach()</code>, <code>MsgReceive()</code>, <code>MsgSendPulse()</code>, <code>timer_create()</code>, <code>_PULSE_CODE_DISCONNECT</code>.</li><li>QEMU invocation: <code>-device i6300esb</code>, <code>-action watchdog=reset</code>.</li></ul><div class="stepnav"><a class="btn ghost" href="#troubleshooting">&larr; Back</a><a class="btn" href="https://github.com/nishiepandey/honest-watchdog">Done &mdash; open the repository &rarr;</a></div></section>
+</main></div>
+<footer>Honest Watchdog &middot; Apache-2.0 &middot; <a href="https://github.com/nishiepandey/honest-watchdog">github.com/nishiepandey/honest-watchdog</a></footer>
+<script>
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll("section.step"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav a[data-step]"));
+  var bar = document.getElementById("bar"), paged = true;
+  document.querySelectorAll("pre").forEach(function (pre) {
+    var b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+    b.addEventListener("click", function () {
+      var t = pre.querySelector("code") ? pre.querySelector("code").innerText : pre.innerText;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1200); }, function () {});
+    });
+    pre.appendChild(b);
+  });
+  function idx() { var h = location.hash.slice(1); for (var i = 0; i < steps.length; i++) if (steps[i].id === h) return i; return 0; }
+  function show() {
+    var i = idx();
+    steps.forEach(function (s, k) { s.classList.toggle("current", k === i); });
+    links.forEach(function (a, k) { a.classList.toggle("active", k === i); a.classList.toggle("done", k < i); });
+    bar.style.width = (steps.length ? (100 * (i + 1) / steps.length) : 0) + "%";
+    if (paged && location.hash) window.scrollTo(0, document.querySelector(".progress").offsetTop);
+  }
+  document.body.classList.add("paged");
+  var nav = document.getElementById("nav");
+  document.getElementById("navtoggle").addEventListener("click", function () { nav.classList.toggle("open"); });
+  links.forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); }); });
+  window.addEventListener("hashchange", show);
+  document.addEventListener("keydown", function (e) {
+    if (!paged || e.target.tagName === "INPUT") return;
+    var i = idx();
+    if (e.key === "ArrowRight" && i < steps.length - 1) location.hash = steps[i + 1].id;
+    if (e.key === "ArrowLeft" && i > 0) location.hash = steps[i - 1].id;
+  });
+  document.getElementById("viewall").addEventListener("click", function () {
+    paged = !paged; document.body.classList.toggle("paged", paged);
+    this.textContent = paged ? "Show all steps on one page" : "Show one step at a time";
+  });
+  show();
+})();
+</script>
+</body></html>

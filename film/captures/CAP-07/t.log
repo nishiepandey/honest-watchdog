@@ -1,0 +1,17 @@
+Script started on 2026-12-15 20:31:22+05:30 [COMMAND="echo '$ pidin | grep -E "wdtd|honestwd|hwtask"'; tools/qnx/tssh.sh "pidin | grep -E 'pid|wdtd|honestwd|hwtask'"" <not executed on terminal>]
+$ pidin | grep -E "wdtd|honestwd|hwtask"
+     pid tid name                         prio STATE          Blocked                     
+  282643   1 data/hw/honestwd              20f RECEIVE        1                           
+  389122   1 data/hw/wdtd                  50f RECEIVE        1                           
+  405522   1 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405522   2 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405522   3 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405525   1 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405525   2 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405525   3 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405526   1 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405526   2 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  405526   3 tmp/hw/hwtask                 20f NANOSLEEP                                  
+  679962   1 proc/boot/pidin               10r REPLY          1                           
+
+Script done on 2026-12-15 20:31:22+05:30 [COMMAND_EXIT_CODE="0"]

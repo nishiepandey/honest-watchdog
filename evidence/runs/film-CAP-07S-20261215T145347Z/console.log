@@ -1,0 +1,5 @@
+2026-12-15T14:54:02.256371Z 20609.924798 | [honestwd     55.801] MARK FAULT spin ctrl (from pid 753694)
+2026-12-15T14:54:02.657490Z 20610.325917 | [honestwd     56.125] DETECT ctrl: ctrl made no progress (progress age 330 ms, deadline 300 ms)
+2026-12-15T14:54:02.657727Z 20610.326158 | [honestwd     56.129] RESTART ctrl -> pid 761874 (restart #1)
+2026-12-15T14:54:02.657970Z 20610.326400 | [honestwd     56.130] REGISTER ctrl pid 761874
+2026-12-15T14:54:02.658108Z 20610.326538 | [honestwd     56.143] HEALTHY ctrl (progress 1)

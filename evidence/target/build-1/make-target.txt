@@ -1,0 +1,11 @@
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/wdtd target/wdt/wdtd.c -lpci
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/honestwd target/supervisor/honestwd.c core/hw_policy.c
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/hwtask target/demo/hwtask.c
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/hwfault target/tools/hwfault.c
+qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -o out/x86_64/wdtop target/tools/wdtop.c core/hw_policy.c
+sha256sum out/x86_64/wdtd out/x86_64/honestwd out/x86_64/hwtask out/x86_64/hwfault out/x86_64/wdtop > out/x86_64/SHA256SUMS
+e43e5a2aca328eb361aabd1832e87fbde3dfb3e8276ef9b7045dcfcef2247921  out/x86_64/wdtd
+37bbf97b126e5b2eb22cbde07b896a99fa1ebecbbf606026258e37bf2c8faf7e  out/x86_64/honestwd
+cdeb8031dbadf05c94520a79f99530d153d5f75c3f2b2d3442b3aa7fdff2b882  out/x86_64/hwtask
+2751dc843a1592f19c95bc5378bac688e7368489fa7999e999a6d42e2d0d2eea  out/x86_64/hwfault
+5cb146739b1c6858a32f96650dfa19c9c2e27fe4c4cfd38d005cbf4f0933d53d  out/x86_64/wdtop

@@ -1,0 +1,1 @@
+Built 2026-12-15 from the source in this repository (including the runaway's second MARK in hwfault); these are the binaries deployed for bench-20261215T143716Z.

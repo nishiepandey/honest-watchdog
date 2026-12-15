@@ -1,0 +1,70 @@
+run bench-20261215T143716Z -> evidence/bench/bench-20261215T143716Z
+  configuring crash-loop window 3000 ms (reset into new config)
+  hang #0: 369.0 ms detect, 388.0 ms recover
+  hang #1: 313.0 ms detect, 334.0 ms recover
+  hang #2: 319.0 ms detect, 337.0 ms recover
+  hang #3: 318.0 ms detect, 336.0 ms recover
+  hang #4: 327.0 ms detect, 346.0 ms recover
+  hang #5: 324.0 ms detect, 342.0 ms recover
+  hang #6: 326.0 ms detect, 345.0 ms recover
+  hang #7: 315.0 ms detect, 334.0 ms recover
+  hang #8: 325.0 ms detect, 343.0 ms recover
+  hang #9: 318.0 ms detect, 337.0 ms recover
+  hang #10: 328.0 ms detect, 347.0 ms recover
+  hang #11: 317.0 ms detect, 336.0 ms recover
+  hang #12: 314.0 ms detect, 335.0 ms recover
+  hang #13: 312.0 ms detect, 331.0 ms recover
+  hang #14: 308.0 ms detect, 329.0 ms recover
+  hang #15: 317.0 ms detect, 335.0 ms recover
+  hang #16: 326.0 ms detect, 344.0 ms recover
+  hang #17: 316.0 ms detect, 336.0 ms recover
+  hang #18: 312.0 ms detect, 330.0 ms recover
+  hang #19: 294.0 ms detect, 314.0 ms recover
+  crash #0: 113.0 ms detect, 225.0 ms recover
+  crash #1: 152.0 ms detect, 230.0 ms recover
+  crash #2: 118.0 ms detect, 142.0 ms recover
+  crash #3: 117.0 ms detect, 230.0 ms recover
+  crash #4: 115.0 ms detect, 230.0 ms recover
+  crash #5: 122.0 ms detect, 237.0 ms recover
+  crash #6: 108.0 ms detect, 135.0 ms recover
+  crash #7: 123.0 ms detect, 217.0 ms recover
+  crash #8: 117.0 ms detect, 234.0 ms recover
+  crash #9: 117.0 ms detect, 234.0 ms recover
+  crash #10: 163.0 ms detect, 237.0 ms recover
+  crash #11: 119.0 ms detect, 139.0 ms recover
+  crash #12: 112.0 ms detect, 143.0 ms recover
+  crash #13: 138.0 ms detect, 234.0 ms recover
+  crash #14: 113.0 ms detect, 145.0 ms recover
+  crash #15: 163.0 ms detect, 241.0 ms recover
+  crash #16: 122.0 ms detect, 143.0 ms recover
+  crash #17: 203.0 ms detect, 248.0 ms recover
+  crash #18: 152.0 ms detect, 230.0 ms recover
+  crash #19: 114.0 ms detect, 228.0 ms recover
+  spin #0: 307.0 ms detect, 327.0 ms recover
+  spin #1: 317.0 ms detect, 336.0 ms recover
+  spin #2: 321.0 ms detect, 339.0 ms recover
+  spin #3: 316.0 ms detect, 334.0 ms recover
+  spin #4: 317.0 ms detect, 337.0 ms recover
+  spin #5: 313.0 ms detect, 331.0 ms recover
+  spin #6: 316.0 ms detect, 335.0 ms recover
+  spin #7: 319.0 ms detect, 337.0 ms recover
+  spin #8: 314.0 ms detect, 332.0 ms recover
+  spin #9: 317.0 ms detect, 335.0 ms recover
+  naive hang 30s: ctrl STALLED age 30163 ms, hw_reset=False
+  crashloop #0: reset 4198.9 ms, service 1581.5 ms, prev=WATCHDOG: ctrl: 3 restarts in 3s, still dying
+  crashloop #1: reset 4207.9 ms, service 1076.7 ms, prev=WATCHDOG: ctrl: 3 restarts in 3s, still dying
+  crashloop #2: reset 4105.2 ms, service 1246.3 ms, prev=WATCHDOG: ctrl: 3 restarts in 3s, still dying
+  crashloop #3: reset 4120.4 ms, service 1193.6 ms, prev=WATCHDOG: ctrl: 3 restarts in 3s, still dying
+  crashloop #4: reset 4119.3 ms, service 1141.7 ms, prev=WATCHDOG: ctrl: 3 restarts in 3s, still dying
+  runaway #0: reset 3121.6 ms, service 1217.9 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  runaway #1: reset 3031.9 ms, service 1293.5 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  runaway #2: reset 3126.2 ms, service 1745.5 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  runaway #3: reset 3121.1 ms, service 1153.8 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  runaway #4: reset 3115.6 ms, service 1216.2 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  killsup #0: reset 3127.1 ms, service 1203.9 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  killsup #1: reset 3121.7 ms, service 1291.5 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  killsup #2: reset 3102.2 ms, service 1126.5 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  killsup #3: reset 3109.4 ms, service 1204.8 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  killsup #4: reset 3117.9 ms, service 1215.9 ms, prev=WATCHDOG: no last words (supervisor could not run)
+  restoring default crash-loop window (reset)
+done: 66 rows -> evidence/bench/bench-20261215T143716Z/runs.csv

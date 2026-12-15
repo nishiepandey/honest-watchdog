@@ -1,0 +1,7 @@
+{
+ "_doc": "seconds from the first browser frame (host wall clock); source evidence/runs/film-CAP-03-20261215T145146Z",
+ "fault_hang_honest": 11.596,
+ "detect_honest": 11.896,
+ "restart_honest": 11.897,
+ "healthy_honest": 11.897
+}

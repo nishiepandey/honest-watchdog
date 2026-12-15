@@ -1,0 +1,19 @@
+{
+ "cues": "cues.json",
+ "scale": 0.8025947534697173,
+ "seed": 20261215,
+ "end_s": 162.0,
+ "drop": [
+  92.81,
+  95.68
+ ],
+ "provisional_events": [],
+ "stems": [
+  "glass",
+  "mus_felt",
+  "mus_pad",
+  "mus_tension",
+  "mus_timer",
+  "sfx_reset"
+ ]
+}

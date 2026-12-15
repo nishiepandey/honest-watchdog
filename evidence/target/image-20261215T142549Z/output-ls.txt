@@ -1,0 +1,13 @@
+total 176296
+drwxrwxr-x 5 user   user        4096 Dec 15 19:55 .
+drwxrwxr-x 4 user   user        4096 Dec 15 19:55 ..
+drwxrwxr-x 2 user   user        4096 Dec 15 19:55 build
+-rw-rw-r-- 1 user   user         269 Dec 15 19:55 di.params
+-rw-rw-r-- 1 user   user   157135360 Dec 15 19:55 disk-qemu
+-rw-rw-r-- 1 user   user         169 Dec 15 19:55 disk-qemu.vmdk
+-rw-rw-r-- 1 user   user           0 Dec 15 19:55 diskimage.out
+-rw-rw-r-- 1 user   user    10930948 Dec 15 19:55 ifs.bin
+drwxrwxr-x 2 user   user        4096 Dec 15 19:55 inc
+drwxrwxr-x 2 user   user        4096 Dec 15 19:55 option_files
+-rw-rw-r-- 1 user   user        2565 Dec 15 19:55 options
+-rwxrwxr-x 1 user   user    12419152 Dec 15 19:55 procnto-smp-instr.sym

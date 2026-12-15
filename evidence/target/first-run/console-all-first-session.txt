@@ -1,0 +1,142 @@
+19:honestwd: autostart off
+24:Startup complete
+26:honestwd: boot Tue Dec 15 14:31:23 UTC 2026 mode=honest backend=esb
+27:[wdtd     14.967] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+28:[wdtd     14.970] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause normal
+29:[wdtd     14.973] /dev/wdt0 ready (disarmed until an owner sends START)
+30:[honestwd     14.977] BOOT previous reset: normal power-on
+31:[wdtd     14.977] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+32:[wdtd     14.978] ARMED backend=i6300esb timeout=2998 ms owner pid 864277 (no way out until reset)
+33:[honestwd     14.978] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+34:[honestwd     14.979] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+35:[honestwd     14.980] SPAWN ctrl pid 970770 deadline 300 ms rate 100 Hz
+36:[honestwd     14.981] SPAWN sensor pid 970771 deadline 500 ms rate 50 Hz
+37:[honestwd     14.983] SPAWN comms pid 970774 deadline 1000 ms rate 10 Hz
+38:[honestwd     14.984] REGISTER ctrl pid 970770
+39:[honestwd     14.984] REGISTER sensor pid 970771
+40:[honestwd     14.985] REGISTER comms pid 970774
+41:[honestwd     15.015] HEALTHY ctrl (progress 1)
+42:[honestwd     15.025] HEALTHY sensor (progress 1)
+43:[honestwd     15.105] HEALTHY comms (progress 1)
+44:[honestwd     23.736] MARK FAULT killsup honestwd (from pid 987162)
+45:[wdtd     23.739] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms
+68:Startup complete
+70:honestwd: boot Tue Dec 15 14:31:35 UTC 2026 mode=honest backend=esb
+71:[wdtd      0.982] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+72:[wdtd      0.985] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+73:[wdtd      0.988] /dev/wdt0 ready (disarmed until an owner sends START)
+74:[honestwd      0.993] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)
+75:[wdtd      0.994] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+76:[wdtd      0.994] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+77:[honestwd      0.995] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+78:[honestwd      0.995] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+79:[honestwd      0.996] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+80:[honestwd      0.998] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+81:[honestwd      0.999] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+82:[honestwd      1.000] REGISTER ctrl pid 405522
+83:[honestwd      1.001] REGISTER sensor pid 405525
+84:[honestwd      1.002] REGISTER comms pid 405526
+85:[honestwd      1.032] HEALTHY ctrl (progress 1)
+86:[honestwd      1.042] HEALTHY sensor (progress 1)
+87:[honestwd      1.122] HEALTHY comms (progress 1)
+88:[honestwd     46.428] MARK FAULT hang ctrl (from pid 679962)
+89:[honestwd     46.801] DETECT ctrl: ctrl made no progress (progress age 379 ms, deadline 300 ms)
+90:[honestwd     46.805] RESTART ctrl -> pid 704530 (restart #1)
+91:[honestwd     46.806] REGISTER ctrl pid 704530
+92:[honestwd     46.820] HEALTHY ctrl (progress 1)
+93:[honestwd     50.569] MARK FAULT spin ctrl (from pid 720922)
+94:[honestwd     50.901] DETECT ctrl: ctrl made no progress (progress age 330 ms, deadline 300 ms)
+95:[honestwd     50.904] RESTART ctrl -> pid 729106 (restart #2)
+96:[honestwd     50.905] REGISTER ctrl pid 729106
+97:[honestwd     50.919] HEALTHY ctrl (progress 1)
+98:[honestwd     55.051] MARK FAULT crash ctrl (from pid 761882)
+99:[honestwd     55.206] DISCONNECT ctrl (process gone)
+100:[honestwd     55.301] EXIT ctrl pid 729106 signal 11
+101:[honestwd     55.302] DETECT ctrl: ctrl died (progress age 252 ms, deadline 300 ms)
+102:[honestwd     55.303] RESTART ctrl -> pid 786450 (restart #3)
+103:[honestwd     55.304] REGISTER ctrl pid 786450
+104:[honestwd     55.320] HEALTHY ctrl (progress 1)
+105:[honestwd    126.816] MARK FAULT crashloop ctrl (from pid 839706)
+106:[honestwd    126.937] DISCONNECT ctrl (process gone)
+107:[honestwd    127.001] EXIT ctrl pid 786450 signal 11
+108:[honestwd    127.002] DETECT ctrl: ctrl died (progress age 191 ms, deadline 300 ms)
+109:[honestwd    127.004] RESTART ctrl -> pid 864274 (restart #4)
+110:[honestwd    127.005] REGISTER ctrl pid 864274
+111:[honestwd    127.023] HEALTHY ctrl (progress 1)
+112:[honestwd    127.319] DISCONNECT ctrl (process gone)
+113:[honestwd    127.401] EXIT ctrl pid 864274 signal 11
+114:[honestwd    127.402] DETECT ctrl: ctrl died (progress age 238 ms, deadline 300 ms)
+115:[honestwd    127.403] RESTART ctrl -> pid 868370 (restart #5)
+116:[honestwd    127.404] REGISTER ctrl pid 868370
+117:[honestwd    127.420] HEALTHY ctrl (progress 1)
+118:[honestwd    127.714] DISCONNECT ctrl (process gone)
+119:[honestwd    127.801] EXIT ctrl pid 868370 signal 11
+120:[honestwd    127.802] DETECT ctrl: ctrl died (progress age 241 ms, deadline 300 ms)
+121:[honestwd    127.803] RESTART ctrl -> pid 872466 (restart #6)
+122:[honestwd    127.804] REGISTER ctrl pid 872466
+123:[honestwd    127.821] HEALTHY ctrl (progress 1)
+124:[honestwd    128.118] DISCONNECT ctrl (process gone)
+125:[honestwd    128.201] EXIT ctrl pid 872466 signal 11
+126:[honestwd    128.202] ESCALATE ctrl: 3 restarts in 60s, still dying
+127:[honestwd    128.246] WITHHOLD kicks permanently; hardware reset in <= 2998 ms
+128:[honestwd    128.247] NO-KICK: not every task proved progress
+151:Startup complete
+153:honestwd: boot Tue Dec 15 14:33:47 UTC 2026 mode=honest backend=esb
+154:[wdtd      1.970] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+155:[wdtd      1.974] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+156:[wdtd      1.977] /dev/wdt0 ready (disarmed until an owner sends START)
+157:[honestwd      1.982] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 60s, still dying
+158:[wdtd      1.982] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+159:[wdtd      1.983] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+160:[honestwd      1.983] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+161:[honestwd      1.984] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+162:[honestwd      1.985] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+163:[honestwd      1.986] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+164:[honestwd      1.988] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+165:[honestwd      1.989] REGISTER ctrl pid 405522
+166:[honestwd      1.989] REGISTER sensor pid 405525
+167:[honestwd      1.990] REGISTER comms pid 405526
+168:[honestwd      2.019] HEALTHY ctrl (progress 1)
+169:[honestwd      2.029] HEALTHY sensor (progress 1)
+170:[honestwd      2.109] HEALTHY comms (progress 1)
+171:[honestwd     28.539] MARK FAULT runaway fifo-max (from pid 679962)
+194:Startup complete
+196:honestwd: boot Tue Dec 15 14:34:18 UTC 2026 mode=honest backend=esb
+197:[wdtd      1.323] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+198:[wdtd      1.326] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+199:[wdtd      1.329] /dev/wdt0 ready (disarmed until an owner sends START)
+200:[honestwd      1.334] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)
+201:[wdtd      1.334] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+202:[wdtd      1.335] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+203:[honestwd      1.335] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+204:[honestwd      1.335] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+205:[honestwd      1.336] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+206:[honestwd      1.338] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+207:[honestwd      1.339] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+208:[honestwd      1.340] REGISTER ctrl pid 405522
+209:[honestwd      1.341] REGISTER sensor pid 405525
+210:[honestwd      1.342] REGISTER comms pid 405526
+211:[honestwd      1.372] HEALTHY ctrl (progress 1)
+212:[honestwd      1.382] HEALTHY sensor (progress 1)
+213:[honestwd      1.462] HEALTHY comms (progress 1)
+214:[honestwd     34.173] MARK FAULT killsup honestwd (from pid 790554)
+215:[wdtd     34.175] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms
+238:Startup complete
+240:honestwd: boot Tue Dec 15 14:34:55 UTC 2026 mode=honest backend=esb
+241:[wdtd      1.111] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+242:[wdtd      1.114] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+243:[wdtd      1.117] /dev/wdt0 ready (disarmed until an owner sends START)
+244:[honestwd      1.122] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)
+245:[wdtd      1.122] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+246:[wdtd      1.123] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+247:[honestwd      1.123] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+248:[honestwd      1.123] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+249:[honestwd      1.124] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+250:[honestwd      1.126] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+251:[honestwd      1.127] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+252:[honestwd      1.128] REGISTER ctrl pid 405522
+253:[honestwd      1.129] REGISTER sensor pid 405525
+254:[honestwd      1.130] REGISTER comms pid 405526
+255:[honestwd      1.159] HEALTHY ctrl (progress 1)
+256:[honestwd      1.169] HEALTHY sensor (progress 1)
+257:[honestwd      1.249] HEALTHY comms (progress 1)

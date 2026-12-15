@@ -1,0 +1,4 @@
+4.059 {"timestamp": {"seconds": 1797345095, "microseconds": 310764}, "event": "WATCHDOG", "data": {"action": "reset"}}
+4.064 {"timestamp": {"seconds": 1797345095, "microseconds": 315443}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+4.069 {"timestamp": {"seconds": 1797345095, "microseconds": 320236}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+qmp end timed out

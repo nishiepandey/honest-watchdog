@@ -1,0 +1,54 @@
+{"host_mono": 19607.623, "utc": "2026-12-15T14:37:19.954+00:00", "timestamp": {"seconds": 1797345439, "microseconds": 953881}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19607.6296, "utc": "2026-12-15T14:37:19.961+00:00", "timestamp": {"seconds": 1797345439, "microseconds": 960678}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19607.6359, "utc": "2026-12-15T14:37:19.967+00:00", "timestamp": {"seconds": 1797345439, "microseconds": 966907}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19820.3558, "utc": "2026-12-15T14:40:52.687+00:00", "timestamp": {"seconds": 1797345652, "microseconds": 686760}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19820.3623, "utc": "2026-12-15T14:40:52.693+00:00", "timestamp": {"seconds": 1797345652, "microseconds": 693349}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19820.3692, "utc": "2026-12-15T14:40:52.700+00:00", "timestamp": {"seconds": 1797345652, "microseconds": 700167}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19866.9208, "utc": "2026-12-15T14:41:39.252+00:00", "timestamp": {"seconds": 1797345699, "microseconds": 251611}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19866.9271, "utc": "2026-12-15T14:41:39.258+00:00", "timestamp": {"seconds": 1797345699, "microseconds": 257932}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19866.9336, "utc": "2026-12-15T14:41:39.265+00:00", "timestamp": {"seconds": 1797345699, "microseconds": 264406}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19883.5694, "utc": "2026-12-15T14:41:55.901+00:00", "timestamp": {"seconds": 1797345715, "microseconds": 900238}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19883.5739, "utc": "2026-12-15T14:41:55.905+00:00", "timestamp": {"seconds": 1797345715, "microseconds": 904997}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19883.5798, "utc": "2026-12-15T14:41:55.911+00:00", "timestamp": {"seconds": 1797345715, "microseconds": 910433}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19900.0518, "utc": "2026-12-15T14:42:12.383+00:00", "timestamp": {"seconds": 1797345732, "microseconds": 382700}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19900.0565, "utc": "2026-12-15T14:42:12.388+00:00", "timestamp": {"seconds": 1797345732, "microseconds": 387551}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19900.0621, "utc": "2026-12-15T14:42:12.393+00:00", "timestamp": {"seconds": 1797345732, "microseconds": 393203}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19915.9212, "utc": "2026-12-15T14:42:28.252+00:00", "timestamp": {"seconds": 1797345748, "microseconds": 251791}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19915.9272, "utc": "2026-12-15T14:42:28.258+00:00", "timestamp": {"seconds": 1797345748, "microseconds": 258248}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19915.9341, "utc": "2026-12-15T14:42:28.265+00:00", "timestamp": {"seconds": 1797345748, "microseconds": 265111}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19931.9649, "utc": "2026-12-15T14:42:44.296+00:00", "timestamp": {"seconds": 1797345764, "microseconds": 295604}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19931.9694, "utc": "2026-12-15T14:42:44.301+00:00", "timestamp": {"seconds": 1797345764, "microseconds": 300472}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19931.9751, "utc": "2026-12-15T14:42:44.306+00:00", "timestamp": {"seconds": 1797345764, "microseconds": 306218}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19947.9533, "utc": "2026-12-15T14:43:00.284+00:00", "timestamp": {"seconds": 1797345780, "microseconds": 284143}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19947.9576, "utc": "2026-12-15T14:43:00.289+00:00", "timestamp": {"seconds": 1797345780, "microseconds": 288753}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19947.9632, "utc": "2026-12-15T14:43:00.294+00:00", "timestamp": {"seconds": 1797345780, "microseconds": 294259}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19962.8936, "utc": "2026-12-15T14:43:15.225+00:00", "timestamp": {"seconds": 1797345795, "microseconds": 224609}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19962.8985, "utc": "2026-12-15T14:43:15.230+00:00", "timestamp": {"seconds": 1797345795, "microseconds": 229191}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19962.9042, "utc": "2026-12-15T14:43:15.235+00:00", "timestamp": {"seconds": 1797345795, "microseconds": 234856}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19977.8126, "utc": "2026-12-15T14:43:30.144+00:00", "timestamp": {"seconds": 1797345810, "microseconds": 143488}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19977.8186, "utc": "2026-12-15T14:43:30.150+00:00", "timestamp": {"seconds": 1797345810, "microseconds": 149635}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19977.8242, "utc": "2026-12-15T14:43:30.155+00:00", "timestamp": {"seconds": 1797345810, "microseconds": 155282}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19987.4076, "utc": "2026-12-15T14:43:39.739+00:00", "timestamp": {"seconds": 1797345819, "microseconds": 738520}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 19987.4121, "utc": "2026-12-15T14:43:39.743+00:00", "timestamp": {"seconds": 1797345819, "microseconds": 743116}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 19987.4176, "utc": "2026-12-15T14:43:39.749+00:00", "timestamp": {"seconds": 1797345819, "microseconds": 748718}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20002.9516, "utc": "2026-12-15T14:43:55.283+00:00", "timestamp": {"seconds": 1797345835, "microseconds": 282637}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20002.9561, "utc": "2026-12-15T14:43:55.287+00:00", "timestamp": {"seconds": 1797345835, "microseconds": 287224}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20002.9615, "utc": "2026-12-15T14:43:55.293+00:00", "timestamp": {"seconds": 1797345835, "microseconds": 292562}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20017.8979, "utc": "2026-12-15T14:44:10.229+00:00", "timestamp": {"seconds": 1797345850, "microseconds": 228884}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20017.9024, "utc": "2026-12-15T14:44:10.234+00:00", "timestamp": {"seconds": 1797345850, "microseconds": 233455}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20017.9078, "utc": "2026-12-15T14:44:10.239+00:00", "timestamp": {"seconds": 1797345850, "microseconds": 238925}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20032.9091, "utc": "2026-12-15T14:44:25.240+00:00", "timestamp": {"seconds": 1797345865, "microseconds": 239981}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20032.915, "utc": "2026-12-15T14:44:25.246+00:00", "timestamp": {"seconds": 1797345865, "microseconds": 246111}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20032.9215, "utc": "2026-12-15T14:44:25.253+00:00", "timestamp": {"seconds": 1797345865, "microseconds": 252484}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20047.9146, "utc": "2026-12-15T14:44:40.246+00:00", "timestamp": {"seconds": 1797345880, "microseconds": 245491}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20047.9193, "utc": "2026-12-15T14:44:40.250+00:00", "timestamp": {"seconds": 1797345880, "microseconds": 250459}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20047.9244, "utc": "2026-12-15T14:44:40.256+00:00", "timestamp": {"seconds": 1797345880, "microseconds": 255482}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20062.9987, "utc": "2026-12-15T14:44:55.330+00:00", "timestamp": {"seconds": 1797345895, "microseconds": 329471}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20063.0052, "utc": "2026-12-15T14:44:55.336+00:00", "timestamp": {"seconds": 1797345895, "microseconds": 335937}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20063.0124, "utc": "2026-12-15T14:44:55.344+00:00", "timestamp": {"seconds": 1797345895, "microseconds": 342823}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20077.9234, "utc": "2026-12-15T14:45:10.255+00:00", "timestamp": {"seconds": 1797345910, "microseconds": 254361}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20077.9278, "utc": "2026-12-15T14:45:10.259+00:00", "timestamp": {"seconds": 1797345910, "microseconds": 258730}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20077.9331, "utc": "2026-12-15T14:45:10.264+00:00", "timestamp": {"seconds": 1797345910, "microseconds": 264202}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20092.9227, "utc": "2026-12-15T14:45:25.254+00:00", "timestamp": {"seconds": 1797345925, "microseconds": 253568}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20092.9272, "utc": "2026-12-15T14:45:25.258+00:00", "timestamp": {"seconds": 1797345925, "microseconds": 258255}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20092.9343, "utc": "2026-12-15T14:45:25.265+00:00", "timestamp": {"seconds": 1797345925, "microseconds": 265399}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}

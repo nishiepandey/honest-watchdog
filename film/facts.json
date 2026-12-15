@@ -1,0 +1,10 @@
+{
+ "N_RUNS": {
+  "value": 20,
+  "source": "evidence/bench/bench-20261215T143716Z/summary.json#hang.detect_ms.n"
+ },
+ "DETECT_MS_P50": {
+  "value": 318,
+  "source": "evidence/bench/bench-20261215T143716Z/summary.json#hang.detect_ms.p50 = 317.5 ms, rounded as in that run's README.md (318)"
+ }
+}

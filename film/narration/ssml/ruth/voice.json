@@ -1,0 +1,7 @@
+{
+ "VoiceId": "Ruth",
+ "Engine": "generative",
+ "LanguageCode": "en-US",
+ "rate": "95%",
+ "Region": "us-east-1"
+}

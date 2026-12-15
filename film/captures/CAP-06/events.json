@@ -1,0 +1,8 @@
+{
+ "_doc": "seconds from the first browser frame (host wall clock); source evidence/runs/film-CAP-06-20261215T145250Z",
+ "fault_killsup": 6.244,
+ "qemu_reset": 9.091,
+ "boot_banner": 10.458,
+ "boot_cause": 10.459,
+ "healthy": 10.462
+}

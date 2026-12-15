@@ -1,0 +1,26 @@
+Script started on 2026-12-15 20:31:22+05:30 [COMMAND="echo '$ uname -a'; tools/qnx/tssh.sh 'uname -a'; echo '$ pci-tool -v | grep -i -A3 25ab'; tools/qnx/tssh.sh 'pci-tool -v 2>/dev/null | grep -i -B1 -A3 25ab | head -8'; echo '$ /data/hw/wdtop -1'; tools/qnx/tssh.sh '/data/hw/wdtop -1'" <not executed on terminal>]
+$ uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ pci-tool -v | grep -i -A3 25ab
+B000:D04:F00 @ idx 6
+	vid/did: 8086/25ab
+		Intel Corporation, 6300ESB Watchdog Timer
+	class/subclass/reg: 08/80/00
+		Other Base Systems Peripheral
+$ /data/hw/wdtop -1
+
+
+
+[1mHONEST WATCHDOG[0m  QNX 8.0  /dev/wdt0  t=9.8s
+  mode: [1;32mHONEST (progress kicks)[0m   prev reset: WATCHDOG: no last words (supervisor could not run)
+
+  TASK     STATE          PID   PROGRESS    ALIVE    AGE ms  RESTART
+  ctrl     [1;32mHEALTHY    [0m 405522        827      163     8/300       0
+  sensor   [1;32mHEALTHY    [0m 405525        413      163    18/500       0
+  comms    [1;32mHEALTHY    [0m 405526         82      163    78/1000      0
+
+  kicks sent 82   withheld 0   
+
+  hardware: Intel 6300ESB  ARMED  timeout 2998 ms  last kick 100 ms ago
+
+Script done on 2026-12-15 20:31:22+05:30 [COMMAND_EXIT_CODE="0"]

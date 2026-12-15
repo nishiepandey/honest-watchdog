@@ -1,0 +1,12 @@
+{
+ "log": "film/captures/CAP-08/t_noclear.log",
+ "timing": "film/captures/CAP-08/t.tim",
+ "label": "ssh session \u00b7 QNX 8.0 target (QEMU) \u00b7 recorded with script(1), re-typeset, timing preserved \u00b7 2026-12-15",
+ "fps": 30,
+ "duration_s": 9.633333333333333,
+ "bytes": 864,
+ "grid": [
+  102,
+  25
+ ]
+}

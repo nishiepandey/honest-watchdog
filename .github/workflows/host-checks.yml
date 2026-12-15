@@ -1,0 +1,23 @@
+name: host checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decision-core unit tests (host, C11, -Werror)
+        run: make test
+      - name: Dashboard self-test (replay parser, honesty badges)
+        run: python3 host/dash/hwdash.py --selftest
+      - name: Charts reproduce from the recorded bench data
+        run: |
+          python3 host/bench/charts.py evidence/bench/bench-20261215T143716Z > /dev/null
+          git diff --exit-code -- evidence/bench
+      - name: Codelab page rebuilds from its Markdown source
+        run: |
+          python3 docs/codelab/build_html.py
+          git diff --exit-code -- docs/codelab/index.html

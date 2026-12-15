@@ -1,0 +1,67 @@
+condition,ctrl_age_ms,ctrl_state,detect_line,detect_ms,hang_secs,hw_reset,kicks_during,outcome,prev_reset,rc,recover_ms,reset_ms,run,service_ms,task
+hang,,,"stwd      7.757] DETECT ctrl: ctrl made no progress (progress age 376 ms, deadline 300 ms)",369.0,,,,recovered,,0,388.0,,0,,ctrl
+hang,,,"stwd     11.857] DETECT ctrl: ctrl made no progress (progress age 310 ms, deadline 300 ms)",313.0,,,,recovered,,0,334.0,,1,,ctrl
+hang,,,"stwd     15.957] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)",319.0,,,,recovered,,0,337.0,,2,,ctrl
+hang,,,"stwd     20.057] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)",318.0,,,,recovered,,0,336.0,,3,,ctrl
+hang,,,"stwd     24.157] DETECT ctrl: ctrl made no progress (progress age 332 ms, deadline 300 ms)",327.0,,,,recovered,,0,346.0,,4,,ctrl
+hang,,,"stwd     28.257] DETECT ctrl: ctrl made no progress (progress age 331 ms, deadline 300 ms)",324.0,,,,recovered,,0,342.0,,5,,ctrl
+hang,,,"stwd     32.357] DETECT ctrl: ctrl made no progress (progress age 332 ms, deadline 300 ms)",326.0,,,,recovered,,0,345.0,,6,,ctrl
+hang,,,"stwd     36.457] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)",315.0,,,,recovered,,0,334.0,,7,,ctrl
+hang,,,"stwd     40.557] DETECT ctrl: ctrl made no progress (progress age 331 ms, deadline 300 ms)",325.0,,,,recovered,,0,343.0,,8,,ctrl
+hang,,,"stwd     44.657] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)",318.0,,,,recovered,,0,337.0,,9,,ctrl
+hang,,,"stwd     48.757] DETECT ctrl: ctrl made no progress (progress age 331 ms, deadline 300 ms)",328.0,,,,recovered,,0,347.0,,10,,ctrl
+hang,,,"stwd     52.857] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)",317.0,,,,recovered,,0,336.0,,11,,ctrl
+hang,,,"stwd     56.957] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)",314.0,,,,recovered,,0,335.0,,12,,ctrl
+hang,,,"stwd     61.057] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)",312.0,,,,recovered,,0,331.0,,13,,ctrl
+hang,,,"stwd     65.157] DETECT ctrl: ctrl made no progress (progress age 311 ms, deadline 300 ms)",308.0,,,,recovered,,0,329.0,,14,,ctrl
+hang,,,"stwd     69.257] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)",317.0,,,,recovered,,0,335.0,,15,,ctrl
+hang,,,"stwd     73.357] DETECT ctrl: ctrl made no progress (progress age 332 ms, deadline 300 ms)",326.0,,,,recovered,,0,344.0,,16,,ctrl
+hang,,,"stwd     77.457] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)",316.0,,,,recovered,,0,336.0,,17,,ctrl
+hang,,,"stwd     81.557] DETECT ctrl: ctrl made no progress (progress age 310 ms, deadline 300 ms)",312.0,,,,recovered,,0,330.0,,18,,ctrl
+hang,,,"stwd     85.657] DETECT ctrl: ctrl made no progress (progress age 302 ms, deadline 300 ms)",294.0,,,,recovered,,0,314.0,,19,,ctrl
+crash,,,[honestwd     89.566] DISCONNECT ctrl (process gone),113.0,,,,recovered,,0,225.0,,0,,ctrl
+crash,,,[honestwd     93.598] DISCONNECT ctrl (process gone),152.0,,,,recovered,,0,230.0,,1,,ctrl
+crash,,,[honestwd     97.554] DISCONNECT ctrl (process gone),118.0,,,,recovered,,0,142.0,,2,,ctrl
+crash,,,[honestwd    101.463] DISCONNECT ctrl (process gone),117.0,,,,recovered,,0,230.0,,3,,ctrl
+crash,,,[honestwd    105.463] DISCONNECT ctrl (process gone),115.0,,,,recovered,,0,230.0,,4,,ctrl
+crash,,,[honestwd    109.462] DISCONNECT ctrl (process gone),122.0,,,,recovered,,0,237.0,,5,,ctrl
+crash,,,[honestwd    113.451] DISCONNECT ctrl (process gone),108.0,,,,recovered,,0,135.0,,6,,ctrl
+crash,,,[honestwd    117.382] DISCONNECT ctrl (process gone),123.0,,,,recovered,,0,217.0,,7,,ctrl
+crash,,,[honestwd    121.360] DISCONNECT ctrl (process gone),117.0,,,,recovered,,0,234.0,,8,,ctrl
+crash,,,[honestwd    125.359] DISCONNECT ctrl (process gone),117.0,,,,recovered,,0,234.0,,9,,ctrl
+crash,,,[honestwd    129.403] DISCONNECT ctrl (process gone),163.0,,,,recovered,,0,237.0,,10,,ctrl
+crash,,,[honestwd    133.357] DISCONNECT ctrl (process gone),119.0,,,,recovered,,0,139.0,,11,,ctrl
+crash,,,[honestwd    137.246] DISCONNECT ctrl (process gone),112.0,,,,recovered,,0,143.0,,12,,ctrl
+crash,,,[honestwd    141.182] DISCONNECT ctrl (process gone),138.0,,,,recovered,,0,234.0,,13,,ctrl
+crash,,,[honestwd    145.145] DISCONNECT ctrl (process gone),113.0,,,,recovered,,0,145.0,,14,,ctrl
+crash,,,[honestwd    149.099] DISCONNECT ctrl (process gone),163.0,,,,recovered,,0,241.0,,15,,ctrl
+crash,,,[honestwd    153.055] DISCONNECT ctrl (process gone),122.0,,,,recovered,,0,143.0,,16,,ctrl
+crash,,,[honestwd    157.031] DISCONNECT ctrl (process gone),203.0,,,,recovered,,0,248.0,,17,,ctrl
+crash,,,[honestwd    160.998] DISCONNECT ctrl (process gone),152.0,,,,recovered,,0,230.0,,18,,ctrl
+crash,,,[honestwd    164.962] DISCONNECT ctrl (process gone),114.0,,,,recovered,,0,228.0,,19,,ctrl
+spin,,,"stwd    169.157] DETECT ctrl: ctrl made no progress (progress age 311 ms, deadline 300 ms)",307.0,,,,recovered,,0,327.0,,0,,ctrl
+spin,,,"stwd    173.257] DETECT ctrl: ctrl made no progress (progress age 320 ms, deadline 300 ms)",317.0,,,,recovered,,0,336.0,,1,,ctrl
+spin,,,"stwd    177.357] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)",321.0,,,,recovered,,0,339.0,,2,,ctrl
+spin,,,"stwd    181.457] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)",316.0,,,,recovered,,0,334.0,,3,,ctrl
+spin,,,"stwd    185.557] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)",317.0,,,,recovered,,0,337.0,,4,,ctrl
+spin,,,"stwd    189.657] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)",313.0,,,,recovered,,0,331.0,,5,,ctrl
+spin,,,"stwd    193.757] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)",316.0,,,,recovered,,0,335.0,,6,,ctrl
+spin,,,"stwd    197.857] DETECT ctrl: ctrl made no progress (progress age 320 ms, deadline 300 ms)",319.0,,,,recovered,,0,337.0,,7,,ctrl
+spin,,,"stwd    201.957] DETECT ctrl: ctrl made no progress (progress age 311 ms, deadline 300 ms)",314.0,,,,recovered,,0,332.0,,8,,ctrl
+spin,,,"stwd    206.057] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)",317.0,,,,recovered,,0,335.0,,9,,ctrl
+naive-hang,30163,STALLED,,,30,False,414,hung-undetected,,,,,0,,ctrl
+crashloop,,,,,,,,hw-reset+service,"WATCHDOG: ctrl: 3 restarts in 3s, still dying",,,4198.9,0,1581.5,
+crashloop,,,,,,,,hw-reset+service,"WATCHDOG: ctrl: 3 restarts in 3s, still dying",,,4207.9,1,1076.7,
+crashloop,,,,,,,,hw-reset+service,"WATCHDOG: ctrl: 3 restarts in 3s, still dying",,,4105.2,2,1246.3,
+crashloop,,,,,,,,hw-reset+service,"WATCHDOG: ctrl: 3 restarts in 3s, still dying",,,4120.4,3,1193.6,
+crashloop,,,,,,,,hw-reset+service,"WATCHDOG: ctrl: 3 restarts in 3s, still dying",,,4119.3,4,1141.7,
+runaway,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3121.6,0,1217.9,
+runaway,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3031.9,1,1293.5,
+runaway,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3126.2,2,1745.5,
+runaway,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3121.1,3,1153.8,
+runaway,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3115.6,4,1216.2,
+killsup,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3127.1,0,1203.9,
+killsup,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3121.7,1,1291.5,
+killsup,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3102.2,2,1126.5,
+killsup,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3109.4,3,1204.8,
+killsup,,,,,,,,hw-reset+service,WATCHDOG: no last words (supervisor could not run),,,3117.9,4,1215.9,

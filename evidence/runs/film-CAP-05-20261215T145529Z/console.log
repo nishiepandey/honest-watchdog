@@ -1,0 +1,40 @@
+2026-12-15T14:55:42.008565Z 20709.676991 | [honestwd     42.526] MARK FAULT runaway fifo-max (from pid 737310)
+2026-12-15T14:55:45.014292Z 20712.682719 | non UEFI or UEFI+CSM boot
+2026-12-15T14:55:45.014523Z 20712.682953 | ACPI table not found (0x4746434d)
+2026-12-15T14:55:45.015076Z 20712.683505 | System behaves poorly without PCID support.
+2026-12-15T14:55:45.115825Z 20712.784249 | overriding mask for controller 2, vector_base 0
+2026-12-15T14:55:45.617356Z 20713.285782 | ---> Starting slogger2
+2026-12-15T14:55:45.617611Z 20713.286040 | ---> Starting PCI Services
+2026-12-15T14:55:45.918337Z 20713.586763 | ---> Starting fsevmgr
+2026-12-15T14:55:45.918622Z 20713.587050 | # ---> Starting devb
+2026-12-15T14:55:46.319492Z 20713.987918 | ---> Mounting file systems
+2026-12-15T14:55:46.319780Z 20713.988210 | Path=0 - Intel 82371SB
+2026-12-15T14:55:46.319910Z 20713.988340 |  target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+2026-12-15T14:55:46.320031Z 20713.988461 | Path=1 - Intel 82371SB
+2026-12-15T14:55:46.320147Z 20713.988577 |  target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+2026-12-15T14:55:46.320262Z 20713.988692 | ---> Mounting file systems
+2026-12-15T14:55:46.420902Z 20714.089328 | ---> Starting Networking
+2026-12-15T14:55:46.521410Z 20714.189836 | ---> Starting sshd
+2026-12-15T14:55:46.621928Z 20714.290354 | ---> Starting misc
+2026-12-15T14:55:46.622192Z 20714.290623 | To exit QEMU, type <ctrl>a x
+2026-12-15T14:55:46.622308Z 20714.290738 | [?7hProcess count:23
+2026-12-15T14:55:46.622414Z 20714.290844 | Startup complete
+2026-12-15T14:55:46.622520Z 20714.290950 | QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+2026-12-15T14:55:46.722828Z 20714.391255 | honestwd: boot Tue Dec 15 14:55:46 UTC 2026 mode=honest backend=esb
+2026-12-15T14:55:46.723041Z 20714.391471 | [wdtd      1.617] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+2026-12-15T14:55:46.723382Z 20714.391812 | [wdtd      1.621] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+2026-12-15T14:55:46.723469Z 20714.391900 | [wdtd      1.625] /dev/wdt0 ready (disarmed until an owner sends START)
+2026-12-15T14:55:46.723540Z 20714.391971 | [honestwd      1.631] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)
+2026-12-15T14:55:46.723648Z 20714.392079 | [wdtd      1.632] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+2026-12-15T14:55:46.723720Z 20714.392151 | [wdtd      1.632] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+2026-12-15T14:55:46.723790Z 20714.392221 | [honestwd      1.633] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+2026-12-15T14:55:46.723871Z 20714.392302 | [honestwd      1.633] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+2026-12-15T14:55:46.723941Z 20714.392372 | [honestwd      1.634] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+2026-12-15T14:55:46.724014Z 20714.392445 | [honestwd      1.636] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+2026-12-15T14:55:46.724084Z 20714.392515 | [honestwd      1.638] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+2026-12-15T14:55:46.724153Z 20714.392584 | [honestwd      1.639] REGISTER ctrl pid 405522
+2026-12-15T14:55:46.724220Z 20714.392650 | [honestwd      1.639] REGISTER sensor pid 405525
+2026-12-15T14:55:46.724292Z 20714.392723 | [honestwd      1.640] REGISTER comms pid 405526
+2026-12-15T14:55:46.724359Z 20714.392790 | [honestwd      1.669] HEALTHY ctrl (progress 1)
+2026-12-15T14:55:46.724424Z 20714.392855 | [honestwd      1.679] HEALTHY sensor (progress 1)
+2026-12-15T14:55:46.825372Z 20714.493799 | [honestwd      1.759] HEALTHY comms (progress 1)

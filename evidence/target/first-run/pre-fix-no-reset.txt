@@ -1,0 +1,17 @@
+Pre-fix observations (lock register written with pci_device_cfg_wr8), transcribed
+verbatim from the operator's terminal output on 2026-12-15 (the serial log of that
+boot was truncated by a later QEMU restart, so these are the only copies):
+
+Test 1 (~14:28Z): `hwfault killsup`, then 60 s later `wdtop -1` on the target printed:
+  supervisor: STALE — no reply within 300 ms (starved or dead)
+  hardware: Intel 6300ESB  ARMED  timeout 2998 ms  last kick 63614 ms ago  <- reset approaching
+  (no reboot had happened; the VM was still up)
+
+Test 2 (~14:29:38Z, IST 19:59:38): a QMP listener connected to the VM, `hwfault killsup`
+was run, the console showed
+  [honestwd     29.466] MARK FAULT killsup honestwd (from pid 839706)
+  [wdtd     29.468] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms
+and the listener received no event for 40 s ("qmp end timed out"): no WATCHDOG event.
+
+After switching 0x60/0x68 to explicit-width CF8/CFC cycles the same test produced a
+QEMU WATCHDOG event ~3 s after the kill (killsup-qmp-events.txt).

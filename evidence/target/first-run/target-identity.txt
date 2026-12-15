@@ -1,0 +1,8 @@
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:867MB/1023MB BootTime:Dec 15 14:26:04 UTC 2026
+Processes: 22, Threads: 101
+Processor1: 197294 Core i7/5/3 Stepping 9 2295MHz FPU 
+	vid/did: 8086/25ab
+		Intel Corporation, 6300ESB Watchdog Timer
+	class/subclass/reg: 08/80/00
+		Other Base Systems Peripheral

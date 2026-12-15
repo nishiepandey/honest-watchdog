@@ -1,0 +1,4 @@
+{
+ "_doc": "seconds from the first browser frame (host wall clock); source evidence/runs/film-CAP-02-20261215T145959Z",
+ "fault_hang_naive": 10.208
+}

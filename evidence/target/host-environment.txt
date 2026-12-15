@@ -1,0 +1,2 @@
+host: Linux 7.0 x86_64 (KVM)
+QEMU emulator version 10.2.1

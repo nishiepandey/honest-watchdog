@@ -1,0 +1,11 @@
+HONEST WATCHDOG  QNX 8.0  /dev/wdt0  t=26.3s
+  mode: HONEST (progress kicks)   prev reset: normal power-on
+
+  TASK     STATE          PID   PROGRESS    ALIVE    AGE ms  RESTART
+  ctrl     HEALTHY     1036306        410       81     2/300       0
+  sensor   HEALTHY     1036308        205       81     2/500       0
+  comms    HEALTHY     1036310         41       81     2/1000      0
+
+  kicks sent 41   withheld 0   
+
+  hardware: Intel 6300ESB  ARMED  timeout 2998 ms  last kick 3 ms ago

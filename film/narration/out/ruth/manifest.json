@@ -1,0 +1,302 @@
+[
+ {
+  "id": "E1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 6.0,
+  "ssml": "narration/ssml/ruth/E1.ssml",
+  "sha256_ssml": "1ddca3d7b7efec47"
+ },
+ {
+  "id": "E2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 5.184,
+  "ssml": "narration/ssml/ruth/E2.ssml",
+  "sha256_ssml": "ba4b1c1e56d2d267"
+ },
+ {
+  "id": "E3",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 3.96,
+  "ssml": "narration/ssml/ruth/E3.ssml",
+  "sha256_ssml": "6b8cc00fb9937685"
+ },
+ {
+  "id": "E4",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.712,
+  "ssml": "narration/ssml/ruth/E4.ssml",
+  "sha256_ssml": "2bd5c42d4f9b214b"
+ },
+ {
+  "id": "E5",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 6.816,
+  "ssml": "narration/ssml/ruth/E5.ssml",
+  "sha256_ssml": "22837433481c576f"
+ },
+ {
+  "id": "H1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 7.512,
+  "ssml": "narration/ssml/ruth/H1.ssml",
+  "sha256_ssml": "6a83b6c1859101cb"
+ },
+ {
+  "id": "H2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 1.032,
+  "ssml": "narration/ssml/ruth/H2.ssml",
+  "sha256_ssml": "359ccd810176f341"
+ },
+ {
+  "id": "H3",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 5.016,
+  "ssml": "narration/ssml/ruth/H3.ssml",
+  "sha256_ssml": "22b8f2969b4f9fa1"
+ },
+ {
+  "id": "H4",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 4.152,
+  "ssml": "narration/ssml/ruth/H4.ssml",
+  "sha256_ssml": "41547ccfaefc5de5"
+ },
+ {
+  "id": "L1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 4.656,
+  "ssml": "narration/ssml/ruth/L1.ssml",
+  "sha256_ssml": "d5d8ff21946005b1"
+ },
+ {
+  "id": "L2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 5.784,
+  "ssml": "narration/ssml/ruth/L2.ssml",
+  "sha256_ssml": "52f5dafde489a781"
+ },
+ {
+  "id": "L3",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 7.968,
+  "ssml": "narration/ssml/ruth/L3.ssml",
+  "sha256_ssml": "5b043f899deb1327"
+ },
+ {
+  "id": "N1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 3.624,
+  "ssml": "narration/ssml/ruth/N1.ssml",
+  "sha256_ssml": "ca9e38676d0d2e25"
+ },
+ {
+  "id": "N2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 3.336,
+  "ssml": "narration/ssml/ruth/N2.ssml",
+  "sha256_ssml": "108b9ee3ddc402d9"
+ },
+ {
+  "id": "N3",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.808,
+  "ssml": "narration/ssml/ruth/N3.ssml",
+  "sha256_ssml": "e5ba02900107f57f"
+ },
+ {
+  "id": "N4",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.328,
+  "ssml": "narration/ssml/ruth/N4.ssml",
+  "sha256_ssml": "8e9a3050fff32a32"
+ },
+ {
+  "id": "N5",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 6.6,
+  "ssml": "narration/ssml/ruth/N5.ssml",
+  "sha256_ssml": "6704196519436ba8"
+ },
+ {
+  "id": "OA1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.52,
+  "ssml": "narration/ssml/ruth/OA1.ssml",
+  "sha256_ssml": "241eb97580f947bf"
+ },
+ {
+  "id": "OA2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 5.568,
+  "ssml": "narration/ssml/ruth/OA2.ssml",
+  "sha256_ssml": "62c9bf70091d6d12"
+ },
+ {
+  "id": "OB1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 4.32,
+  "ssml": "narration/ssml/ruth/OB1.ssml",
+  "sha256_ssml": "0634d550ef4c1f24"
+ },
+ {
+  "id": "OB2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.616,
+  "ssml": "narration/ssml/ruth/OB2.ssml",
+  "sha256_ssml": "097f0d60ba7e6424"
+ },
+ {
+  "id": "Q1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.52,
+  "ssml": "narration/ssml/ruth/Q1.ssml",
+  "sha256_ssml": "fc525b99016f9670"
+ },
+ {
+  "id": "Q2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 5.688,
+  "ssml": "narration/ssml/ruth/Q2.ssml",
+  "sha256_ssml": "38ea4f5eedfc332d"
+ },
+ {
+  "id": "Q3",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.52,
+  "ssml": "narration/ssml/ruth/Q3.ssml",
+  "sha256_ssml": "e09a6f0a17cb3a15"
+ },
+ {
+  "id": "Q4",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 5.256,
+  "ssml": "narration/ssml/ruth/Q4.ssml",
+  "sha256_ssml": "36ff686593a66894"
+ },
+ {
+  "id": "Q5",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 4.296,
+  "ssml": "narration/ssml/ruth/Q5.ssml",
+  "sha256_ssml": "6b9bce82db879ce2"
+ },
+ {
+  "id": "Q5p",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 3.648,
+  "ssml": "narration/ssml/ruth/Q5p.ssml",
+  "sha256_ssml": "d986cc5b6ab45b08"
+ },
+ {
+  "id": "R1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 6.96,
+  "ssml": "narration/ssml/ruth/R1.ssml",
+  "sha256_ssml": "8a07921749eeb4c5"
+ },
+ {
+  "id": "R2",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 8.232,
+  "ssml": "narration/ssml/ruth/R2.ssml",
+  "sha256_ssml": "bdb45dd3f959a6ac"
+ },
+ {
+  "id": "X1",
+  "voice": "Ruth",
+  "engine": "generative",
+  "region": "us-east-1",
+  "format": "mp3 24000 Hz",
+  "duration_s": 2.472,
+  "ssml": "narration/ssml/ruth/X1.ssml",
+  "sha256_ssml": "1e438cacecc7c2af"
+ }
+]

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest Watchdog — dashboard</title>
+<style>
+:root{
+  --bg:#0b0f14; --panel:#141b23; --panel2:#1b242f; --line:#2a3542; --text:#e8eef5; --dim:#8b9aab;
+  --ok:#2fd27a; --okbg:#0f3a24; --warn:#ffbf3c; --warnbg:#3d2f0b; --bad:#ff5a5f; --badbg:#45161a;
+  --info:#5fb3ff; --infobg:#10304d; --fault:#c58bff; --faultbg:#2e1a45; --grey:#6b7785;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(13px,1.08vw,26px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.mono{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+#synth{display:none;background:repeating-linear-gradient(135deg,#7a1fa2 0 24px,#5a137a 24px 48px);color:#fff;
+  text-align:center;font-weight:900;font-size:2rem;padding:.15rem;letter-spacing:.04em;border-bottom:4px solid #e3b5ff}
+header{display:flex;align-items:center;gap:.8rem;padding:.45rem 1.2rem;background:var(--panel);border-bottom:2px solid var(--line);flex-wrap:nowrap}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.02em;white-space:nowrap}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:.5rem;font-weight:800;font-size:1.1rem;border:2px solid currentColor;white-space:nowrap}
+.b-ok{color:var(--ok);background:var(--okbg)} .b-bad{color:var(--bad);background:var(--badbg)}
+.b-warn{color:var(--warn);background:var(--warnbg)} .b-info{color:var(--info);background:var(--infobg)}
+.b-grey{color:var(--dim);background:#1c232c} .b-fault{color:var(--fault);background:var(--faultbg)}
+.hdr-right{margin-left:auto;text-align:right;font-size:.9rem;white-space:nowrap;color:var(--dim);line-height:1.35}
+.hdr-right b{color:var(--text)}
+#source{padding:.3rem 1.2rem;font-size:1rem;color:var(--dim);background:#0f151c;border-bottom:1px solid var(--line)}
+#source b{color:var(--text)}
+main{flex:none;display:grid;grid-template-columns:1.45fr 1fr;gap:1rem;padding:.6rem 1.2rem .5rem;min-height:0}
+section.panel{background:var(--panel);border:2px solid var(--line);border-radius:.8rem;padding:.5rem .9rem;position:relative}
+.ptitle{font-size:.9rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin:0 0 .35rem}
+#tasks{display:flex;flex-direction:column;gap:.5rem}
+.card{background:var(--panel2);border:2px solid var(--line);border-left:.6rem solid var(--grey);border-radius:.6rem;padding:.4rem .9rem;
+  display:grid;grid-template-columns:8.5rem 11rem 1fr 1fr;grid-template-rows:auto auto;gap:.2rem 1rem;align-items:center}
+.card.s-ok{border-left-color:var(--ok)} .card.s-warn{border-left-color:var(--warn)} .card.s-bad{border-left-color:var(--bad)}
+.card .name{font-size:1.9rem;font-weight:800}
+.card .state{font-size:1.3rem}
+.kv{font-size:.95rem;color:var(--dim)} .kv b{display:block;font-size:1.9rem;color:var(--text);font-variant-numeric:tabular-nums}
+.kv.untrusted b{font-size:1.4rem;color:var(--dim)}
+.agewrap{grid-column:1 / -1;display:flex;align-items:center;gap:.8rem}
+.bar{flex:1;height:1.1rem;background:#0c1117;border:1px solid var(--line);border-radius:.55rem;position:relative;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:.55rem;background:var(--ok)}
+.bar>.mark{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;opacity:.8}
+.agelbl{font-size:.95rem;min-width:24rem;text-align:right;font-variant-numeric:tabular-nums}
+.stale .card,.stale .hwbody{filter:grayscale(1);opacity:.42}
+#staleBox{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:#22090b;border:4px solid var(--bad);
+  color:#ffd9da;border-radius:.8rem;padding:1rem 1.6rem;text-align:center;font-weight:900;font-size:2.3rem;width:92%;box-shadow:0 0 40px #000}
+#staleBox.calm{background:#0b1d30;border-color:var(--info);color:#d6ebff}
+#staleBox.expect{background:#2a1f06;border-color:var(--warn);color:#ffe9b8}
+#staleBox.calm small,#staleBox.expect small{color:inherit;opacity:.85}
+#staleBox small{display:block;font-size:1.05rem;font-weight:600;color:#ffb3b5;margin-top:.4rem}
+.hwgrid{display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1.2rem}
+.hwrow{display:flex;justify-content:space-between;align-items:baseline;padding:.2rem 0;border-bottom:1px solid var(--line);font-size:1.2rem;gap:.5rem}
+.hwrow span:first-child{color:var(--dim);font-size:1.05rem}
+.hwrow b{font-variant-numeric:tabular-nums}
+#kickbar{height:1.8rem;margin:.3rem 0 .15rem;border-radius:.6rem}
+#kickbar>i{border-radius:.6rem}
+#kicklbl{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+#prevBox{margin-top:.5rem;padding:.45rem .8rem;border-radius:.6rem;border:2px solid var(--line);background:#0f151c;font-size:1.25rem}
+#prevBox.watchdog{border-color:var(--warn);background:var(--warnbg)}
+#escBox{display:none;margin-top:.4rem;padding:.3rem .8rem;border-radius:.6rem;border:3px solid var(--bad);background:var(--badbg);color:#ffd9da;font-weight:800;font-size:1.3rem}
+footer{padding:0 1.2rem .6rem;flex:1;min-height:0;overflow:hidden}
+#verdict{margin:.5rem 1.2rem 0;padding:.35rem 1rem;border-radius:.6rem;border:3px solid var(--line);font-weight:900;font-size:1.9rem;
+  text-align:center;background:#111820;line-height:1.2}
+#verdict small{display:block;font-size:1rem;font-weight:600;opacity:.85}
+#verdict.v-ok{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+#verdict.v-bad{border-color:var(--bad);color:#ffd9da;background:var(--badbg)}
+#verdict.v-warn{border-color:var(--warn);color:#ffe9b8;background:var(--warnbg)}
+#verdict.v-info{border-color:var(--info);color:#d6ebff;background:var(--infobg)}
+#verdict.v-grey{color:var(--dim)}
+#fireBanner{display:none;position:fixed;left:4%;right:4%;top:22%;z-index:19;background:#2a0709;border:6px solid var(--bad);border-radius:1rem;
+  padding:1.3rem 2rem;text-align:center;box-shadow:0 0 80px #000}
+#fireBanner h2{margin:0;font-size:3.2rem;color:#ff8c8f}
+#fireSub{font-size:1.5rem;font-weight:700;margin-top:.6rem;color:#ffd9da}
+#fireMeas{font-size:1.15rem;margin-top:.5rem;color:#ffb3b5}
+/* film scale: ?scale=film or --film; larger type, fewer details */
+html.film{font-size:clamp(16px,1.36vw,32px)}
+html.film .ptitle,html.film #srcHow,html.film .hwrow.detail,html.film .agelbl .detail,html.film .kv.untrusted small{display:none}
+html.film .card{grid-template-columns:8rem 12rem 1fr 1fr}
+html.film #log li{grid-template-columns:7rem 12rem 1fr}
+html.film .agelbl{min-width:14rem}
+/* narrow screens (phones, ~390 px): stack everything */
+@media (max-width:800px){
+  html,html.film{font-size:14px}
+  body{height:auto;overflow:auto}
+  header{flex-wrap:wrap} .hdr-right{margin-left:0;text-align:left}
+  #synth{font-size:1.3rem}
+  main{grid-template-columns:minmax(0,1fr)}
+  .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .card .state{grid-column:1/-1}
+  .badge{white-space:normal}
+  .hwgrid{grid-template-columns:minmax(0,1fr)}
+  .agelbl{min-width:0;text-align:left}
+  .agewrap{flex-direction:column;align-items:stretch}
+  #verdict{font-size:1.4rem}
+  #log li{grid-template-columns:1fr;gap:.1rem}
+  #log .txt{white-space:normal}
+  #bootBanner h2,#fireBanner h2{font-size:2rem} #bootPrev{font-size:1.4rem}
+  #staleBox{font-size:1.5rem}
+}
+#log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+#log li{display:grid;grid-template-columns:9rem 13rem 1fr;gap:.8rem;align-items:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:.4rem;padding:.12rem .7rem;font-size:1.02rem}
+#log li:first-child{border-color:#56677a;background:var(--panel2)}
+#log .t{color:var(--dim);font-variant-numeric:tabular-nums}
+#log .badge{font-size:.9rem;padding:0 .5rem;text-align:center}
+#log .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bootBanner{display:none;position:fixed;left:4%;right:4%;top:24%;z-index:20;background:#1d1404;border:6px solid var(--warn);border-radius:1rem;
+  padding:1.4rem 2rem;text-align:center;box-shadow:0 0 80px #000}
+#bootBanner h2{margin:0;font-size:3.6rem;color:var(--warn);letter-spacing:.02em}
+#bootPrev{font-size:2.2rem;font-weight:800;margin-top:.8rem}
+#bootMeas{font-size:1.2rem;color:#f3dca8;margin-top:.7rem}
+#linkLost{display:none;position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--badbg);color:var(--bad);border:3px solid var(--bad);
+  padding:.5rem 1rem;border-radius:.6rem;font-weight:800;font-size:1.2rem}
+</style>
+</head>
+<body>
+<div id="synth" role="alert">SYNTHETIC FIXTURE — not target data</div>
+<header>
+  <h1>HONEST WATCHDOG</h1>
+  <span id="modeBadge" class="badge b-grey">MODE ?</span>
+  <span id="liveBadge" class="badge b-grey">CONNECTING</span>
+  <span id="dataBadge" class="badge b-grey" style="display:none"></span>
+  <div class="hdr-right">
+    run <b id="runId" class="mono">—</b><br>
+    <span id="clockLbl">host clock (UTC)</span> <b id="hostClock" class="mono">—</b>
+  </div>
+</header>
+<div id="source">Data source: <b id="srcLabel">QNX 8.0 · QEMU x86_64 · 1 vCPU · emulated Intel 6300ESB</b>
+  — <span id="srcHow">wdtop -j over ssh (5 Hz) + QEMU serial console; stamped with host clock on receipt</span></div>
+<div id="verdict" class="v-grey" role="status" aria-live="polite">waiting for data</div>
+<main>
+  <section class="panel" id="taskPanel" aria-label="Supervised tasks">
+    <p class="ptitle">Supervised tasks — kicks only while every task proves progress</p>
+    <div id="tasks"></div>
+    <div id="staleBox" role="status"></div>
+  </section>
+  <section class="panel" id="hwPanel" aria-label="Hardware watchdog">
+    <p class="ptitle">Hardware watchdog — /dev/wdt0</p>
+    <div class="hwbody">
+      <div class="hwrow"><span>chip</span><b id="chip">not reported yet</b></div>
+      <div class="hwgrid"><div class="hwrow"><span>state</span><b id="armed">—</b></div>
+      <div class="hwrow"><span>timeout</span><b id="hwTimeout">—</b></div></div>
+      <div style="margin-top:.6rem"><span id="kicklbl">last kick — ms ago</span></div>
+      <div class="bar" id="kickbar"><i id="kickfill"></i></div>
+      <div class="kv" id="kicksub">time left before the chip resets the machine</div>
+      <div class="hwgrid"><div class="hwrow"><span>kicks sent</span><b id="kicks">—</b></div>
+      <div class="hwrow"><span>kicks withheld</span><b id="withheld">—</b></div></div>
+      <div class="hwrow detail"><span>boot cause (chip flag)</span><b id="bootCause">—</b></div>
+      <div class="hwrow detail"><span>supervisor (honestwd)</span><b id="supv">—</b></div>
+      <div id="escBox"></div>
+      <div id="prevBox">Previous reset: <b id="prevReset">—</b></div>
+    </div>
+  </section>
+</main>
+<footer aria-label="Event log">
+  <p class="ptitle">Events — serial console + QEMU (newest first)</p>
+  <ul id="log"></ul>
+</footer>
+<div id="bootBanner" role="alert">
+  <h2>MACHINE RESET — new boot detected</h2>
+  <div id="bootPrev">Previous reset: waiting for the supervisor's report…</div>
+  <div id="bootMeas"></div>
+</div>
+<div id="fireBanner" role="alert">
+  <h2>HARDWARE WATCHDOG FIRED — machine reset</h2>
+  <div id="fireSub">QEMU event WATCHDOG (emulated Intel 6300ESB)</div>
+  <div id="fireMeas"></div>
+</div>
+<div id="linkLost" role="alert">DASHBOARD LINK LOST — hwdash not responding</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const S = {meta:null, clock:null, clockAt:0, ended:false, wd:null, wdMono:null, firstClock:null,
+  events:[], deadlines:{ctrl:300,sensor:500,comms:1000}, deadlineSrc:"autostart.sh defaults", chip:null,
+  boot:null, prevReset:null, lastUtc:"", fired:null, reset:null, stopMono:null, service:null};
+const STALE_S = 0.6, BANNER_S = 8, FIRE_MAX_S = 40;
+const FILM = /(?:^|[?&])(scale=film|film=1)(?:&|$)/.test(location.search);
+if(FILM) document.documentElement.classList.add("film");
+let LOG_N = FILM ? 4 : 8;
+
+const STATE = {
+  HEALTHY:["ok","● HEALTHY"], STARTING:["warn","◐ STARTING"], RESTARTING:["warn","↻ RESTARTING"],
+  STALLED:["bad","■ STALLED"], DEAD:["bad","✕ DEAD"], FAILED:["bad","✖ FAILED"], EMPTY:["grey","○ EMPTY"]};
+const KIND = {
+  FAULT:["fault","✦ FAULT INJECTED"], DETECT:["bad","▲ DETECTED"], RESTART:["warn","↻ RESTART"],
+  EXIT:["warn","✕ EXITED"], DISCONNECT:["warn","✕ DISCONNECT"], HEALTHY:["ok","● HEALTHY"],
+  ESCALATE:["bad","▲▲ ESCALATE"], WITHHOLD:["bad","■ KICKS WITHHELD"], NOKICK:["warn","■ NO KICK"],
+  KICK_RESUMED:["ok","● KICKS RESUMED"], KICK_REFUSED:["bad","✕ KICK REFUSED"], BOOT:["info","↺ BOOT"],
+  ARMED:["info","◆ ARMED"], DRV_ARMED:["info","◆ DRIVER ARMED"], DRV_READY:["info","◆ DRIVER READY"],
+  DRV_FOUND:["info","◆ CHIP FOUND"], DRV_OWNER_CLOSED:["bad","✕ OWNER GONE"], DRV_OTHER:["grey","· DRIVER"],
+  HW_OTHER:["grey","· SUPERVISOR"], REJECT:["bad","✕ REJECTED"], JOURNAL:["warn","· JOURNAL"], AUTOSTART:["info","↺ AUTOSTART"],
+  MARK:["fault","· MARK"], HOST:["grey","· HOST LINK"], RESET:["warn","↺ NEW BOOT"],
+  Q_WATCHDOG:["bad","⚑ QEMU WATCHDOG"], Q_RESET:["warn","↺ QEMU RESET"], Q_OTHER:["grey","· QEMU"]};
+const HIDDEN = new Set(["SPAWN","REGISTER","OTHER"]);
+
+/*BADGES-BEGIN*/
+// Pure: header status badges. The word LIVE is only ever produced for mode "live" with fresh data.
+function statusBadges(mode, stale, silence, supOk, ended, runId){
+  const state = stale ? (silence == null ? "NO DATA YET" : "STALE · silent " + silence.toFixed(1) + " s")
+                      : (supOk ? "FRESH" : "SUPERVISOR STALE");
+  const cls = stale ? "bad" : (supOk ? "ok" : "warn");
+  if(mode === "live"){
+    return [{cls: cls, text: (!stale && supOk) ? "LIVE" : state}];
+  }
+  const tag = mode === "fixture" ? "synthetic" : "as recorded";
+  return [{cls: mode === "fixture" ? "fault" : "info",
+           text: (mode === "fixture" ? "SYNTHETIC REPLAY · " : "REPLAY · ") + runId + (ended ? " · finished" : "")},
+          {cls: cls, text: "data: " + state + " (" + tag + ")"}];
+}
+/*BADGES-END*/
+
+function streamNow(){
+  if(!S.clock) return null;
+  if(S.ended) return S.clock.stream_t;
+  const sp = (S.meta && S.meta.speed) || 1;
+  return S.clock.stream_t + Math.min(1.0, (performance.now()-S.clockAt)/1000) * sp;
+}
+function fmtRel(mono){
+  if(S.meta && S.meta.mode !== "live" && S.meta.t0 != null) return "+" + (mono - S.meta.t0).toFixed(2) + " s";
+  const d = new Date(Date.now() - ((streamNow() - mono) * 1000));
+  return d.toISOString().substr(11,12);
+}
+function esc(s){return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function badge(el, cls, text){ el.className = "badge b-" + cls; el.textContent = text; }
+function clockTag(){ return S.meta && S.meta.mode === "live" ? "host clock" : "host clock, as recorded"; }
+
+function addEvent(mono, kind, text){
+  S.events.unshift({mono, kind, text});
+  if(S.events.length > 40) S.events.length = 40;
+}
+function renderLog(){
+  $("log").innerHTML = S.events.slice(0, LOG_N).map(e => {
+    const k = KIND[e.kind] || ["grey","· " + e.kind];
+    return `<li><span class="t mono">${esc(fmtRel(e.mono))}</span><span class="badge b-${k[0]}">${esc(k[1])}</span>` +
+           `<span class="txt mono" title="${esc(e.text)}">${esc(e.text)}</span></li>`;
+  }).join("");
+}
+
+function onMsg(m){
+  switch(m.type){
+  case "meta":
+    S.meta = m; S.ended = !!m.ended; S.events = []; // (re)connect: backfill follows
+    if(m.film){ document.documentElement.classList.add("film"); LOG_N = 4; }
+    $("runId").textContent = m.run_id || "—";
+    $("srcLabel").textContent = m.source || "";
+    if(m.mode === "fixture"){ $("synth").style.display = "block"; $("srcHow").textContent = "SYNTHETIC records generated on the host for layout work — not from the target"; }
+    if(m.mode === "replay"){ $("srcHow").textContent = "REPLAY of a recorded run at " + m.speed + "x — host receive times as recorded"; $("clockLbl").textContent = "recorded UTC"; }
+    if(m.synthetic) $("synth").style.display = "block";
+    break;
+  case "clock":
+    S.clock = m; S.clockAt = performance.now(); S.ended = !!m.ended;
+    if(S.firstClock == null) S.firstClock = m.stream_t;
+    break;
+  case "loop": Object.assign(S, {wd:null, wdMono:null, boot:null, prevReset:null, fired:null, reset:null, stopMono:null,
+    service:null, chip:null, events:[], deadlines:{ctrl:300,sensor:500,comms:1000}, deadlineSrc:"autostart.sh defaults"}); break;
+  case "end": S.ended = true; addEvent(m.mono, "HOST", "replay finished — no further records in this run"); break;
+  case "rec":
+    if(m.utc) S.lastUtc = m.utc;
+    if(m.src === "wdtop"){
+      if(m.wd){ S.wd = m.wd; S.wdMono = m.mono; }
+      else addEvent(m.mono, "HOST", "unparsable wdtop line (" + (m.parse_error||"?") + "): " + m.line.slice(0,120));
+    } else if(m.src === "console"){
+      const e = m.ev || {kind:"OTHER"};
+      if(e.kind === "WITHHOLD" || e.kind === "DRV_OWNER_CLOSED") S.stopMono = m.mono;
+      if(!HIDDEN.has(e.kind)) addEvent(m.mono, e.kind, (e.proc && e.proc !== "autostart" ? "[" + e.proc + " " + (e.tt!=null?e.tt.toFixed(3):"") + "] " : "") + e.text);
+    } else if(m.src === "qmp"){
+      const q = m.qmp || {};
+      const k = q.event === "WATCHDOG" ? "Q_WATCHDOG" : q.event === "RESET" ? "Q_RESET" : "Q_OTHER";
+      addEvent(m.mono, k, "QEMU event " + (q.event || "?") + (q.data ? " " + JSON.stringify(q.data) : "") + " (" + clockTag() + ")");
+    } else if(m.src === "host"){
+      addEvent(m.mono, "HOST", m.line);
+    }
+    break;
+  case "hw_fired": S.fired = m; break;
+  case "hw_reset": S.reset = m; break;
+  case "service": S.service = m;
+    addEvent(m.mono, "HOST", "service back: QEMU RESET → supervisor ARMED " + m.reset_to_armed_s.toFixed(2) + " s (" + clockTag() + ")"); break;
+  case "boot":
+    S.boot = m; S.prevReset = m.prev_reset;
+    addEvent(m.mono, "RESET", "new boot #" + m.boot_no + " detected (" + m.trigger + ")" +
+      (m.silence_s != null ? "; target silent " + m.silence_s.toFixed(1) + " s before it" : ""));
+    break;
+  case "boot_update":
+    if(S.boot && S.boot.boot_no === m.boot_no) S.boot.prev_reset = m.prev_reset;
+    S.prevReset = m.prev_reset; break;
+  case "chip": S.chip = m.chip; break;
+  case "deadlines": S.deadlines = m.deadlines; S.deadlineSrc = m.src; break;
+  }
+}
+
+function dlOf(t){ return (typeof t.deadline_ms === "number" && t.deadline_ms > 0) ? t.deadline_ms : (S.deadlines[t.name] || 0); }
+
+function renderTasks(stale, now){
+  const wd = S.wd, box = $("tasks");
+  if(!wd){ box.innerHTML = `<div class="card"><div class="name" style="grid-column:1/-1">No wdtop data received yet</div></div>`; return; }
+  if(wd.supervisor !== "LIVE"){
+    box.innerHTML = `<div class="card s-bad"><div class="name" style="grid-column:1/-1">SUPERVISOR NOT ANSWERING</div>` +
+      `<div class="kv" style="grid-column:1/-1">wdtop got no reply from honestwd within 300 ms (starved or dead). Task states unknown — not shown as healthy.</div></div>`;
+    return;
+  }
+  const naive = wd.mode === "naive";
+  box.innerHTML = (wd.tasks||[]).map(t => {
+    const st = STATE[t.state] || ["bad","? " + t.state];
+    const label = (naive && st[0] === "bad") ? st[1] + " — ignored by timer kicks" : st[1];
+    const fromWd = typeof t.deadline_ms === "number" && t.deadline_ms > 0;
+    const dl = dlOf(t);
+    const frac = dl ? Math.min(t.age_ms / dl, 1.5) / 1.5 : 0;
+    const col = !dl ? "var(--grey)" : t.age_ms > dl ? "var(--bad)" : t.age_ms > dl*0.7 ? "var(--warn)" : "var(--ok)";
+    const over = dl && t.age_ms > dl ? " — OVER DEADLINE" : "";
+    return `<div class="card s-${st[0]}">
+      <div class="name">${esc(t.name)}</div>
+      <div class="state"><span class="badge b-${st[0]}">${esc(label)}</span></div>
+      <div class="kv">progress (must advance)<b>${t.progress}</b></div>
+      <div class="kv untrusted">heartbeat (not trusted)<b>${t.alive}</b></div>
+      <div class="agewrap"><div class="bar" role="img" aria-label="progress age ${t.age_ms} ms of deadline ${dl} ms"><i style="width:${(frac*100).toFixed(1)}%;background:${col}"></i>` +
+      `<span class="mark" style="left:${(100/1.5).toFixed(1)}%"></span></div>
+      <span class="agelbl">age <b>${t.age_ms}</b> / ${dl || "?"} ms${!fromWd && S.deadlineSrc.indexOf("autostart") === 0 ? " (config default)" : ""}${over}<span class="detail"> · pid ${t.pid} · restarts <b>${t.restarts}</b></span></span></div>
+    </div>`;
+  }).join("") || `<div class="card"><div class="name" style="grid-column:1/-1">Supervisor reports no tasks</div></div>`;
+}
+
+function renderHw(stale){
+  const wd = S.wd;
+  const CHIP = {i6300esb:"Intel 6300ESB (PCI 8086:25ab)", ib700:"IB700 (ISA)", none:"none (no watchdog backend)"};
+  $("chip").textContent = (wd && CHIP[wd.hw_backend]) || S.chip || "not reported yet by target";
+  if(!wd) return;
+  $("armed").innerHTML = wd.hw_armed ? `<span class="badge b-ok">◆ ARMED</span>` : `<span class="badge b-grey">○ disarmed</span>`;
+  $("hwTimeout").textContent = wd.hw_timeout_ms + " ms";
+  const to = wd.hw_timeout_ms || 1, sk = wd.ms_since_kick;
+  if(sk < 0){ $("kicklbl").textContent = "never kicked"; $("kickfill").style.width = "0%"; }
+  else{
+    const left = Math.max(0, 1 - sk / to);
+    $("kicklbl").textContent = (stale ? "last known: " : "") + "last kick " + Math.round(sk) + " ms ago";
+    const f = $("kickfill"); f.style.width = (left*100).toFixed(1) + "%";
+    f.style.background = left < 0.34 ? "var(--bad)" : left < 0.67 ? "var(--warn)" : "var(--ok)";
+    $("kicksub").textContent = sk >= to ? "timeout reached — the chip resets the machine" :
+      "reset in ≤ " + Math.max(0, Math.round(to - sk)) + " ms unless kicked (bar = time left)";
+  }
+  $("kicks").textContent = wd.kicks; $("withheld").textContent = wd.withheld;
+  $("bootCause").textContent = ["UNKNOWN","NORMAL power-on","WATCHDOG reset"][wd.boot_cause] || ("? " + wd.boot_cause);
+  $("supv").innerHTML = wd.supervisor === "LIVE" ? `<span class="badge b-ok">● answering</span>` : `<span class="badge b-bad">✕ STALE (no reply)</span>`;
+  const esc_ = $("escBox");
+  if(wd.escalated){ esc_.style.display = "block"; esc_.textContent = "▲▲ ESCALATED — kicks withheld permanently this boot" + (wd.reason ? ". Reason: " + wd.reason : ""); } else esc_.style.display = "none";
+  const prev = wd.prev_reset || S.prevReset;
+  if(prev){ $("prevReset").textContent = prev; $("prevBox").className = /^WATCHDOG/.test(prev) ? "watchdog" : ""; }
+}
+
+// Has the hardware been told (or seen) to reset since the last data/boot?
+function resetPhase(now){
+  const bootMono = S.boot ? S.boot.mono : -Infinity;
+  if(S.boot && (S.wdMono == null || bootMono > S.wdMono) && now - bootMono < FIRE_MAX_S) return "booting";
+  if(S.fired && S.fired.mono > bootMono && now - S.fired.mono < FIRE_MAX_S) return "fired";
+  const wd = S.wd;
+  const kicksStopped = wd && (wd.escalated || (wd.supervisor !== "LIVE" && wd.hw_armed)) ||
+                       (S.stopMono != null && S.stopMono > bootMono);
+  return kicksStopped ? "expected" : null;
+}
+
+function verdict(stale, silence, now){
+  const wd = S.wd, v = $("verdict");
+  const set = (cls, html) => { v.className = "v-" + cls; v.innerHTML = html; };
+  const phase = resetPhase(now);
+  if(phase === "fired") return set("info", "REBOOTING — hardware watchdog fired<small>QEMU WATCHDOG event; waiting for the new boot</small>");
+  if(phase === "booting") return set("info", "NEW BOOT — waiting for supervisor data<small>console shows the stack starting</small>");
+  if(!wd) return set("grey", "waiting for data");
+  const to = wd.hw_timeout_ms || 0;
+  const leftMs = () => Math.max(0, Math.round(to - (wd.ms_since_kick >= 0 ? wd.ms_since_kick : 0) - (silence || 0) * 1000));
+  if(stale && phase === "expected") return set("warn", "KICKS STOPPED — hardware reset expected (≤ " + leftMs() + " ms)<small>no data from the target; this is the designed reset path</small>");
+  if(stale) return set("grey", "NO FRESH DATA — verdict unknown");
+  if(wd.supervisor !== "LIVE") return set("bad", "SUPERVISOR NOT ANSWERING — no kicks for " + Math.round(wd.ms_since_kick) + " ms<small>hardware reset in ≤ " + leftMs() + " ms</small>");
+  const sick = (wd.tasks||[]).filter(t => t.state !== "HEALTHY");
+  if(wd.mode === "naive"){
+    if(sick.length){
+      const t = sick.reduce((a, b) => (b.age_ms > a.age_ms ? b : a));
+      return set("bad", "WATCHDOG STILL FED — " + esc(t.name) + " has made no progress for " + (t.age_ms/1000).toFixed(1) + " s<small>NAIVE: timer kicks ignore health · " + wd.kicks + " kicks sent</small>");
+    }
+    return set("warn", "WATCHDOG FED — on a timer<small>NAIVE: kicks do not depend on task progress</small>");
+  }
+  if(wd.ms_since_kick < 0) return set("grey", "WATCHDOG NOT KICKED YET<small>supervisor starting</small>");
+  const kicking = wd.ms_since_kick < 500;
+  if(wd.escalated || !kicking)
+    return set("bad", "KICKS WITHHELD — hardware reset in ≤ " + leftMs() + " ms" + (wd.reason ? "<small>" + esc(wd.reason) + "</small>" : ""));
+  if(sick.length) return set("warn", "WATCHDOG FED — recovering: " + sick.map(t => esc(t.name) + " " + t.state).join(", ") + "<small>within its restart grace; kicks stop if it does not prove progress</small>");
+  return set("ok", "WATCHDOG FED — all " + (wd.tasks||[]).length + " tasks proved progress");
+}
+
+function render(){
+  const now = streamNow();
+  $("hostClock").textContent = (S.meta && S.meta.mode !== "live") ? (S.lastUtc || "—") : new Date().toISOString().substr(0,23) + "Z";
+  if(!S.meta || now == null) return;
+  const silence = S.wdMono == null ? null : now - S.wdMono;
+  const stale = silence == null || silence > STALE_S;
+  const mode = S.meta.mode;
+  const wd = S.wd;
+  if(wd && wd.mode === "honest") badge($("modeBadge"), stale ? "grey" : "ok", "HONEST" + (stale ? " (last known)" : ""));
+  else if(wd && wd.mode === "naive") badge($("modeBadge"), stale ? "grey" : "bad", "NAIVE — timer kicks" + (stale ? " (last known)" : ""));
+  else badge($("modeBadge"), "grey", "MODE unknown");
+  const bs = statusBadges(mode, stale, silence, !!(wd && wd.supervisor === "LIVE"), S.ended, S.meta.run_id);
+  badge($("liveBadge"), bs[0].cls, bs[0].text);
+  if(bs[1]){ $("dataBadge").style.display = ""; badge($("dataBadge"), bs[1].cls, bs[1].text); } else $("dataBadge").style.display = "none";
+  verdict(stale, silence, now);
+  // stale overlay: calm when the reset is known or expected, red otherwise
+  const sb = $("staleBox"), phase = resetPhase(now);
+  $("taskPanel").classList.toggle("stale", stale); $("hwPanel").classList.toggle("stale", stale);
+  if(stale){
+    sb.style.display = "block";
+    if(silence == null){ sb.className = ""; sb.innerHTML = "WAITING FOR TARGET — no wdtop data yet"; }
+    else if(phase === "fired"){ sb.className = "calm";
+      sb.innerHTML = `REBOOTING — no data (${silence.toFixed(1)} s)<small>the hardware watchdog reset the machine (QEMU WATCHDOG event${S.reset && S.reset.mono >= S.fired.mono ? ", RESET seen" : ""}); values below are from before the reset</small>`; }
+    else if(phase === "booting"){ sb.className = "calm";
+      sb.innerHTML = `NEW BOOT — waiting for data (${silence.toFixed(1)} s)<small>the console shows the new boot; values below are from before the reset</small>`; }
+    else if(phase === "expected"){ sb.className = "expect";
+      sb.innerHTML = `KICKS STOPPED — reset expected · silent ${silence.toFixed(1)} s<small>the supervisor stopped feeding the watchdog; the chip resets the machine at its timeout. Values below are the last ones received.</small>`; }
+    else { sb.className = "";
+      sb.innerHTML = `TARGET SILENT ${silence.toFixed(1)} s — STALE (no data)<small>no wdtop line for more than ${STALE_S*1000} ms (host clock). Values below are the last ones received, not live.</small>`; }
+  } else sb.style.display = "none";
+  renderTasks(stale, now);
+  renderHw(stale);
+  // fire banner: from the QEMU WATCHDOG event until the new boot is detected
+  const fb = $("fireBanner"), bootAfterFire = S.boot && S.fired && S.boot.mono >= S.fired.mono;
+  if(phase === "fired" && !bootAfterFire && now >= S.fired.mono){
+    fb.style.display = "block";
+    $("fireSub").textContent = "QEMU event WATCHDOG, action " + (S.fired.action || "?") +
+      (S.reset && S.reset.mono >= S.fired.mono ? " → RESET received, machine rebooting" : " — waiting for RESET");
+    const ms = [];
+    if(S.fired.stop_to_fire_s != null) ms.push("kicks stopped → WATCHDOG event: " + S.fired.stop_to_fire_s.toFixed(2) + " s");
+    $("fireMeas").textContent = ms.length ? ms.join(" · ") + " (" + clockTag() + ")" : "(" + clockTag() + ")";
+  } else fb.style.display = "none";
+  // boot banner
+  const bb = $("bootBanner");
+  if(S.boot && now - S.boot.mono < BANNER_S && now >= S.boot.mono && !(S.fired && S.fired.mono > S.boot.mono)){
+    bb.style.display = "block";
+    const p = S.boot.prev_reset;
+    $("bootPrev").textContent = p ? "Previous reset: " + p : "Previous reset: waiting for the supervisor's report…";
+    const ms = [];
+    if(S.boot.stop_to_fire_s != null) ms.push("kicks stopped → QEMU WATCHDOG: " + S.boot.stop_to_fire_s.toFixed(2) + " s");
+    if(S.service && S.service.mono >= S.boot.mono - 1) ms.push("QEMU RESET → supervisor ARMED: " + S.service.reset_to_armed_s.toFixed(1) + " s");
+    if(!ms.length && S.boot.silence_s != null) ms.push("target silent before boot: " + S.boot.silence_s.toFixed(1) + " s");
+    $("bootMeas").textContent = ms.length ? ms.join("   ·   ") + "   (" + clockTag() + ")" : "detected by: " + S.boot.trigger;
+  } else bb.style.display = "none";
+  $("linkLost").style.display = (!S.ended && performance.now() - S.clockAt > 1500) ? "block" : "none";
+  renderLog();
+}
+
+function connect(){
+  const es = new EventSource("/events");
+  es.onmessage = ev => { try { onMsg(JSON.parse(ev.data)); } catch(e){ console.error(e); } };
+  es.onerror = () => { /* EventSource retries by itself; linkLost shows meanwhile */ };
+}
+connect();
+setInterval(render, 100);
+</script>
+</body>
+</html>

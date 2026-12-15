@@ -1,0 +1,60 @@
+28:[wdtd     14.970] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause normal
+29:[wdtd     14.973] /dev/wdt0 ready (disarmed until an owner sends START)
+30:[honestwd     14.977] BOOT previous reset: normal power-on
+31:[wdtd     14.977] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+32:[wdtd     14.978] ARMED backend=i6300esb timeout=2998 ms owner pid 864277 (no way out until reset)
+33:[honestwd     14.978] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+34:[honestwd     14.979] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+35:[honestwd     14.980] SPAWN ctrl pid 970770 deadline 300 ms rate 100 Hz
+36:[honestwd     14.981] SPAWN sensor pid 970771 deadline 500 ms rate 50 Hz
+37:[honestwd     14.983] SPAWN comms pid 970774 deadline 1000 ms rate 10 Hz
+38:[honestwd     14.984] REGISTER ctrl pid 970770
+39:[honestwd     14.984] REGISTER sensor pid 970771
+40:[honestwd     14.985] REGISTER comms pid 970774
+41:[honestwd     15.015] HEALTHY ctrl (progress 1)
+42:[honestwd     15.025] HEALTHY sensor (progress 1)
+43:[honestwd     15.105] HEALTHY comms (progress 1)
+44:[honestwd     23.736] MARK FAULT killsup honestwd (from pid 987162)
+45:[wdtd     23.739] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms
+46:
+47:non UEFI or UEFI+CSM boot
+48:ACPI table not found (0x4746434d)
+49:System behaves poorly without PCID support.
+50:overriding mask for controller 2, vector_base 0
+51:---> Starting slogger2
+52:---> Starting PCI Services
+53:---> Starting fsevmgr
+54:# ---> Starting devb
+55:---> Mounting file systems
+56:Path=0 - Intel 82371SB
+57: target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+58:Path=1 - Intel 82371SB
+59: target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+60:---> Mounting file systems
+61:---> Starting Networking
+62:---> Starting sshd
+63:---> Starting misc
+64:
+65:To exit QEMU, type <ctrl>a x
+66:
+67:[?7hProcess count:24
+68:Startup complete
+69:QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+70:honestwd: boot Tue Dec 15 14:31:35 UTC 2026 mode=honest backend=esb
+71:[wdtd      0.982] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+72:[wdtd      0.985] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+73:[wdtd      0.988] /dev/wdt0 ready (disarmed until an owner sends START)
+74:[honestwd      0.993] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)
+75:[wdtd      0.994] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+76:[wdtd      0.994] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+77:[honestwd      0.995] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+78:[honestwd      0.995] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+79:[honestwd      0.996] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+80:[honestwd      0.998] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+81:[honestwd      0.999] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+82:[honestwd      1.000] REGISTER ctrl pid 405522
+83:[honestwd      1.001] REGISTER sensor pid 405525
+84:[honestwd      1.002] REGISTER comms pid 405526
+85:[honestwd      1.032] HEALTHY ctrl (progress 1)
+86:[honestwd      1.042] HEALTHY sensor (progress 1)
+87:[honestwd      1.122] HEALTHY comms (progress 1)

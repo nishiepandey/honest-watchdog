@@ -1,0 +1,6 @@
+{"host_mono": 20782.5369, "utc": "2026-12-15T14:56:54.868470Z", "timestamp": {"seconds": 1797346614, "microseconds": 868223}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20782.5436, "utc": "2026-12-15T14:56:54.875132Z", "timestamp": {"seconds": 1797346614, "microseconds": 874942}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20782.5525, "utc": "2026-12-15T14:56:54.884095Z", "timestamp": {"seconds": 1797346614, "microseconds": 883861}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20957.4399, "utc": "2026-12-15T14:59:49.771480Z", "timestamp": {"seconds": 1797346789, "microseconds": 771143}, "event": "WATCHDOG", "data": {"action": "reset"}}
+{"host_mono": 20957.4462, "utc": "2026-12-15T14:59:49.777799Z", "timestamp": {"seconds": 1797346789, "microseconds": 777581}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}
+{"host_mono": 20957.4521, "utc": "2026-12-15T14:59:49.783694Z", "timestamp": {"seconds": 1797346789, "microseconds": 783449}, "event": "RESET", "data": {"guest": true, "reason": "guest-reset"}}

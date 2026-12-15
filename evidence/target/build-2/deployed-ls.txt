@@ -1,0 +1,5 @@
+-rwxr-xr-x  1 root root 19128 2026-12-15 14:31 wdtd
+-rwxr-xr-x  1 root root 28184 2026-12-15 14:31 honestwd
+-rwxr-xr-x  1 root root 14544 2026-12-15 14:31 hwtask
+-rwxr-xr-x  1 root root 14128 2026-12-15 14:31 hwfault
+-rwxr-xr-x  1 root root 18552 2026-12-15 14:31 wdtop

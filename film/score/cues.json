@@ -1,0 +1,76 @@
+{
+ "_doc": "Film-time cues (Opening A), from the real takes' events.json (host clock, mapped through each shot's in-point) and edit_hw.json.",
+ "end": 162.0,
+ "events": {
+  "title": {
+   "t": 10.0,
+   "provisional": false,
+   "source": "edit"
+  },
+  "lesson": {
+   "t": 12.5,
+   "provisional": false,
+   "source": "edit"
+  },
+  "naive_start": {
+   "t": 33.3,
+   "provisional": false,
+   "source": "edit"
+  },
+  "fault_hang_naive": {
+   "t": 42.5,
+   "provisional": false,
+   "source": "CAP-02 events.json"
+  },
+  "honest_start": {
+   "t": 58.0,
+   "provisional": false,
+   "source": "edit"
+  },
+  "fault_hang_honest": {
+   "t": 68.9,
+   "provisional": false,
+   "source": "CAP-03 events.json"
+  },
+  "healthy_honest": {
+   "t": 69.2,
+   "provisional": false,
+   "source": "CAP-03 events.json"
+  },
+  "esc_start": {
+   "t": 82.0,
+   "provisional": false,
+   "source": "edit"
+  },
+  "escalate": {
+   "t": 92.81,
+   "provisional": false,
+   "source": "CAP-04 events.json escalate"
+  },
+  "qemu_reset": {
+   "t": 95.68,
+   "provisional": false,
+   "source": "CAP-04 QMP WATCHDOG/RESET via hwdash --qmp"
+  },
+  "boot_cause": {
+   "t": 97.52,
+   "provisional": false,
+   "source": "CAP-04 events.json"
+  },
+  "qnx": {
+   "t": 114.0,
+   "provisional": false,
+   "source": "edit"
+  },
+  "result": {
+   "t": 137.5,
+   "provisional": false,
+   "source": "edit"
+  },
+  "endcard": {
+   "t": 154.0,
+   "provisional": false,
+   "source": "edit"
+  }
+ }
+}

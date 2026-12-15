@@ -1,0 +1,17 @@
+{
+  "mode": "live",
+  "run_id": "film-CAP-03-20261215T145146Z",
+  "source": "QNX 8.0 \u00b7 QEMU x86_64 \u00b7 1 vCPU \u00b7 emulated Intel 6300ESB",
+  "speed": 1.0,
+  "started_utc": "2026-12-15T14:51:47.333897Z",
+  "vm": "~/qnxvm/honest-watchdog",
+  "console": "~/qnxvm/honest-watchdog/output/qemu.out",
+  "wdtop_cmd": [
+    "tools/qnx/tssh.sh",
+    "/data/hw/wdtop",
+    "-j"
+  ],
+  "clock": "host time.monotonic() at line receipt + UTC ISO",
+  "qmp": "~/qnxvm/honest-watchdog/output/qmp.sock",
+  "film": false
+}

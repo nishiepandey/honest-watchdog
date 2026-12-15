@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif">
+  <title>Honest Watchdog: escalation ladder (honest mode, as built)</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+
+  <text x="30" y="50" font-size="34" font-weight="bold" fill="#1a1a1a">Escalation ladder: what happens when a task stops making progress</text>
+  <text x="30" y="84" font-size="20" fill="#444">honestwd, honest mode, defaults from autostart.sh: 100 ms tick, 3 restarts within 60 s, 2 s restart grace, 3000 ms hardware timeout</text>
+
+  <!-- Step 1 HEALTHY -->
+  <rect x="30" y="110" width="420" height="96" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+  <text x="48" y="144" font-size="24" font-weight="bold" fill="#1a1a1a">1  HEALTHY</text>
+  <text x="48" y="170" font-size="17" fill="#333">every task's counter advanced within</text>
+  <text x="48" y="192" font-size="17" fill="#333">its deadline → KICK the hardware</text>
+
+  <!-- Step 2 STALLED / DEAD -->
+  <rect x="260" y="228" width="420" height="96" rx="10" fill="#fff4e0" stroke="#b26a00" stroke-width="3"/>
+  <text x="278" y="262" font-size="24" font-weight="bold" fill="#1a1a1a">2  STALLED or DEAD</text>
+  <text x="278" y="288" font-size="17" fill="#333">no advance for &gt; deadline (ctrl 300 ms),</text>
+  <text x="278" y="310" font-size="17" fill="#333">or DISCONNECT pulse / child exit</text>
+  <line x1="300" y1="206" x2="300" y2="224" stroke="#1a1a1a" stroke-width="3" marker-end="url(#ah)"/>
+
+  <!-- Step 3 RESTART -->
+  <rect x="490" y="346" width="420" height="96" rx="10" fill="#fff4e0" stroke="#b26a00" stroke-width="3"/>
+  <text x="508" y="380" font-size="24" font-weight="bold" fill="#1a1a1a">3  RESTART (bounded)</text>
+  <text x="508" y="406" font-size="17" fill="#333">SIGKILL + posix_spawn; kicks continue</text>
+  <text x="508" y="428" font-size="17" fill="#333">only for the 2 s grace to re-prove progress</text>
+  <line x1="530" y1="324" x2="530" y2="342" stroke="#1a1a1a" stroke-width="3" marker-end="url(#ah)"/>
+
+  <!-- recovered loop back to HEALTHY -->
+  <path d="M870,346 L870,158 L456,158" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#ahg)"/>
+  <text x="858" y="244" font-size="18" font-weight="bold" fill="#1a6b2a" text-anchor="end">recovered:</text>
+  <text x="858" y="268" font-size="17" fill="#1a6b2a" text-anchor="end">REGISTER +</text>
+  <text x="858" y="290" font-size="17" fill="#1a6b2a" text-anchor="end">new progress</text>
+  <text x="858" y="312" font-size="17" fill="#1a6b2a" text-anchor="end">within grace</text>
+
+  <!-- Step 4 ESCALATE -->
+  <rect x="720" y="464" width="420" height="96" rx="10" fill="#fdecea" stroke="#c62828" stroke-width="3"/>
+  <text x="738" y="498" font-size="24" font-weight="bold" fill="#1a1a1a">4  CRASH-LOOP → ESCALATE</text>
+  <text x="738" y="524" font-size="17" fill="#333">3 restarts within 60 s; the 4th failure</text>
+  <text x="738" y="546" font-size="17" fill="#333">escalates: last words, kicks withheld</text>
+  <line x1="760" y1="442" x2="760" y2="460" stroke="#1a1a1a" stroke-width="3" marker-end="url(#ah)"/>
+
+  <!-- Step 5 HARDWARE RESET -->
+  <rect x="950" y="582" width="420" height="96" rx="10" fill="#f9d6d5" stroke="#8e1b1b" stroke-width="3"/>
+  <text x="968" y="616" font-size="24" font-weight="bold" fill="#1a1a1a">5  HARDWARE RESET</text>
+  <text x="968" y="642" font-size="17" fill="#333">6300ESB: both timer stages expire</text>
+  <text x="968" y="664" font-size="17" fill="#333">(2998 ms) → QEMU resets the VM</text>
+  <line x1="990" y1="560" x2="990" y2="578" stroke="#1a1a1a" stroke-width="3" marker-end="url(#ah)"/>
+
+  <!-- Step 6 REBOOT + TRUTH -->
+  <rect x="1150" y="700" width="420" height="96" rx="10" fill="#e3f0ff" stroke="#1f5fa8" stroke-width="3"/>
+  <text x="1168" y="734" font-size="24" font-weight="bold" fill="#1a1a1a">6  REBOOT, TELL THE TRUTH</text>
+  <text x="1168" y="760" font-size="16" fill="#333">wdtd reads timeout flag (bit 9); honestwd logs</text>
+  <text x="1168" y="782" font-size="16" fill="#333" font-weight="bold">"previous reset: WATCHDOG: &lt;last words&gt;"</text>
+  <line x1="1220" y1="678" x2="1220" y2="696" stroke="#1a1a1a" stroke-width="3" marker-end="url(#ah)"/>
+
+  <!-- Kick rule callout -->
+  <rect x="1010" y="110" width="560" height="200" rx="10" fill="#fafafa" stroke="#5a6b80" stroke-width="2"/>
+  <text x="1028" y="142" font-size="20" font-weight="bold" fill="#1a1a1a">Kick rule (hw_policy_tick, every 100 ms)</text>
+  <text x="1028" y="174" font-size="17" fill="#333">KICK only if not escalated this boot AND every</text>
+  <text x="1028" y="198" font-size="17" fill="#333">task is HEALTHY, STARTING or RESTARTING</text>
+  <text x="1028" y="222" font-size="17" fill="#333">(or is being restarted on this tick).</text>
+  <text x="1028" y="254" font-size="17" fill="#333">ALIVE heartbeats never count. A replayed or</text>
+  <text x="1028" y="278" font-size="17" fill="#333">frozen counter is not progress. Escalation is</text>
+  <text x="1028" y="300" font-size="17" fill="#333">sticky until the hardware resets the machine.</text>
+
+  <!-- Unrecoverable faults side entry -->
+  <rect x="30" y="560" width="560" height="150" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="2.5" stroke-dasharray="9 5"/>
+  <text x="48" y="592" font-size="20" font-weight="bold" fill="#8e1b1b">Unrecoverable: the ladder itself cannot run</text>
+  <text x="48" y="622" font-size="17" fill="#333">• runaway at the highest FIFO (≤253), single vCPU</text>
+  <text x="48" y="648" font-size="17" fill="#333">• supervisor killed → /dev/wdt0 owner closed</text>
+  <text x="48" y="674" font-size="17" fill="#333">→ nobody can kick; same hardware reset, and the</text>
+  <text x="48" y="698" font-size="17" fill="#333">next boot says "no last words (supervisor could not run)"</text>
+  <path d="M590,630 L946,630" fill="none" stroke="#c62828" stroke-width="3" marker-end="url(#ahr)"/>
+
+  <!-- Naive mode bar -->
+  <rect x="30" y="820" width="1540" height="62" rx="10" fill="#f2f2f2" stroke="#777" stroke-width="2"/>
+  <text x="48" y="849" font-size="19" fill="#1a1a1a"><tspan font-weight="bold">naive mode (-m naive), for comparison:</tspan> kicks every 100 ms no matter what. A hung task is still</text>
+  <text x="48" y="872" font-size="19" fill="#1a1a1a">shown as STALLED, but nothing restarts it and the hardware is never allowed to reset the machine.</text>
+</svg>

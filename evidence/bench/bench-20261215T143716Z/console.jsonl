@@ -1,0 +1,1188 @@
+{"host_mono": 19604.7211, "utc": "2026-12-15T14:37:17.052+00:00", "line": "[honestwd    141.720] MARK FAULT killsup honestwd (from pid 876570)"}
+{"host_mono": 19604.7213, "utc": "2026-12-15T14:37:17.052+00:00", "line": "[wdtd    141.723] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 19607.6728, "utc": "2026-12-15T14:37:20.004+00:00", "line": ""}
+{"host_mono": 19607.673, "utc": "2026-12-15T14:37:20.004+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19607.6731, "utc": "2026-12-15T14:37:20.004+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19607.6934, "utc": "2026-12-15T14:37:20.024+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19607.7037, "utc": "2026-12-15T14:37:20.035+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19608.2078, "utc": "2026-12-15T14:37:20.539+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19608.2181, "utc": "2026-12-15T14:37:20.549+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19608.4701, "utc": "2026-12-15T14:37:20.801+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19608.4702, "utc": "2026-12-15T14:37:20.801+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19608.904, "utc": "2026-12-15T14:37:21.235+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19608.9042, "utc": "2026-12-15T14:37:21.235+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19608.9144, "utc": "2026-12-15T14:37:21.245+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19608.9145, "utc": "2026-12-15T14:37:21.246+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19608.9146, "utc": "2026-12-15T14:37:21.246+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19608.9146, "utc": "2026-12-15T14:37:21.246+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19608.9652, "utc": "2026-12-15T14:37:21.296+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19609.1169, "utc": "2026-12-15T14:37:21.448+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19609.1574, "utc": "2026-12-15T14:37:21.489+00:00", "line": "---> Starting misc"}
+{"host_mono": 19609.1979, "utc": "2026-12-15T14:37:21.529+00:00", "line": ""}
+{"host_mono": 19609.1981, "utc": "2026-12-15T14:37:21.529+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19609.1981, "utc": "2026-12-15T14:37:21.529+00:00", "line": ""}
+{"host_mono": 19609.2184, "utc": "2026-12-15T14:37:21.549+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19609.2185, "utc": "2026-12-15T14:37:21.550+00:00", "line": "Startup complete"}
+{"host_mono": 19609.2186, "utc": "2026-12-15T14:37:21.550+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19609.2288, "utc": "2026-12-15T14:37:21.560+00:00", "line": "honestwd: boot Tue Dec 15 14:37:21 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19609.239, "utc": "2026-12-15T14:37:21.570+00:00", "line": "[wdtd      1.536] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19609.2493, "utc": "2026-12-15T14:37:21.580+00:00", "line": "[wdtd      1.541] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19609.2494, "utc": "2026-12-15T14:37:21.580+00:00", "line": "[wdtd      1.544] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19609.2494, "utc": "2026-12-15T14:37:21.581+00:00", "line": "[honestwd      1.549] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 19609.2597, "utc": "2026-12-15T14:37:21.591+00:00", "line": "[wdtd      1.550] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19609.2598, "utc": "2026-12-15T14:37:21.591+00:00", "line": "[wdtd      1.550] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19609.27, "utc": "2026-12-15T14:37:21.601+00:00", "line": "[honestwd      1.551] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19609.2701, "utc": "2026-12-15T14:37:21.601+00:00", "line": "[honestwd      1.551] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19609.2701, "utc": "2026-12-15T14:37:21.601+00:00", "line": "[honestwd      1.552] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19609.2702, "utc": "2026-12-15T14:37:21.601+00:00", "line": "[honestwd      1.554] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19609.2804, "utc": "2026-12-15T14:37:21.612+00:00", "line": "[honestwd      1.556] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19609.2805, "utc": "2026-12-15T14:37:21.612+00:00", "line": "[honestwd      1.557] REGISTER ctrl pid 405522"}
+{"host_mono": 19609.2806, "utc": "2026-12-15T14:37:21.612+00:00", "line": "[honestwd      1.557] REGISTER sensor pid 405525"}
+{"host_mono": 19609.2806, "utc": "2026-12-15T14:37:21.612+00:00", "line": "[honestwd      1.558] REGISTER comms pid 405526"}
+{"host_mono": 19609.2909, "utc": "2026-12-15T14:37:21.622+00:00", "line": "[honestwd      1.591] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19609.3013, "utc": "2026-12-15T14:37:21.632+00:00", "line": "[honestwd      1.601] HEALTHY sensor (progress 1)"}
+{"host_mono": 19609.3828, "utc": "2026-12-15T14:37:21.714+00:00", "line": "[honestwd      1.681] HEALTHY comms (progress 1)"}
+{"host_mono": 19615.0915, "utc": "2026-12-15T14:37:27.423+00:00", "line": "[honestwd      7.388] MARK FAULT hang ctrl (from pid 794650)"}
+{"host_mono": 19615.4583, "utc": "2026-12-15T14:37:27.789+00:00", "line": "[honestwd      7.757] DETECT ctrl: ctrl made no progress (progress age 376 ms, deadline 300 ms)"}
+{"host_mono": 19615.4686, "utc": "2026-12-15T14:37:27.800+00:00", "line": "[honestwd      7.761] RESTART ctrl -> pid 819218 (restart #1)"}
+{"host_mono": 19615.4687, "utc": "2026-12-15T14:37:27.800+00:00", "line": "[honestwd      7.762] REGISTER ctrl pid 819218"}
+{"host_mono": 19615.4789, "utc": "2026-12-15T14:37:27.810+00:00", "line": "[honestwd      7.776] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19619.2432, "utc": "2026-12-15T14:37:31.574+00:00", "line": "[honestwd     11.544] MARK FAULT hang ctrl (from pid 892954)"}
+{"host_mono": 19619.5591, "utc": "2026-12-15T14:37:31.890+00:00", "line": "[honestwd     11.857] DETECT ctrl: ctrl made no progress (progress age 310 ms, deadline 300 ms)"}
+{"host_mono": 19619.5694, "utc": "2026-12-15T14:37:31.901+00:00", "line": "[honestwd     11.862] RESTART ctrl -> pid 917522 (restart #2)"}
+{"host_mono": 19619.5695, "utc": "2026-12-15T14:37:31.901+00:00", "line": "[honestwd     11.863] REGISTER ctrl pid 917522"}
+{"host_mono": 19619.5799, "utc": "2026-12-15T14:37:31.911+00:00", "line": "[honestwd     11.878] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19623.3449, "utc": "2026-12-15T14:37:35.676+00:00", "line": "[honestwd     15.638] MARK FAULT hang ctrl (from pid 970778)"}
+{"host_mono": 19623.6611, "utc": "2026-12-15T14:37:35.992+00:00", "line": "[honestwd     15.957] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)"}
+{"host_mono": 19623.6612, "utc": "2026-12-15T14:37:35.992+00:00", "line": "[honestwd     15.961] RESTART ctrl -> pid 995346 (restart #3)"}
+{"host_mono": 19623.6612, "utc": "2026-12-15T14:37:35.992+00:00", "line": "[honestwd     15.962] REGISTER ctrl pid 995346"}
+{"host_mono": 19623.6817, "utc": "2026-12-15T14:37:36.013+00:00", "line": "[honestwd     15.975] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19627.4353, "utc": "2026-12-15T14:37:39.766+00:00", "line": "[honestwd     19.739] MARK FAULT hang ctrl (from pid 1048602)"}
+{"host_mono": 19627.7615, "utc": "2026-12-15T14:37:40.093+00:00", "line": "[honestwd     20.057] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)"}
+{"host_mono": 19627.7616, "utc": "2026-12-15T14:37:40.093+00:00", "line": "[honestwd     20.061] RESTART ctrl -> pid 1073170 (restart #4)"}
+{"host_mono": 19627.7617, "utc": "2026-12-15T14:37:40.093+00:00", "line": "[honestwd     20.062] REGISTER ctrl pid 1073170"}
+{"host_mono": 19627.772, "utc": "2026-12-15T14:37:40.103+00:00", "line": "[honestwd     20.075] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19631.5268, "utc": "2026-12-15T14:37:43.858+00:00", "line": "[honestwd     23.830] MARK FAULT hang ctrl (from pid 1126426)"}
+{"host_mono": 19631.8633, "utc": "2026-12-15T14:37:44.194+00:00", "line": "[honestwd     24.157] DETECT ctrl: ctrl made no progress (progress age 332 ms, deadline 300 ms)"}
+{"host_mono": 19631.8634, "utc": "2026-12-15T14:37:44.194+00:00", "line": "[honestwd     24.161] RESTART ctrl -> pid 1150994 (restart #5)"}
+{"host_mono": 19631.8634, "utc": "2026-12-15T14:37:44.194+00:00", "line": "[honestwd     24.162] REGISTER ctrl pid 1150994"}
+{"host_mono": 19631.8736, "utc": "2026-12-15T14:37:44.205+00:00", "line": "[honestwd     24.176] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19635.6388, "utc": "2026-12-15T14:37:47.970+00:00", "line": "[honestwd     27.933] MARK FAULT hang ctrl (from pid 1204250)"}
+{"host_mono": 19635.9651, "utc": "2026-12-15T14:37:48.296+00:00", "line": "[honestwd     28.257] DETECT ctrl: ctrl made no progress (progress age 331 ms, deadline 300 ms)"}
+{"host_mono": 19635.9652, "utc": "2026-12-15T14:37:48.296+00:00", "line": "[honestwd     28.261] RESTART ctrl -> pid 1228818 (restart #6)"}
+{"host_mono": 19635.9653, "utc": "2026-12-15T14:37:48.296+00:00", "line": "[honestwd     28.262] REGISTER ctrl pid 1228818"}
+{"host_mono": 19635.9756, "utc": "2026-12-15T14:37:48.307+00:00", "line": "[honestwd     28.275] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19639.7302, "utc": "2026-12-15T14:37:52.061+00:00", "line": "[honestwd     32.031] MARK FAULT hang ctrl (from pid 1282074)"}
+{"host_mono": 19640.0561, "utc": "2026-12-15T14:37:52.387+00:00", "line": "[honestwd     32.357] DETECT ctrl: ctrl made no progress (progress age 332 ms, deadline 300 ms)"}
+{"host_mono": 19640.0663, "utc": "2026-12-15T14:37:52.397+00:00", "line": "[honestwd     32.361] RESTART ctrl -> pid 1306642 (restart #7)"}
+{"host_mono": 19640.0665, "utc": "2026-12-15T14:37:52.398+00:00", "line": "[honestwd     32.362] REGISTER ctrl pid 1306642"}
+{"host_mono": 19640.0767, "utc": "2026-12-15T14:37:52.408+00:00", "line": "[honestwd     32.376] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19643.8395, "utc": "2026-12-15T14:37:56.171+00:00", "line": "[honestwd     36.142] MARK FAULT hang ctrl (from pid 1359898)"}
+{"host_mono": 19644.1554, "utc": "2026-12-15T14:37:56.486+00:00", "line": "[honestwd     36.457] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)"}
+{"host_mono": 19644.1657, "utc": "2026-12-15T14:37:56.497+00:00", "line": "[honestwd     36.461] RESTART ctrl -> pid 1384466 (restart #8)"}
+{"host_mono": 19644.1658, "utc": "2026-12-15T14:37:56.497+00:00", "line": "[honestwd     36.462] REGISTER ctrl pid 1384466"}
+{"host_mono": 19644.1761, "utc": "2026-12-15T14:37:56.507+00:00", "line": "[honestwd     36.476] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19647.9294, "utc": "2026-12-15T14:38:00.260+00:00", "line": "[honestwd     40.232] MARK FAULT hang ctrl (from pid 1437722)"}
+{"host_mono": 19648.255, "utc": "2026-12-15T14:38:00.586+00:00", "line": "[honestwd     40.557] DETECT ctrl: ctrl made no progress (progress age 331 ms, deadline 300 ms)"}
+{"host_mono": 19648.2652, "utc": "2026-12-15T14:38:00.596+00:00", "line": "[honestwd     40.561] RESTART ctrl -> pid 1462290 (restart #9)"}
+{"host_mono": 19648.2653, "utc": "2026-12-15T14:38:00.596+00:00", "line": "[honestwd     40.562] REGISTER ctrl pid 1462290"}
+{"host_mono": 19648.2755, "utc": "2026-12-15T14:38:00.607+00:00", "line": "[honestwd     40.575] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19652.0382, "utc": "2026-12-15T14:38:04.369+00:00", "line": "[honestwd     44.339] MARK FAULT hang ctrl (from pid 1515546)"}
+{"host_mono": 19652.3628, "utc": "2026-12-15T14:38:04.694+00:00", "line": "[honestwd     44.657] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)"}
+{"host_mono": 19652.3629, "utc": "2026-12-15T14:38:04.694+00:00", "line": "[honestwd     44.661] RESTART ctrl -> pid 1540114 (restart #10)"}
+{"host_mono": 19652.363, "utc": "2026-12-15T14:38:04.694+00:00", "line": "[honestwd     44.662] REGISTER ctrl pid 1540114"}
+{"host_mono": 19652.3733, "utc": "2026-12-15T14:38:04.704+00:00", "line": "[honestwd     44.676] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19656.1273, "utc": "2026-12-15T14:38:08.458+00:00", "line": "[honestwd     48.429] MARK FAULT hang ctrl (from pid 1593370)"}
+{"host_mono": 19656.4641, "utc": "2026-12-15T14:38:08.795+00:00", "line": "[honestwd     48.757] DETECT ctrl: ctrl made no progress (progress age 331 ms, deadline 300 ms)"}
+{"host_mono": 19656.4642, "utc": "2026-12-15T14:38:08.795+00:00", "line": "[honestwd     48.761] RESTART ctrl -> pid 1617938 (restart #11)"}
+{"host_mono": 19656.4643, "utc": "2026-12-15T14:38:08.795+00:00", "line": "[honestwd     48.762] REGISTER ctrl pid 1617938"}
+{"host_mono": 19656.4746, "utc": "2026-12-15T14:38:08.806+00:00", "line": "[honestwd     48.776] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19660.2398, "utc": "2026-12-15T14:38:12.571+00:00", "line": "[honestwd     52.540] MARK FAULT hang ctrl (from pid 1671194)"}
+{"host_mono": 19660.556, "utc": "2026-12-15T14:38:12.887+00:00", "line": "[honestwd     52.857] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)"}
+{"host_mono": 19660.5664, "utc": "2026-12-15T14:38:12.897+00:00", "line": "[honestwd     52.861] RESTART ctrl -> pid 1695762 (restart #12)"}
+{"host_mono": 19660.5665, "utc": "2026-12-15T14:38:12.898+00:00", "line": "[honestwd     52.862] REGISTER ctrl pid 1695762"}
+{"host_mono": 19660.5767, "utc": "2026-12-15T14:38:12.908+00:00", "line": "[honestwd     52.876] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19664.3424, "utc": "2026-12-15T14:38:16.674+00:00", "line": "[honestwd     56.643] MARK FAULT hang ctrl (from pid 1749018)"}
+{"host_mono": 19664.6588, "utc": "2026-12-15T14:38:16.990+00:00", "line": "[honestwd     56.957] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)"}
+{"host_mono": 19664.6691, "utc": "2026-12-15T14:38:17.000+00:00", "line": "[honestwd     56.962] RESTART ctrl -> pid 1773586 (restart #13)"}
+{"host_mono": 19664.6692, "utc": "2026-12-15T14:38:17.000+00:00", "line": "[honestwd     56.963] REGISTER ctrl pid 1773586"}
+{"host_mono": 19664.6795, "utc": "2026-12-15T14:38:17.011+00:00", "line": "[honestwd     56.978] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19668.4463, "utc": "2026-12-15T14:38:20.777+00:00", "line": "[honestwd     60.745] MARK FAULT hang ctrl (from pid 1826842)"}
+{"host_mono": 19668.7622, "utc": "2026-12-15T14:38:21.093+00:00", "line": "[honestwd     61.057] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)"}
+{"host_mono": 19668.7623, "utc": "2026-12-15T14:38:21.093+00:00", "line": "[honestwd     61.061] RESTART ctrl -> pid 1851410 (restart #14)"}
+{"host_mono": 19668.7624, "utc": "2026-12-15T14:38:21.093+00:00", "line": "[honestwd     61.062] REGISTER ctrl pid 1851410"}
+{"host_mono": 19668.7828, "utc": "2026-12-15T14:38:21.114+00:00", "line": "[honestwd     61.076] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19672.5562, "utc": "2026-12-15T14:38:24.887+00:00", "line": "[honestwd     64.849] MARK FAULT hang ctrl (from pid 1904666)"}
+{"host_mono": 19672.8621, "utc": "2026-12-15T14:38:25.193+00:00", "line": "[honestwd     65.157] DETECT ctrl: ctrl made no progress (progress age 311 ms, deadline 300 ms)"}
+{"host_mono": 19672.8622, "utc": "2026-12-15T14:38:25.193+00:00", "line": "[honestwd     65.162] RESTART ctrl -> pid 1929234 (restart #15)"}
+{"host_mono": 19672.8725, "utc": "2026-12-15T14:38:25.204+00:00", "line": "[honestwd     65.163] REGISTER ctrl pid 1929234"}
+{"host_mono": 19672.8828, "utc": "2026-12-15T14:38:25.214+00:00", "line": "[honestwd     65.178] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19676.6378, "utc": "2026-12-15T14:38:28.969+00:00", "line": "[honestwd     68.940] MARK FAULT hang ctrl (from pid 1982490)"}
+{"host_mono": 19676.9641, "utc": "2026-12-15T14:38:29.295+00:00", "line": "[honestwd     69.257] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)"}
+{"host_mono": 19676.9643, "utc": "2026-12-15T14:38:29.295+00:00", "line": "[honestwd     69.261] RESTART ctrl -> pid 2007058 (restart #16)"}
+{"host_mono": 19676.9643, "utc": "2026-12-15T14:38:29.295+00:00", "line": "[honestwd     69.262] REGISTER ctrl pid 2007058"}
+{"host_mono": 19676.9747, "utc": "2026-12-15T14:38:29.306+00:00", "line": "[honestwd     69.275] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19680.7292, "utc": "2026-12-15T14:38:33.060+00:00", "line": "[honestwd     73.031] MARK FAULT hang ctrl (from pid 2060314)"}
+{"host_mono": 19681.0552, "utc": "2026-12-15T14:38:33.386+00:00", "line": "[honestwd     73.357] DETECT ctrl: ctrl made no progress (progress age 332 ms, deadline 300 ms)"}
+{"host_mono": 19681.0656, "utc": "2026-12-15T14:38:33.397+00:00", "line": "[honestwd     73.361] RESTART ctrl -> pid 2084882 (restart #17)"}
+{"host_mono": 19681.0657, "utc": "2026-12-15T14:38:33.397+00:00", "line": "[honestwd     73.362] REGISTER ctrl pid 2084882"}
+{"host_mono": 19681.0761, "utc": "2026-12-15T14:38:33.407+00:00", "line": "[honestwd     73.375] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19684.842, "utc": "2026-12-15T14:38:37.173+00:00", "line": "[honestwd     77.141] MARK FAULT hang ctrl (from pid 2138138)"}
+{"host_mono": 19685.1579, "utc": "2026-12-15T14:38:37.489+00:00", "line": "[honestwd     77.457] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)"}
+{"host_mono": 19685.1682, "utc": "2026-12-15T14:38:37.499+00:00", "line": "[honestwd     77.462] RESTART ctrl -> pid 2162706 (restart #18)"}
+{"host_mono": 19685.1684, "utc": "2026-12-15T14:38:37.499+00:00", "line": "[honestwd     77.463] REGISTER ctrl pid 2162706"}
+{"host_mono": 19685.1787, "utc": "2026-12-15T14:38:37.510+00:00", "line": "[honestwd     77.477] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19688.944, "utc": "2026-12-15T14:38:41.275+00:00", "line": "[honestwd     81.245] MARK FAULT hang ctrl (from pid 2215962)"}
+{"host_mono": 19689.2602, "utc": "2026-12-15T14:38:41.591+00:00", "line": "[honestwd     81.557] DETECT ctrl: ctrl made no progress (progress age 310 ms, deadline 300 ms)"}
+{"host_mono": 19689.2603, "utc": "2026-12-15T14:38:41.591+00:00", "line": "[honestwd     81.561] RESTART ctrl -> pid 2240530 (restart #19)"}
+{"host_mono": 19689.2603, "utc": "2026-12-15T14:38:41.591+00:00", "line": "[honestwd     81.562] REGISTER ctrl pid 2240530"}
+{"host_mono": 19689.2807, "utc": "2026-12-15T14:38:41.612+00:00", "line": "[honestwd     81.575] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19693.0655, "utc": "2026-12-15T14:38:45.397+00:00", "line": "[honestwd     85.363] MARK FAULT hang ctrl (from pid 2293786)"}
+{"host_mono": 19693.3584, "utc": "2026-12-15T14:38:45.689+00:00", "line": "[honestwd     85.657] DETECT ctrl: ctrl made no progress (progress age 302 ms, deadline 300 ms)"}
+{"host_mono": 19693.3686, "utc": "2026-12-15T14:38:45.700+00:00", "line": "[honestwd     85.661] RESTART ctrl -> pid 2318354 (restart #20)"}
+{"host_mono": 19693.3687, "utc": "2026-12-15T14:38:45.700+00:00", "line": "[honestwd     85.662] REGISTER ctrl pid 2318354"}
+{"host_mono": 19693.3789, "utc": "2026-12-15T14:38:45.710+00:00", "line": "[honestwd     85.677] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19697.1548, "utc": "2026-12-15T14:38:49.486+00:00", "line": "[honestwd     89.453] MARK FAULT crash ctrl (from pid 2371610)"}
+{"host_mono": 19697.2665, "utc": "2026-12-15T14:38:49.598+00:00", "line": "[honestwd     89.566] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19697.3583, "utc": "2026-12-15T14:38:49.689+00:00", "line": "[honestwd     89.657] EXIT ctrl pid 2318354 signal 11"}
+{"host_mono": 19697.3584, "utc": "2026-12-15T14:38:49.689+00:00", "line": "[honestwd     89.658] DETECT ctrl: ctrl died (progress age 210 ms, deadline 300 ms)"}
+{"host_mono": 19697.3687, "utc": "2026-12-15T14:38:49.700+00:00", "line": "[honestwd     89.660] RESTART ctrl -> pid 2396178 (restart #21)"}
+{"host_mono": 19697.3688, "utc": "2026-12-15T14:38:49.700+00:00", "line": "[honestwd     89.661] REGISTER ctrl pid 2396178"}
+{"host_mono": 19697.3791, "utc": "2026-12-15T14:38:49.710+00:00", "line": "[honestwd     89.678] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19701.1443, "utc": "2026-12-15T14:38:53.475+00:00", "line": "[honestwd     93.446] MARK FAULT crash ctrl (from pid 2449434)"}
+{"host_mono": 19701.2971, "utc": "2026-12-15T14:38:53.628+00:00", "line": "[honestwd     93.598] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19701.3583, "utc": "2026-12-15T14:38:53.689+00:00", "line": "[honestwd     93.657] EXIT ctrl pid 2396178 signal 11"}
+{"host_mono": 19701.3584, "utc": "2026-12-15T14:38:53.690+00:00", "line": "[honestwd     93.658] DETECT ctrl: ctrl died (progress age 209 ms, deadline 300 ms)"}
+{"host_mono": 19701.3687, "utc": "2026-12-15T14:38:53.700+00:00", "line": "[honestwd     93.659] RESTART ctrl -> pid 2474002 (restart #22)"}
+{"host_mono": 19701.3689, "utc": "2026-12-15T14:38:53.700+00:00", "line": "[honestwd     93.660] REGISTER ctrl pid 2474002"}
+{"host_mono": 19701.3791, "utc": "2026-12-15T14:38:53.710+00:00", "line": "[honestwd     93.676] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19705.1352, "utc": "2026-12-15T14:38:57.466+00:00", "line": "[honestwd     97.436] MARK FAULT crash ctrl (from pid 2527258)"}
+{"host_mono": 19705.2573, "utc": "2026-12-15T14:38:57.588+00:00", "line": "[honestwd     97.554] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19705.2574, "utc": "2026-12-15T14:38:57.588+00:00", "line": "[honestwd     97.557] EXIT ctrl pid 2474002 signal 11"}
+{"host_mono": 19705.2677, "utc": "2026-12-15T14:38:57.599+00:00", "line": "[honestwd     97.558] DETECT ctrl: ctrl died (progress age 121 ms, deadline 300 ms)"}
+{"host_mono": 19705.2679, "utc": "2026-12-15T14:38:57.599+00:00", "line": "[honestwd     97.560] RESTART ctrl -> pid 2551826 (restart #23)"}
+{"host_mono": 19705.268, "utc": "2026-12-15T14:38:57.599+00:00", "line": "[honestwd     97.561] REGISTER ctrl pid 2551826"}
+{"host_mono": 19705.2783, "utc": "2026-12-15T14:38:57.609+00:00", "line": "[honestwd     97.578] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19709.0453, "utc": "2026-12-15T14:39:01.376+00:00", "line": "[honestwd    101.346] MARK FAULT crash ctrl (from pid 2605082)"}
+{"host_mono": 19709.1675, "utc": "2026-12-15T14:39:01.499+00:00", "line": "[honestwd    101.463] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19709.2592, "utc": "2026-12-15T14:39:01.590+00:00", "line": "[honestwd    101.557] EXIT ctrl pid 2551826 signal 11"}
+{"host_mono": 19709.2593, "utc": "2026-12-15T14:39:01.590+00:00", "line": "[honestwd    101.558] DETECT ctrl: ctrl died (progress age 209 ms, deadline 300 ms)"}
+{"host_mono": 19709.2593, "utc": "2026-12-15T14:39:01.590+00:00", "line": "[honestwd    101.559] RESTART ctrl -> pid 2629650 (restart #24)"}
+{"host_mono": 19709.2696, "utc": "2026-12-15T14:39:01.601+00:00", "line": "[honestwd    101.560] REGISTER ctrl pid 2629650"}
+{"host_mono": 19709.2799, "utc": "2026-12-15T14:39:01.611+00:00", "line": "[honestwd    101.576] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19713.0539, "utc": "2026-12-15T14:39:05.385+00:00", "line": "[honestwd    105.348] MARK FAULT crash ctrl (from pid 2682906)"}
+{"host_mono": 19713.1659, "utc": "2026-12-15T14:39:05.497+00:00", "line": "[honestwd    105.463] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19713.2577, "utc": "2026-12-15T14:39:05.589+00:00", "line": "[honestwd    105.557] EXIT ctrl pid 2629650 signal 11"}
+{"host_mono": 19713.2681, "utc": "2026-12-15T14:39:05.599+00:00", "line": "[honestwd    105.558] DETECT ctrl: ctrl died (progress age 211 ms, deadline 300 ms)"}
+{"host_mono": 19713.2682, "utc": "2026-12-15T14:39:05.599+00:00", "line": "[honestwd    105.559] RESTART ctrl -> pid 2707474 (restart #25)"}
+{"host_mono": 19713.2683, "utc": "2026-12-15T14:39:05.599+00:00", "line": "[honestwd    105.560] REGISTER ctrl pid 2707474"}
+{"host_mono": 19713.2786, "utc": "2026-12-15T14:39:05.610+00:00", "line": "[honestwd    105.578] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19717.0442, "utc": "2026-12-15T14:39:09.375+00:00", "line": "[honestwd    109.340] MARK FAULT crash ctrl (from pid 2760730)"}
+{"host_mono": 19717.1664, "utc": "2026-12-15T14:39:09.498+00:00", "line": "[honestwd    109.462] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19717.2582, "utc": "2026-12-15T14:39:09.589+00:00", "line": "[honestwd    109.557] EXIT ctrl pid 2707474 signal 11"}
+{"host_mono": 19717.2583, "utc": "2026-12-15T14:39:09.589+00:00", "line": "[honestwd    109.558] DETECT ctrl: ctrl died (progress age 219 ms, deadline 300 ms)"}
+{"host_mono": 19717.2686, "utc": "2026-12-15T14:39:09.600+00:00", "line": "[honestwd    109.559] RESTART ctrl -> pid 2785298 (restart #26)"}
+{"host_mono": 19717.2687, "utc": "2026-12-15T14:39:09.600+00:00", "line": "[honestwd    109.560] REGISTER ctrl pid 2785298"}
+{"host_mono": 19717.2791, "utc": "2026-12-15T14:39:09.610+00:00", "line": "[honestwd    109.577] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19721.0453, "utc": "2026-12-15T14:39:13.376+00:00", "line": "[honestwd    113.343] MARK FAULT crash ctrl (from pid 2838554)"}
+{"host_mono": 19721.1572, "utc": "2026-12-15T14:39:13.488+00:00", "line": "[honestwd    113.451] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19721.1573, "utc": "2026-12-15T14:39:13.488+00:00", "line": "[honestwd    113.457] EXIT ctrl pid 2785298 signal 11"}
+{"host_mono": 19721.1676, "utc": "2026-12-15T14:39:13.499+00:00", "line": "[honestwd    113.458] DETECT ctrl: ctrl died (progress age 120 ms, deadline 300 ms)"}
+{"host_mono": 19721.1678, "utc": "2026-12-15T14:39:13.499+00:00", "line": "[honestwd    113.460] RESTART ctrl -> pid 2863122 (restart #27)"}
+{"host_mono": 19721.1679, "utc": "2026-12-15T14:39:13.499+00:00", "line": "[honestwd    113.461] REGISTER ctrl pid 2863122"}
+{"host_mono": 19721.1782, "utc": "2026-12-15T14:39:13.509+00:00", "line": "[honestwd    113.478] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19724.9634, "utc": "2026-12-15T14:39:17.295+00:00", "line": "[honestwd    117.259] MARK FAULT crash ctrl (from pid 2916378)"}
+{"host_mono": 19725.0855, "utc": "2026-12-15T14:39:17.417+00:00", "line": "[honestwd    117.382] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19725.1572, "utc": "2026-12-15T14:39:17.488+00:00", "line": "[honestwd    117.457] EXIT ctrl pid 2863122 signal 11"}
+{"host_mono": 19725.1574, "utc": "2026-12-15T14:39:17.488+00:00", "line": "[honestwd    117.458] DETECT ctrl: ctrl died (progress age 199 ms, deadline 300 ms)"}
+{"host_mono": 19725.1675, "utc": "2026-12-15T14:39:17.499+00:00", "line": "[honestwd    117.459] RESTART ctrl -> pid 2940946 (restart #28)"}
+{"host_mono": 19725.1676, "utc": "2026-12-15T14:39:17.499+00:00", "line": "[honestwd    117.460] REGISTER ctrl pid 2940946"}
+{"host_mono": 19725.1777, "utc": "2026-12-15T14:39:17.509+00:00", "line": "[honestwd    117.476] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19728.943, "utc": "2026-12-15T14:39:21.274+00:00", "line": "[honestwd    121.243] MARK FAULT crash ctrl (from pid 2994202)"}
+{"host_mono": 19729.0648, "utc": "2026-12-15T14:39:21.396+00:00", "line": "[honestwd    121.360] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19729.1565, "utc": "2026-12-15T14:39:21.488+00:00", "line": "[honestwd    121.457] EXIT ctrl pid 2940946 signal 11"}
+{"host_mono": 19729.1668, "utc": "2026-12-15T14:39:21.498+00:00", "line": "[honestwd    121.458] DETECT ctrl: ctrl died (progress age 221 ms, deadline 300 ms)"}
+{"host_mono": 19729.1668, "utc": "2026-12-15T14:39:21.498+00:00", "line": "[honestwd    121.460] RESTART ctrl -> pid 3018770 (restart #29)"}
+{"host_mono": 19729.1669, "utc": "2026-12-15T14:39:21.498+00:00", "line": "[honestwd    121.461] REGISTER ctrl pid 3018770"}
+{"host_mono": 19729.1771, "utc": "2026-12-15T14:39:21.508+00:00", "line": "[honestwd    121.477] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19732.9447, "utc": "2026-12-15T14:39:25.276+00:00", "line": "[honestwd    125.242] MARK FAULT crash ctrl (from pid 3072026)"}
+{"host_mono": 19733.0564, "utc": "2026-12-15T14:39:25.387+00:00", "line": "[honestwd    125.359] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19733.1582, "utc": "2026-12-15T14:39:25.489+00:00", "line": "[honestwd    125.457] EXIT ctrl pid 3018770 signal 11"}
+{"host_mono": 19733.1583, "utc": "2026-12-15T14:39:25.489+00:00", "line": "[honestwd    125.458] DETECT ctrl: ctrl died (progress age 220 ms, deadline 300 ms)"}
+{"host_mono": 19733.1686, "utc": "2026-12-15T14:39:25.500+00:00", "line": "[honestwd    125.459] RESTART ctrl -> pid 3096594 (restart #30)"}
+{"host_mono": 19733.1688, "utc": "2026-12-15T14:39:25.500+00:00", "line": "[honestwd    125.460] REGISTER ctrl pid 3096594"}
+{"host_mono": 19733.1791, "utc": "2026-12-15T14:39:25.510+00:00", "line": "[honestwd    125.476] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19736.9429, "utc": "2026-12-15T14:39:29.274+00:00", "line": "[honestwd    129.240] MARK FAULT crash ctrl (from pid 3149850)"}
+{"host_mono": 19737.1053, "utc": "2026-12-15T14:39:29.436+00:00", "line": "[honestwd    129.403] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19737.1564, "utc": "2026-12-15T14:39:29.487+00:00", "line": "[honestwd    129.457] EXIT ctrl pid 3096594 signal 11"}
+{"host_mono": 19737.1668, "utc": "2026-12-15T14:39:29.498+00:00", "line": "[honestwd    129.458] DETECT ctrl: ctrl died (progress age 221 ms, deadline 300 ms)"}
+{"host_mono": 19737.1669, "utc": "2026-12-15T14:39:29.498+00:00", "line": "[honestwd    129.460] RESTART ctrl -> pid 3174418 (restart #31)"}
+{"host_mono": 19737.1671, "utc": "2026-12-15T14:39:29.498+00:00", "line": "[honestwd    129.461] REGISTER ctrl pid 3174418"}
+{"host_mono": 19737.1774, "utc": "2026-12-15T14:39:29.509+00:00", "line": "[honestwd    129.477] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19740.9446, "utc": "2026-12-15T14:39:33.276+00:00", "line": "[honestwd    133.238] MARK FAULT crash ctrl (from pid 3227674)"}
+{"host_mono": 19741.0566, "utc": "2026-12-15T14:39:33.388+00:00", "line": "[honestwd    133.357] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19741.0568, "utc": "2026-12-15T14:39:33.388+00:00", "line": "[honestwd    133.357] EXIT ctrl pid 3174418 signal 11"}
+{"host_mono": 19741.067, "utc": "2026-12-15T14:39:33.398+00:00", "line": "[honestwd    133.357] DETECT ctrl: ctrl died (progress age 120 ms, deadline 300 ms)"}
+{"host_mono": 19741.0671, "utc": "2026-12-15T14:39:33.398+00:00", "line": "[honestwd    133.359] RESTART ctrl -> pid 3248151 (restart #32)"}
+{"host_mono": 19741.0671, "utc": "2026-12-15T14:39:33.398+00:00", "line": "[honestwd    133.360] REGISTER ctrl pid 3248151"}
+{"host_mono": 19741.0773, "utc": "2026-12-15T14:39:33.408+00:00", "line": "[honestwd    133.377] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19744.8335, "utc": "2026-12-15T14:39:37.165+00:00", "line": "[honestwd    137.134] MARK FAULT crash ctrl (from pid 3305498)"}
+{"host_mono": 19744.9456, "utc": "2026-12-15T14:39:37.277+00:00", "line": "[honestwd    137.246] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19744.9559, "utc": "2026-12-15T14:39:37.287+00:00", "line": "[honestwd    137.257] EXIT ctrl pid 3248151 signal 11"}
+{"host_mono": 19744.9661, "utc": "2026-12-15T14:39:37.297+00:00", "line": "[honestwd    137.258] DETECT ctrl: ctrl died (progress age 130 ms, deadline 300 ms)"}
+{"host_mono": 19744.9662, "utc": "2026-12-15T14:39:37.297+00:00", "line": "[honestwd    137.259] RESTART ctrl -> pid 3330066 (restart #33)"}
+{"host_mono": 19744.9663, "utc": "2026-12-15T14:39:37.297+00:00", "line": "[honestwd    137.260] REGISTER ctrl pid 3330066"}
+{"host_mono": 19744.9767, "utc": "2026-12-15T14:39:37.308+00:00", "line": "[honestwd    137.277] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19748.742, "utc": "2026-12-15T14:39:41.073+00:00", "line": "[honestwd    141.044] MARK FAULT crash ctrl (from pid 3383322)"}
+{"host_mono": 19748.8847, "utc": "2026-12-15T14:39:41.216+00:00", "line": "[honestwd    141.182] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19748.9561, "utc": "2026-12-15T14:39:41.287+00:00", "line": "[honestwd    141.257] EXIT ctrl pid 3330066 signal 11"}
+{"host_mono": 19748.9663, "utc": "2026-12-15T14:39:41.297+00:00", "line": "[honestwd    141.258] DETECT ctrl: ctrl died (progress age 220 ms, deadline 300 ms)"}
+{"host_mono": 19748.9664, "utc": "2026-12-15T14:39:41.297+00:00", "line": "[honestwd    141.259] RESTART ctrl -> pid 3407890 (restart #34)"}
+{"host_mono": 19748.9664, "utc": "2026-12-15T14:39:41.297+00:00", "line": "[honestwd    141.260] REGISTER ctrl pid 3407890"}
+{"host_mono": 19748.9766, "utc": "2026-12-15T14:39:41.308+00:00", "line": "[honestwd    141.278] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19752.732, "utc": "2026-12-15T14:39:45.063+00:00", "line": "[honestwd    145.032] MARK FAULT crash ctrl (from pid 3461146)"}
+{"host_mono": 19752.8439, "utc": "2026-12-15T14:39:45.175+00:00", "line": "[honestwd    145.145] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19752.8643, "utc": "2026-12-15T14:39:45.195+00:00", "line": "[honestwd    145.157] EXIT ctrl pid 3407890 signal 11"}
+{"host_mono": 19752.8645, "utc": "2026-12-15T14:39:45.196+00:00", "line": "[honestwd    145.158] DETECT ctrl: ctrl died (progress age 129 ms, deadline 300 ms)"}
+{"host_mono": 19752.8646, "utc": "2026-12-15T14:39:45.196+00:00", "line": "[honestwd    145.159] RESTART ctrl -> pid 3485714 (restart #35)"}
+{"host_mono": 19752.8646, "utc": "2026-12-15T14:39:45.196+00:00", "line": "[honestwd    145.160] REGISTER ctrl pid 3485714"}
+{"host_mono": 19752.8749, "utc": "2026-12-15T14:39:45.206+00:00", "line": "[honestwd    145.177] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19756.643, "utc": "2026-12-15T14:39:48.974+00:00", "line": "[honestwd    148.936] MARK FAULT crash ctrl (from pid 3538970)"}
+{"host_mono": 19756.7958, "utc": "2026-12-15T14:39:49.127+00:00", "line": "[honestwd    149.099] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19756.857, "utc": "2026-12-15T14:39:49.188+00:00", "line": "[honestwd    149.157] EXIT ctrl pid 3485714 signal 11"}
+{"host_mono": 19756.8673, "utc": "2026-12-15T14:39:49.198+00:00", "line": "[honestwd    149.158] DETECT ctrl: ctrl died (progress age 219 ms, deadline 300 ms)"}
+{"host_mono": 19756.8675, "utc": "2026-12-15T14:39:49.199+00:00", "line": "[honestwd    149.159] RESTART ctrl -> pid 3563538 (restart #36)"}
+{"host_mono": 19756.8675, "utc": "2026-12-15T14:39:49.199+00:00", "line": "[honestwd    149.160] REGISTER ctrl pid 3563538"}
+{"host_mono": 19756.8779, "utc": "2026-12-15T14:39:49.209+00:00", "line": "[honestwd    149.177] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19760.6312, "utc": "2026-12-15T14:39:52.962+00:00", "line": "[honestwd    152.933] MARK FAULT crash ctrl (from pid 3616794)"}
+{"host_mono": 19760.7532, "utc": "2026-12-15T14:39:53.084+00:00", "line": "[honestwd    153.055] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19760.7636, "utc": "2026-12-15T14:39:53.095+00:00", "line": "[honestwd    153.057] EXIT ctrl pid 3563538 signal 11"}
+{"host_mono": 19760.7637, "utc": "2026-12-15T14:39:53.095+00:00", "line": "[honestwd    153.058] DETECT ctrl: ctrl died (progress age 130 ms, deadline 300 ms)"}
+{"host_mono": 19760.7638, "utc": "2026-12-15T14:39:53.095+00:00", "line": "[honestwd    153.059] RESTART ctrl -> pid 3641362 (restart #37)"}
+{"host_mono": 19760.7639, "utc": "2026-12-15T14:39:53.095+00:00", "line": "[honestwd    153.060] REGISTER ctrl pid 3641362"}
+{"host_mono": 19760.7742, "utc": "2026-12-15T14:39:53.105+00:00", "line": "[honestwd    153.076] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19764.5273, "utc": "2026-12-15T14:39:56.858+00:00", "line": "[honestwd    156.828] MARK FAULT crash ctrl (from pid 3764250)"}
+{"host_mono": 19764.731, "utc": "2026-12-15T14:39:57.062+00:00", "line": "[honestwd    157.031] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19764.7618, "utc": "2026-12-15T14:39:57.093+00:00", "line": "[honestwd    157.057] EXIT ctrl pid 3641362 signal 11"}
+{"host_mono": 19764.7619, "utc": "2026-12-15T14:39:57.093+00:00", "line": "[honestwd    157.058] DETECT ctrl: ctrl died (progress age 231 ms, deadline 300 ms)"}
+{"host_mono": 19764.7619, "utc": "2026-12-15T14:39:57.093+00:00", "line": "[honestwd    157.059] RESTART ctrl -> pid 3788818 (restart #38)"}
+{"host_mono": 19764.762, "utc": "2026-12-15T14:39:57.093+00:00", "line": "[honestwd    157.060] REGISTER ctrl pid 3788818"}
+{"host_mono": 19764.7823, "utc": "2026-12-15T14:39:57.113+00:00", "line": "[honestwd    157.076] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19768.5479, "utc": "2026-12-15T14:40:00.879+00:00", "line": "[honestwd    160.846] MARK FAULT crash ctrl (from pid 3842074)"}
+{"host_mono": 19768.7005, "utc": "2026-12-15T14:40:01.032+00:00", "line": "[honestwd    160.998] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19768.7617, "utc": "2026-12-15T14:40:01.093+00:00", "line": "[honestwd    161.057] EXIT ctrl pid 3788818 signal 11"}
+{"host_mono": 19768.7618, "utc": "2026-12-15T14:40:01.093+00:00", "line": "[honestwd    161.058] DETECT ctrl: ctrl died (progress age 211 ms, deadline 300 ms)"}
+{"host_mono": 19768.7619, "utc": "2026-12-15T14:40:01.093+00:00", "line": "[honestwd    161.059] RESTART ctrl -> pid 3866642 (restart #39)"}
+{"host_mono": 19768.7619, "utc": "2026-12-15T14:40:01.093+00:00", "line": "[honestwd    161.060] REGISTER ctrl pid 3866642"}
+{"host_mono": 19768.7823, "utc": "2026-12-15T14:40:01.113+00:00", "line": "[honestwd    161.076] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19772.5475, "utc": "2026-12-15T14:40:04.879+00:00", "line": "[honestwd    164.848] MARK FAULT crash ctrl (from pid 3919898)"}
+{"host_mono": 19772.6598, "utc": "2026-12-15T14:40:04.991+00:00", "line": "[honestwd    164.962] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19772.7618, "utc": "2026-12-15T14:40:05.093+00:00", "line": "[honestwd    165.057] EXIT ctrl pid 3866642 signal 11"}
+{"host_mono": 19772.762, "utc": "2026-12-15T14:40:05.093+00:00", "line": "[honestwd    165.058] DETECT ctrl: ctrl died (progress age 211 ms, deadline 300 ms)"}
+{"host_mono": 19772.7621, "utc": "2026-12-15T14:40:05.093+00:00", "line": "[honestwd    165.059] RESTART ctrl -> pid 3944466 (restart #40)"}
+{"host_mono": 19772.7622, "utc": "2026-12-15T14:40:05.093+00:00", "line": "[honestwd    165.060] REGISTER ctrl pid 3944466"}
+{"host_mono": 19772.7825, "utc": "2026-12-15T14:40:05.114+00:00", "line": "[honestwd    165.076] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19776.5497, "utc": "2026-12-15T14:40:08.881+00:00", "line": "[honestwd    168.850] MARK FAULT spin ctrl (from pid 3997722)"}
+{"host_mono": 19776.8624, "utc": "2026-12-15T14:40:09.193+00:00", "line": "[honestwd    169.157] DETECT ctrl: ctrl made no progress (progress age 311 ms, deadline 300 ms)"}
+{"host_mono": 19776.8626, "utc": "2026-12-15T14:40:09.194+00:00", "line": "[honestwd    169.161] RESTART ctrl -> pid 4005906 (restart #41)"}
+{"host_mono": 19776.8627, "utc": "2026-12-15T14:40:09.194+00:00", "line": "[honestwd    169.162] REGISTER ctrl pid 4005906"}
+{"host_mono": 19776.8832, "utc": "2026-12-15T14:40:09.214+00:00", "line": "[honestwd    169.177] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19780.6392, "utc": "2026-12-15T14:40:12.970+00:00", "line": "[honestwd    172.940] MARK FAULT spin ctrl (from pid 4075546)"}
+{"host_mono": 19780.9619, "utc": "2026-12-15T14:40:13.293+00:00", "line": "[honestwd    173.257] DETECT ctrl: ctrl made no progress (progress age 320 ms, deadline 300 ms)"}
+{"host_mono": 19780.962, "utc": "2026-12-15T14:40:13.293+00:00", "line": "[honestwd    173.261] RESTART ctrl -> pid 4083730 (restart #42)"}
+{"host_mono": 19780.962, "utc": "2026-12-15T14:40:13.293+00:00", "line": "[honestwd    173.262] REGISTER ctrl pid 4083730"}
+{"host_mono": 19780.9824, "utc": "2026-12-15T14:40:13.314+00:00", "line": "[honestwd    173.276] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19784.7379, "utc": "2026-12-15T14:40:17.069+00:00", "line": "[honestwd    177.036] MARK FAULT spin ctrl (from pid 4153370)"}
+{"host_mono": 19785.0603, "utc": "2026-12-15T14:40:17.391+00:00", "line": "[honestwd    177.357] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)"}
+{"host_mono": 19785.0604, "utc": "2026-12-15T14:40:17.391+00:00", "line": "[honestwd    177.360] RESTART ctrl -> pid 4161554 (restart #43)"}
+{"host_mono": 19785.0605, "utc": "2026-12-15T14:40:17.392+00:00", "line": "[honestwd    177.361] REGISTER ctrl pid 4161554"}
+{"host_mono": 19785.081, "utc": "2026-12-15T14:40:17.412+00:00", "line": "[honestwd    177.375] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19788.8478, "utc": "2026-12-15T14:40:21.179+00:00", "line": "[honestwd    181.141] MARK FAULT spin ctrl (from pid 4231194)"}
+{"host_mono": 19789.1604, "utc": "2026-12-15T14:40:21.491+00:00", "line": "[honestwd    181.457] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)"}
+{"host_mono": 19789.1606, "utc": "2026-12-15T14:40:21.492+00:00", "line": "[honestwd    181.460] RESTART ctrl -> pid 4239378 (restart #44)"}
+{"host_mono": 19789.1606, "utc": "2026-12-15T14:40:21.492+00:00", "line": "[honestwd    181.461] REGISTER ctrl pid 4239378"}
+{"host_mono": 19789.181, "utc": "2026-12-15T14:40:21.512+00:00", "line": "[honestwd    181.475] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19792.9449, "utc": "2026-12-15T14:40:25.276+00:00", "line": "[honestwd    185.240] MARK FAULT spin ctrl (from pid 4309018)"}
+{"host_mono": 19793.2575, "utc": "2026-12-15T14:40:25.589+00:00", "line": "[honestwd    185.557] DETECT ctrl: ctrl made no progress (progress age 321 ms, deadline 300 ms)"}
+{"host_mono": 19793.2678, "utc": "2026-12-15T14:40:25.599+00:00", "line": "[honestwd    185.561] RESTART ctrl -> pid 4317202 (restart #45)"}
+{"host_mono": 19793.268, "utc": "2026-12-15T14:40:25.599+00:00", "line": "[honestwd    185.562] REGISTER ctrl pid 4317202"}
+{"host_mono": 19793.2783, "utc": "2026-12-15T14:40:25.609+00:00", "line": "[honestwd    185.577] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19797.0431, "utc": "2026-12-15T14:40:29.374+00:00", "line": "[honestwd    189.344] MARK FAULT spin ctrl (from pid 4386842)"}
+{"host_mono": 19797.3557, "utc": "2026-12-15T14:40:29.687+00:00", "line": "[honestwd    189.657] DETECT ctrl: ctrl made no progress (progress age 319 ms, deadline 300 ms)"}
+{"host_mono": 19797.366, "utc": "2026-12-15T14:40:29.697+00:00", "line": "[honestwd    189.661] RESTART ctrl -> pid 4395026 (restart #46)"}
+{"host_mono": 19797.3661, "utc": "2026-12-15T14:40:29.697+00:00", "line": "[honestwd    189.662] REGISTER ctrl pid 4395026"}
+{"host_mono": 19797.3763, "utc": "2026-12-15T14:40:29.707+00:00", "line": "[honestwd    189.675] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19801.1414, "utc": "2026-12-15T14:40:33.473+00:00", "line": "[honestwd    193.441] MARK FAULT spin ctrl (from pid 4464666)"}
+{"host_mono": 19801.4643, "utc": "2026-12-15T14:40:33.795+00:00", "line": "[honestwd    193.757] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)"}
+{"host_mono": 19801.4644, "utc": "2026-12-15T14:40:33.795+00:00", "line": "[honestwd    193.761] RESTART ctrl -> pid 4472850 (restart #47)"}
+{"host_mono": 19801.4645, "utc": "2026-12-15T14:40:33.796+00:00", "line": "[honestwd    193.762] REGISTER ctrl pid 4472850"}
+{"host_mono": 19801.4748, "utc": "2026-12-15T14:40:33.806+00:00", "line": "[honestwd    193.776] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19805.2421, "utc": "2026-12-15T14:40:37.573+00:00", "line": "[honestwd    197.538] MARK FAULT spin ctrl (from pid 4542490)"}
+{"host_mono": 19805.5547, "utc": "2026-12-15T14:40:37.886+00:00", "line": "[honestwd    197.857] DETECT ctrl: ctrl made no progress (progress age 320 ms, deadline 300 ms)"}
+{"host_mono": 19805.565, "utc": "2026-12-15T14:40:37.896+00:00", "line": "[honestwd    197.860] RESTART ctrl -> pid 4550674 (restart #48)"}
+{"host_mono": 19805.5651, "utc": "2026-12-15T14:40:37.896+00:00", "line": "[honestwd    197.861] REGISTER ctrl pid 4550674"}
+{"host_mono": 19805.5753, "utc": "2026-12-15T14:40:37.906+00:00", "line": "[honestwd    197.875] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19809.3401, "utc": "2026-12-15T14:40:41.671+00:00", "line": "[honestwd    201.643] MARK FAULT spin ctrl (from pid 4620314)"}
+{"host_mono": 19809.663, "utc": "2026-12-15T14:40:41.994+00:00", "line": "[honestwd    201.957] DETECT ctrl: ctrl made no progress (progress age 311 ms, deadline 300 ms)"}
+{"host_mono": 19809.6631, "utc": "2026-12-15T14:40:41.994+00:00", "line": "[honestwd    201.960] RESTART ctrl -> pid 4628498 (restart #49)"}
+{"host_mono": 19809.6631, "utc": "2026-12-15T14:40:41.994+00:00", "line": "[honestwd    201.961] REGISTER ctrl pid 4628498"}
+{"host_mono": 19809.6733, "utc": "2026-12-15T14:40:42.004+00:00", "line": "[honestwd    201.975] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19813.4399, "utc": "2026-12-15T14:40:45.771+00:00", "line": "[honestwd    205.740] MARK FAULT spin ctrl (from pid 4698138)"}
+{"host_mono": 19813.7628, "utc": "2026-12-15T14:40:46.094+00:00", "line": "[honestwd    206.057] DETECT ctrl: ctrl made no progress (progress age 322 ms, deadline 300 ms)"}
+{"host_mono": 19813.7629, "utc": "2026-12-15T14:40:46.094+00:00", "line": "[honestwd    206.060] RESTART ctrl -> pid 4706322 (restart #50)"}
+{"host_mono": 19813.7629, "utc": "2026-12-15T14:40:46.094+00:00", "line": "[honestwd    206.061] REGISTER ctrl pid 4706322"}
+{"host_mono": 19813.7731, "utc": "2026-12-15T14:40:46.104+00:00", "line": "[honestwd    206.075] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19817.4496, "utc": "2026-12-15T14:40:49.781+00:00", "line": "[honestwd    209.748] MARK FAULT killsup honestwd (from pid 4755482)"}
+{"host_mono": 19817.4498, "utc": "2026-12-15T14:40:49.781+00:00", "line": "[wdtd    209.750] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 19820.407, "utc": "2026-12-15T14:40:52.738+00:00", "line": ""}
+{"host_mono": 19820.4072, "utc": "2026-12-15T14:40:52.738+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19820.4072, "utc": "2026-12-15T14:40:52.738+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19820.4274, "utc": "2026-12-15T14:40:52.758+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19820.4275, "utc": "2026-12-15T14:40:52.759+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19821.2137, "utc": "2026-12-15T14:40:53.545+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19821.224, "utc": "2026-12-15T14:40:53.555+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19821.466, "utc": "2026-12-15T14:40:53.797+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19821.4762, "utc": "2026-12-15T14:40:53.807+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19821.8896, "utc": "2026-12-15T14:40:54.221+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19821.8897, "utc": "2026-12-15T14:40:54.221+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19821.8897, "utc": "2026-12-15T14:40:54.221+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19821.8998, "utc": "2026-12-15T14:40:54.231+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19821.8999, "utc": "2026-12-15T14:40:54.231+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19821.9, "utc": "2026-12-15T14:40:54.231+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19821.9403, "utc": "2026-12-15T14:40:54.271+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19822.0917, "utc": "2026-12-15T14:40:54.423+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19822.1321, "utc": "2026-12-15T14:40:54.463+00:00", "line": "---> Starting misc"}
+{"host_mono": 19822.1727, "utc": "2026-12-15T14:40:54.504+00:00", "line": ""}
+{"host_mono": 19822.1728, "utc": "2026-12-15T14:40:54.504+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19822.1728, "utc": "2026-12-15T14:40:54.504+00:00", "line": ""}
+{"host_mono": 19822.183, "utc": "2026-12-15T14:40:54.514+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19822.1831, "utc": "2026-12-15T14:40:54.514+00:00", "line": "Startup complete"}
+{"host_mono": 19822.1933, "utc": "2026-12-15T14:40:54.524+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19822.2035, "utc": "2026-12-15T14:40:54.535+00:00", "line": "honestwd: boot Tue Dec 15 14:40:53 UTC 2026 mode=naive backend=esb"}
+{"host_mono": 19822.2036, "utc": "2026-12-15T14:40:54.535+00:00", "line": "[wdtd      1.772] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19822.2137, "utc": "2026-12-15T14:40:54.545+00:00", "line": "[wdtd      1.776] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19822.2138, "utc": "2026-12-15T14:40:54.545+00:00", "line": "[wdtd      1.778] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19822.2239, "utc": "2026-12-15T14:40:54.555+00:00", "line": "[honestwd      1.783] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 19822.224, "utc": "2026-12-15T14:40:54.555+00:00", "line": "[wdtd      1.784] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19822.2241, "utc": "2026-12-15T14:40:54.555+00:00", "line": "[wdtd      1.784] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19822.2342, "utc": "2026-12-15T14:40:54.565+00:00", "line": "[honestwd      1.785] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode NAIVE (kicks on a timer), period 100 ms, max 3 restarts"}
+{"host_mono": 19822.2343, "utc": "2026-12-15T14:40:54.565+00:00", "line": "[honestwd      1.785] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19822.2343, "utc": "2026-12-15T14:40:54.565+00:00", "line": "[honestwd      1.786] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19822.2343, "utc": "2026-12-15T14:40:54.565+00:00", "line": "[honestwd      1.788] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19822.2343, "utc": "2026-12-15T14:40:54.565+00:00", "line": "[honestwd      1.790] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19822.2446, "utc": "2026-12-15T14:40:54.576+00:00", "line": "[honestwd      1.790] REGISTER ctrl pid 405522"}
+{"host_mono": 19822.2447, "utc": "2026-12-15T14:40:54.576+00:00", "line": "[honestwd      1.791] REGISTER sensor pid 405525"}
+{"host_mono": 19822.2447, "utc": "2026-12-15T14:40:54.576+00:00", "line": "[honestwd      1.792] REGISTER comms pid 405526"}
+{"host_mono": 19822.2552, "utc": "2026-12-15T14:40:54.586+00:00", "line": "[honestwd      1.822] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19822.2655, "utc": "2026-12-15T14:40:54.597+00:00", "line": "[honestwd      1.832] HEALTHY sensor (progress 1)"}
+{"host_mono": 19822.3473, "utc": "2026-12-15T14:40:54.678+00:00", "line": "[honestwd      1.912] HEALTHY comms (progress 1)"}
+{"host_mono": 19833.5568, "utc": "2026-12-15T14:41:05.888+00:00", "line": "[honestwd     13.127] MARK FAULT hang ctrl (from pid 733209)"}
+{"host_mono": 19863.9874, "utc": "2026-12-15T14:41:36.319+00:00", "line": "[honestwd     43.549] MARK FAULT killsup honestwd (from pid 839706)"}
+{"host_mono": 19863.9876, "utc": "2026-12-15T14:41:36.319+00:00", "line": "[wdtd     43.551] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 19866.971, "utc": "2026-12-15T14:41:39.302+00:00", "line": ""}
+{"host_mono": 19866.9711, "utc": "2026-12-15T14:41:39.302+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19866.9712, "utc": "2026-12-15T14:41:39.302+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19866.9914, "utc": "2026-12-15T14:41:39.322+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19866.9914, "utc": "2026-12-15T14:41:39.323+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19867.2132, "utc": "2026-12-15T14:41:39.544+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19867.2234, "utc": "2026-12-15T14:41:39.555+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19867.4654, "utc": "2026-12-15T14:41:39.796+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19867.4655, "utc": "2026-12-15T14:41:39.797+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19867.8587, "utc": "2026-12-15T14:41:40.190+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19867.8689, "utc": "2026-12-15T14:41:40.200+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19867.869, "utc": "2026-12-15T14:41:40.200+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19867.869, "utc": "2026-12-15T14:41:40.200+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19867.8691, "utc": "2026-12-15T14:41:40.200+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19867.8691, "utc": "2026-12-15T14:41:40.200+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19867.9196, "utc": "2026-12-15T14:41:40.251+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19868.0508, "utc": "2026-12-15T14:41:40.382+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19868.0912, "utc": "2026-12-15T14:41:40.422+00:00", "line": "---> Starting misc"}
+{"host_mono": 19868.1216, "utc": "2026-12-15T14:41:40.453+00:00", "line": ""}
+{"host_mono": 19868.1218, "utc": "2026-12-15T14:41:40.453+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19868.1218, "utc": "2026-12-15T14:41:40.453+00:00", "line": ""}
+{"host_mono": 19868.132, "utc": "2026-12-15T14:41:40.463+00:00", "line": "\u001b[?7hProcess count:24"}
+{"host_mono": 19868.1321, "utc": "2026-12-15T14:41:40.463+00:00", "line": "Startup complete"}
+{"host_mono": 19868.1422, "utc": "2026-12-15T14:41:40.473+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19868.1524, "utc": "2026-12-15T14:41:40.484+00:00", "line": "honestwd: boot Tue Dec 15 14:41:39 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19868.1525, "utc": "2026-12-15T14:41:40.484+00:00", "line": "[wdtd      1.157] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19868.1627, "utc": "2026-12-15T14:41:40.494+00:00", "line": "[wdtd      1.160] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19868.1628, "utc": "2026-12-15T14:41:40.494+00:00", "line": "[wdtd      1.163] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19868.1628, "utc": "2026-12-15T14:41:40.494+00:00", "line": "[honestwd      1.168] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 19868.1729, "utc": "2026-12-15T14:41:40.504+00:00", "line": "[wdtd      1.168] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19868.173, "utc": "2026-12-15T14:41:40.504+00:00", "line": "[wdtd      1.169] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19868.1831, "utc": "2026-12-15T14:41:40.514+00:00", "line": "[honestwd      1.169] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19868.1832, "utc": "2026-12-15T14:41:40.514+00:00", "line": "[honestwd      1.169] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19868.1832, "utc": "2026-12-15T14:41:40.514+00:00", "line": "[honestwd      1.170] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19868.1833, "utc": "2026-12-15T14:41:40.514+00:00", "line": "[honestwd      1.172] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19868.1833, "utc": "2026-12-15T14:41:40.514+00:00", "line": "[honestwd      1.173] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19868.1833, "utc": "2026-12-15T14:41:40.514+00:00", "line": "[honestwd      1.174] REGISTER ctrl pid 405522"}
+{"host_mono": 19868.1935, "utc": "2026-12-15T14:41:40.525+00:00", "line": "[honestwd      1.175] REGISTER sensor pid 405525"}
+{"host_mono": 19868.1937, "utc": "2026-12-15T14:41:40.525+00:00", "line": "[honestwd      1.176] REGISTER comms pid 405526"}
+{"host_mono": 19868.204, "utc": "2026-12-15T14:41:40.535+00:00", "line": "[honestwd      1.205] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19868.2144, "utc": "2026-12-15T14:41:40.545+00:00", "line": "[honestwd      1.215] HEALTHY sensor (progress 1)"}
+{"host_mono": 19868.296, "utc": "2026-12-15T14:41:40.627+00:00", "line": "[honestwd      1.295] HEALTHY comms (progress 1)"}
+{"host_mono": 19879.4979, "utc": "2026-12-15T14:41:51.829+00:00", "line": "[honestwd     12.504] MARK FAULT crashloop ctrl (from pid 716826)"}
+{"host_mono": 19879.6199, "utc": "2026-12-15T14:41:51.951+00:00", "line": "[honestwd     12.625] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19879.6706, "utc": "2026-12-15T14:41:52.002+00:00", "line": "[honestwd     12.675] EXIT ctrl pid 405522 signal 11"}
+{"host_mono": 19879.681, "utc": "2026-12-15T14:41:52.012+00:00", "line": "[honestwd     12.675] DETECT ctrl: ctrl died (progress age 169 ms, deadline 300 ms)"}
+{"host_mono": 19879.6811, "utc": "2026-12-15T14:41:52.012+00:00", "line": "[honestwd     12.677] RESTART ctrl -> pid 757778 (restart #1)"}
+{"host_mono": 19879.6811, "utc": "2026-12-15T14:41:52.012+00:00", "line": "[honestwd     12.678] REGISTER ctrl pid 757778"}
+{"host_mono": 19879.6913, "utc": "2026-12-15T14:41:52.022+00:00", "line": "[honestwd     12.694] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19879.9459, "utc": "2026-12-15T14:41:52.277+00:00", "line": "[honestwd     12.951] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19879.9766, "utc": "2026-12-15T14:41:52.308+00:00", "line": "[honestwd     12.975] EXIT ctrl pid 757778 signal 11"}
+{"host_mono": 19879.9767, "utc": "2026-12-15T14:41:52.308+00:00", "line": "[honestwd     12.976] DETECT ctrl: ctrl died (progress age 141 ms, deadline 300 ms)"}
+{"host_mono": 19879.9767, "utc": "2026-12-15T14:41:52.308+00:00", "line": "[honestwd     12.978] RESTART ctrl -> pid 761874 (restart #2)"}
+{"host_mono": 19879.9768, "utc": "2026-12-15T14:41:52.308+00:00", "line": "[honestwd     12.979] REGISTER ctrl pid 761874"}
+{"host_mono": 19879.9973, "utc": "2026-12-15T14:41:52.328+00:00", "line": "[honestwd     12.996] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19880.2714, "utc": "2026-12-15T14:41:52.603+00:00", "line": "[honestwd     13.269] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19880.2715, "utc": "2026-12-15T14:41:52.603+00:00", "line": "[honestwd     13.275] EXIT ctrl pid 761874 signal 11"}
+{"host_mono": 19880.2716, "utc": "2026-12-15T14:41:52.603+00:00", "line": "[honestwd     13.276] DETECT ctrl: ctrl died (progress age 139 ms, deadline 300 ms)"}
+{"host_mono": 19880.2818, "utc": "2026-12-15T14:41:52.613+00:00", "line": "[honestwd     13.277] RESTART ctrl -> pid 765970 (restart #3)"}
+{"host_mono": 19880.2819, "utc": "2026-12-15T14:41:52.613+00:00", "line": "[honestwd     13.278] REGISTER ctrl pid 765970"}
+{"host_mono": 19880.2922, "utc": "2026-12-15T14:41:52.623+00:00", "line": "[honestwd     13.294] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19880.6158, "utc": "2026-12-15T14:41:52.947+00:00", "line": "[honestwd     13.617] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19880.6768, "utc": "2026-12-15T14:41:53.008+00:00", "line": "[honestwd     13.675] EXIT ctrl pid 765970 signal 11"}
+{"host_mono": 19880.6769, "utc": "2026-12-15T14:41:53.008+00:00", "line": "[honestwd     13.676] ESCALATE ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19880.8089, "utc": "2026-12-15T14:41:53.140+00:00", "line": "[honestwd     13.812] WITHHOLD kicks permanently; hardware reset in <= 2998 ms"}
+{"host_mono": 19880.8091, "utc": "2026-12-15T14:41:53.140+00:00", "line": "[honestwd     13.813] NO-KICK: not every task proved progress"}
+{"host_mono": 19883.61, "utc": "2026-12-15T14:41:55.941+00:00", "line": ""}
+{"host_mono": 19883.6101, "utc": "2026-12-15T14:41:55.941+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19883.6102, "utc": "2026-12-15T14:41:55.941+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19883.6406, "utc": "2026-12-15T14:41:55.972+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19883.6407, "utc": "2026-12-15T14:41:55.972+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19884.2154, "utc": "2026-12-15T14:41:56.546+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19884.2155, "utc": "2026-12-15T14:41:56.547+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19884.4576, "utc": "2026-12-15T14:41:56.789+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19884.4577, "utc": "2026-12-15T14:41:56.789+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19884.8405, "utc": "2026-12-15T14:41:57.172+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19884.8508, "utc": "2026-12-15T14:41:57.182+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19884.8509, "utc": "2026-12-15T14:41:57.182+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19884.8509, "utc": "2026-12-15T14:41:57.182+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19884.851, "utc": "2026-12-15T14:41:57.182+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19884.851, "utc": "2026-12-15T14:41:57.182+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19884.8914, "utc": "2026-12-15T14:41:57.223+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19885.0226, "utc": "2026-12-15T14:41:57.354+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19885.0631, "utc": "2026-12-15T14:41:57.394+00:00", "line": "---> Starting misc"}
+{"host_mono": 19885.0935, "utc": "2026-12-15T14:41:57.425+00:00", "line": ""}
+{"host_mono": 19885.0936, "utc": "2026-12-15T14:41:57.425+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19885.0936, "utc": "2026-12-15T14:41:57.425+00:00", "line": ""}
+{"host_mono": 19885.1139, "utc": "2026-12-15T14:41:57.445+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19885.1141, "utc": "2026-12-15T14:41:57.445+00:00", "line": "Startup complete"}
+{"host_mono": 19885.1243, "utc": "2026-12-15T14:41:57.455+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19885.1345, "utc": "2026-12-15T14:41:57.466+00:00", "line": "honestwd: boot Tue Dec 15 14:41:56 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19885.1347, "utc": "2026-12-15T14:41:57.466+00:00", "line": "[wdtd      1.494] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19885.1449, "utc": "2026-12-15T14:41:57.476+00:00", "line": "[wdtd      1.497] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19885.145, "utc": "2026-12-15T14:41:57.476+00:00", "line": "[wdtd      1.500] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19885.1451, "utc": "2026-12-15T14:41:57.476+00:00", "line": "[honestwd      1.505] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19885.1553, "utc": "2026-12-15T14:41:57.486+00:00", "line": "[wdtd      1.506] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19885.1553, "utc": "2026-12-15T14:41:57.486+00:00", "line": "[wdtd      1.506] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19885.1554, "utc": "2026-12-15T14:41:57.487+00:00", "line": "[honestwd      1.507] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19885.1657, "utc": "2026-12-15T14:41:57.497+00:00", "line": "[honestwd      1.507] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19885.1659, "utc": "2026-12-15T14:41:57.497+00:00", "line": "[honestwd      1.508] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19885.166, "utc": "2026-12-15T14:41:57.497+00:00", "line": "[honestwd      1.509] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19885.166, "utc": "2026-12-15T14:41:57.497+00:00", "line": "[honestwd      1.511] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19885.1661, "utc": "2026-12-15T14:41:57.497+00:00", "line": "[honestwd      1.512] REGISTER ctrl pid 405522"}
+{"host_mono": 19885.1662, "utc": "2026-12-15T14:41:57.497+00:00", "line": "[honestwd      1.512] REGISTER sensor pid 405525"}
+{"host_mono": 19885.1765, "utc": "2026-12-15T14:41:57.508+00:00", "line": "[honestwd      1.513] REGISTER comms pid 405526"}
+{"host_mono": 19885.1867, "utc": "2026-12-15T14:41:57.518+00:00", "line": "[honestwd      1.543] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19885.197, "utc": "2026-12-15T14:41:57.528+00:00", "line": "[honestwd      1.553] HEALTHY sensor (progress 1)"}
+{"host_mono": 19885.2787, "utc": "2026-12-15T14:41:57.610+00:00", "line": "[honestwd      1.633] HEALTHY comms (progress 1)"}
+{"host_mono": 19895.9881, "utc": "2026-12-15T14:42:08.319+00:00", "line": "[honestwd     12.349] MARK FAULT crashloop ctrl (from pid 733210)"}
+{"host_mono": 19896.1208, "utc": "2026-12-15T14:42:08.452+00:00", "line": "[honestwd     12.477] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19896.1514, "utc": "2026-12-15T14:42:08.483+00:00", "line": "[honestwd     12.513] EXIT ctrl pid 405522 signal 11"}
+{"host_mono": 19896.1618, "utc": "2026-12-15T14:42:08.493+00:00", "line": "[honestwd     12.514] DETECT ctrl: ctrl died (progress age 170 ms, deadline 300 ms)"}
+{"host_mono": 19896.1619, "utc": "2026-12-15T14:42:08.493+00:00", "line": "[honestwd     12.515] RESTART ctrl -> pid 757778 (restart #1)"}
+{"host_mono": 19896.1619, "utc": "2026-12-15T14:42:08.493+00:00", "line": "[honestwd     12.516] REGISTER ctrl pid 757778"}
+{"host_mono": 19896.1723, "utc": "2026-12-15T14:42:08.503+00:00", "line": "[honestwd     12.533] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19896.4354, "utc": "2026-12-15T14:42:08.766+00:00", "line": "[honestwd     12.792] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19896.4557, "utc": "2026-12-15T14:42:08.787+00:00", "line": "[honestwd     12.813] EXIT ctrl pid 757778 signal 11"}
+{"host_mono": 19896.4559, "utc": "2026-12-15T14:42:08.787+00:00", "line": "[honestwd     12.814] DETECT ctrl: ctrl died (progress age 140 ms, deadline 300 ms)"}
+{"host_mono": 19896.456, "utc": "2026-12-15T14:42:08.787+00:00", "line": "[honestwd     12.815] RESTART ctrl -> pid 761874 (restart #2)"}
+{"host_mono": 19896.4662, "utc": "2026-12-15T14:42:08.797+00:00", "line": "[honestwd     12.816] REGISTER ctrl pid 761874"}
+{"host_mono": 19896.4766, "utc": "2026-12-15T14:42:08.808+00:00", "line": "[honestwd     12.833] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19896.7406, "utc": "2026-12-15T14:42:09.072+00:00", "line": "[honestwd     13.099] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19896.7509, "utc": "2026-12-15T14:42:09.082+00:00", "line": "[honestwd     13.113] EXIT ctrl pid 761874 signal 11"}
+{"host_mono": 19896.7612, "utc": "2026-12-15T14:42:09.092+00:00", "line": "[honestwd     13.114] DETECT ctrl: ctrl died (progress age 140 ms, deadline 300 ms)"}
+{"host_mono": 19896.7612, "utc": "2026-12-15T14:42:09.092+00:00", "line": "[honestwd     13.115] RESTART ctrl -> pid 765970 (restart #3)"}
+{"host_mono": 19896.7613, "utc": "2026-12-15T14:42:09.092+00:00", "line": "[honestwd     13.116] REGISTER ctrl pid 765970"}
+{"host_mono": 19896.7715, "utc": "2026-12-15T14:42:09.103+00:00", "line": "[honestwd     13.133] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19897.1175, "utc": "2026-12-15T14:42:09.449+00:00", "line": "[honestwd     13.480] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19897.1584, "utc": "2026-12-15T14:42:09.489+00:00", "line": "[honestwd     13.513] EXIT ctrl pid 765970 signal 11"}
+{"host_mono": 19897.1585, "utc": "2026-12-15T14:42:09.490+00:00", "line": "[honestwd     13.514] ESCALATE ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19897.1993, "utc": "2026-12-15T14:42:09.530+00:00", "line": "[honestwd     13.553] WITHHOLD kicks permanently; hardware reset in <= 2998 ms"}
+{"host_mono": 19897.1994, "utc": "2026-12-15T14:42:09.531+00:00", "line": "[honestwd     13.553] NO-KICK: not every task proved progress"}
+{"host_mono": 19900.0918, "utc": "2026-12-15T14:42:12.423+00:00", "line": ""}
+{"host_mono": 19900.0919, "utc": "2026-12-15T14:42:12.423+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19900.102, "utc": "2026-12-15T14:42:12.433+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19900.1223, "utc": "2026-12-15T14:42:12.453+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19900.1224, "utc": "2026-12-15T14:42:12.453+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19900.2132, "utc": "2026-12-15T14:42:12.544+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19900.2133, "utc": "2026-12-15T14:42:12.544+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19900.4658, "utc": "2026-12-15T14:42:12.797+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19900.476, "utc": "2026-12-15T14:42:12.807+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19900.8289, "utc": "2026-12-15T14:42:13.160+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19900.829, "utc": "2026-12-15T14:42:13.160+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19900.8291, "utc": "2026-12-15T14:42:13.160+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19900.8291, "utc": "2026-12-15T14:42:13.160+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19900.8291, "utc": "2026-12-15T14:42:13.160+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19900.8393, "utc": "2026-12-15T14:42:13.170+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19900.8697, "utc": "2026-12-15T14:42:13.201+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19901.0009, "utc": "2026-12-15T14:42:13.332+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19901.0414, "utc": "2026-12-15T14:42:13.372+00:00", "line": "---> Starting misc"}
+{"host_mono": 19901.0718, "utc": "2026-12-15T14:42:13.403+00:00", "line": ""}
+{"host_mono": 19901.0719, "utc": "2026-12-15T14:42:13.403+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19901.0719, "utc": "2026-12-15T14:42:13.403+00:00", "line": ""}
+{"host_mono": 19901.0821, "utc": "2026-12-15T14:42:13.413+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19901.0822, "utc": "2026-12-15T14:42:13.413+00:00", "line": "Startup complete"}
+{"host_mono": 19901.0923, "utc": "2026-12-15T14:42:13.423+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19901.1025, "utc": "2026-12-15T14:42:13.434+00:00", "line": "honestwd: boot Tue Dec 15 14:42:12 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19901.1026, "utc": "2026-12-15T14:42:13.434+00:00", "line": "[wdtd      0.981] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19901.1128, "utc": "2026-12-15T14:42:13.444+00:00", "line": "[wdtd      0.984] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19901.1128, "utc": "2026-12-15T14:42:13.444+00:00", "line": "[wdtd      0.987] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19901.123, "utc": "2026-12-15T14:42:13.454+00:00", "line": "[honestwd      0.992] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19901.1231, "utc": "2026-12-15T14:42:13.454+00:00", "line": "[wdtd      0.993] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19901.1231, "utc": "2026-12-15T14:42:13.454+00:00", "line": "[wdtd      0.993] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19901.1332, "utc": "2026-12-15T14:42:13.464+00:00", "line": "[honestwd      0.994] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19901.1333, "utc": "2026-12-15T14:42:13.464+00:00", "line": "[honestwd      0.994] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19901.1333, "utc": "2026-12-15T14:42:13.464+00:00", "line": "[honestwd      0.995] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19901.1333, "utc": "2026-12-15T14:42:13.464+00:00", "line": "[honestwd      0.997] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19901.1435, "utc": "2026-12-15T14:42:13.475+00:00", "line": "[honestwd      0.999] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19901.1437, "utc": "2026-12-15T14:42:13.475+00:00", "line": "[honestwd      0.999] REGISTER ctrl pid 405522"}
+{"host_mono": 19901.1437, "utc": "2026-12-15T14:42:13.475+00:00", "line": "[honestwd      1.000] REGISTER sensor pid 405525"}
+{"host_mono": 19901.1438, "utc": "2026-12-15T14:42:13.475+00:00", "line": "[honestwd      1.001] REGISTER comms pid 405526"}
+{"host_mono": 19901.154, "utc": "2026-12-15T14:42:13.485+00:00", "line": "[honestwd      1.031] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19901.1644, "utc": "2026-12-15T14:42:13.495+00:00", "line": "[honestwd      1.041] HEALTHY sensor (progress 1)"}
+{"host_mono": 19901.2461, "utc": "2026-12-15T14:42:13.577+00:00", "line": "[honestwd      1.120] HEALTHY comms (progress 1)"}
+{"host_mono": 19911.9588, "utc": "2026-12-15T14:42:24.290+00:00", "line": "[honestwd     11.836] MARK FAULT crashloop ctrl (from pid 733210)"}
+{"host_mono": 19912.0709, "utc": "2026-12-15T14:42:24.402+00:00", "line": "[honestwd     11.946] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19912.1219, "utc": "2026-12-15T14:42:24.453+00:00", "line": "[honestwd     12.000] EXIT ctrl pid 405522 signal 11"}
+{"host_mono": 19912.1323, "utc": "2026-12-15T14:42:24.463+00:00", "line": "[honestwd     12.001] DETECT ctrl: ctrl died (progress age 169 ms, deadline 300 ms)"}
+{"host_mono": 19912.1325, "utc": "2026-12-15T14:42:24.464+00:00", "line": "[honestwd     12.002] RESTART ctrl -> pid 757778 (restart #1)"}
+{"host_mono": 19912.1326, "utc": "2026-12-15T14:42:24.464+00:00", "line": "[honestwd     12.003] REGISTER ctrl pid 757778"}
+{"host_mono": 19912.1429, "utc": "2026-12-15T14:42:24.474+00:00", "line": "[honestwd     12.019] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19912.3974, "utc": "2026-12-15T14:42:24.728+00:00", "line": "[honestwd     12.273] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19912.4279, "utc": "2026-12-15T14:42:24.759+00:00", "line": "[honestwd     12.300] EXIT ctrl pid 757778 signal 11"}
+{"host_mono": 19912.428, "utc": "2026-12-15T14:42:24.759+00:00", "line": "[honestwd     12.301] DETECT ctrl: ctrl died (progress age 141 ms, deadline 300 ms)"}
+{"host_mono": 19912.4281, "utc": "2026-12-15T14:42:24.759+00:00", "line": "[honestwd     12.302] RESTART ctrl -> pid 761874 (restart #2)"}
+{"host_mono": 19912.4281, "utc": "2026-12-15T14:42:24.759+00:00", "line": "[honestwd     12.303] REGISTER ctrl pid 761874"}
+{"host_mono": 19912.4485, "utc": "2026-12-15T14:42:24.780+00:00", "line": "[honestwd     12.319] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19912.6926, "utc": "2026-12-15T14:42:25.024+00:00", "line": "[honestwd     12.567] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19912.7231, "utc": "2026-12-15T14:42:25.054+00:00", "line": "[honestwd     12.600] EXIT ctrl pid 761874 signal 11"}
+{"host_mono": 19912.7334, "utc": "2026-12-15T14:42:25.064+00:00", "line": "[honestwd     12.601] DETECT ctrl: ctrl died (progress age 141 ms, deadline 300 ms)"}
+{"host_mono": 19912.7335, "utc": "2026-12-15T14:42:25.065+00:00", "line": "[honestwd     12.602] RESTART ctrl -> pid 765970 (restart #3)"}
+{"host_mono": 19912.7336, "utc": "2026-12-15T14:42:25.065+00:00", "line": "[honestwd     12.603] REGISTER ctrl pid 765970"}
+{"host_mono": 19912.7439, "utc": "2026-12-15T14:42:25.075+00:00", "line": "[honestwd     12.619] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19912.9981, "utc": "2026-12-15T14:42:25.329+00:00", "line": "[honestwd     12.872] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19913.0287, "utc": "2026-12-15T14:42:25.360+00:00", "line": "[honestwd     12.900] EXIT ctrl pid 765970 signal 11"}
+{"host_mono": 19913.0288, "utc": "2026-12-15T14:42:25.360+00:00", "line": "[honestwd     12.901] ESCALATE ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19913.0697, "utc": "2026-12-15T14:42:25.401+00:00", "line": "[honestwd     12.944] WITHHOLD kicks permanently; hardware reset in <= 2998 ms"}
+{"host_mono": 19913.0698, "utc": "2026-12-15T14:42:25.401+00:00", "line": "[honestwd     12.945] NO-KICK: not every task proved progress"}
+{"host_mono": 19915.9714, "utc": "2026-12-15T14:42:28.302+00:00", "line": ""}
+{"host_mono": 19915.9715, "utc": "2026-12-15T14:42:28.303+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19915.9715, "utc": "2026-12-15T14:42:28.303+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19915.9918, "utc": "2026-12-15T14:42:28.323+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19916.002, "utc": "2026-12-15T14:42:28.333+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19916.2138, "utc": "2026-12-15T14:42:28.545+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19916.2139, "utc": "2026-12-15T14:42:28.545+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19916.4659, "utc": "2026-12-15T14:42:28.797+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19916.466, "utc": "2026-12-15T14:42:28.797+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19916.8491, "utc": "2026-12-15T14:42:29.180+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19916.8492, "utc": "2026-12-15T14:42:29.180+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19916.8493, "utc": "2026-12-15T14:42:29.180+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19916.8594, "utc": "2026-12-15T14:42:29.191+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19916.8596, "utc": "2026-12-15T14:42:29.191+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19916.8596, "utc": "2026-12-15T14:42:29.191+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19916.9001, "utc": "2026-12-15T14:42:29.231+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19917.0413, "utc": "2026-12-15T14:42:29.372+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19917.0817, "utc": "2026-12-15T14:42:29.413+00:00", "line": "---> Starting misc"}
+{"host_mono": 19917.1121, "utc": "2026-12-15T14:42:29.443+00:00", "line": ""}
+{"host_mono": 19917.1122, "utc": "2026-12-15T14:42:29.443+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19917.1122, "utc": "2026-12-15T14:42:29.443+00:00", "line": ""}
+{"host_mono": 19917.1325, "utc": "2026-12-15T14:42:29.464+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19917.1326, "utc": "2026-12-15T14:42:29.464+00:00", "line": "Startup complete"}
+{"host_mono": 19917.1326, "utc": "2026-12-15T14:42:29.464+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19917.1428, "utc": "2026-12-15T14:42:29.474+00:00", "line": "honestwd: boot Tue Dec 15 14:42:28 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19917.153, "utc": "2026-12-15T14:42:29.484+00:00", "line": "[wdtd      1.150] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19917.153, "utc": "2026-12-15T14:42:29.484+00:00", "line": "[wdtd      1.153] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19917.1531, "utc": "2026-12-15T14:42:29.484+00:00", "line": "[wdtd      1.156] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19917.1632, "utc": "2026-12-15T14:42:29.494+00:00", "line": "[honestwd      1.161] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19917.1633, "utc": "2026-12-15T14:42:29.494+00:00", "line": "[wdtd      1.161] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19917.1734, "utc": "2026-12-15T14:42:29.505+00:00", "line": "[wdtd      1.162] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19917.1735, "utc": "2026-12-15T14:42:29.505+00:00", "line": "[honestwd      1.162] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19917.1735, "utc": "2026-12-15T14:42:29.505+00:00", "line": "[honestwd      1.162] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19917.1736, "utc": "2026-12-15T14:42:29.505+00:00", "line": "[honestwd      1.163] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19917.1838, "utc": "2026-12-15T14:42:29.515+00:00", "line": "[honestwd      1.165] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19917.1839, "utc": "2026-12-15T14:42:29.515+00:00", "line": "[honestwd      1.166] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19917.184, "utc": "2026-12-15T14:42:29.515+00:00", "line": "[honestwd      1.167] REGISTER ctrl pid 405522"}
+{"host_mono": 19917.1841, "utc": "2026-12-15T14:42:29.515+00:00", "line": "[honestwd      1.168] REGISTER sensor pid 405525"}
+{"host_mono": 19917.1842, "utc": "2026-12-15T14:42:29.515+00:00", "line": "[honestwd      1.168] REGISTER comms pid 405526"}
+{"host_mono": 19917.1944, "utc": "2026-12-15T14:42:29.526+00:00", "line": "[honestwd      1.197] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19917.2048, "utc": "2026-12-15T14:42:29.536+00:00", "line": "[honestwd      1.207] HEALTHY sensor (progress 1)"}
+{"host_mono": 19917.2866, "utc": "2026-12-15T14:42:29.618+00:00", "line": "[honestwd      1.287] HEALTHY comms (progress 1)"}
+{"host_mono": 19927.9763, "utc": "2026-12-15T14:42:40.307+00:00", "line": "[honestwd     11.975] MARK FAULT crashloop ctrl (from pid 733210)"}
+{"host_mono": 19928.0883, "utc": "2026-12-15T14:42:40.419+00:00", "line": "[honestwd     12.091] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19928.1698, "utc": "2026-12-15T14:42:40.501+00:00", "line": "[honestwd     12.168] EXIT ctrl pid 405522 signal 11"}
+{"host_mono": 19928.1699, "utc": "2026-12-15T14:42:40.501+00:00", "line": "[honestwd     12.169] DETECT ctrl: ctrl died (progress age 201 ms, deadline 300 ms)"}
+{"host_mono": 19928.17, "utc": "2026-12-15T14:42:40.501+00:00", "line": "[honestwd     12.170] RESTART ctrl -> pid 774162 (restart #1)"}
+{"host_mono": 19928.1701, "utc": "2026-12-15T14:42:40.501+00:00", "line": "[honestwd     12.171] REGISTER ctrl pid 774162"}
+{"host_mono": 19928.1903, "utc": "2026-12-15T14:42:40.521+00:00", "line": "[honestwd     12.187] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19928.4344, "utc": "2026-12-15T14:42:40.766+00:00", "line": "[honestwd     12.439] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19928.4651, "utc": "2026-12-15T14:42:40.796+00:00", "line": "[honestwd     12.468] EXIT ctrl pid 774162 signal 11"}
+{"host_mono": 19928.4754, "utc": "2026-12-15T14:42:40.806+00:00", "line": "[honestwd     12.469] DETECT ctrl: ctrl died (progress age 141 ms, deadline 300 ms)"}
+{"host_mono": 19928.4755, "utc": "2026-12-15T14:42:40.807+00:00", "line": "[honestwd     12.470] RESTART ctrl -> pid 778258 (restart #2)"}
+{"host_mono": 19928.4756, "utc": "2026-12-15T14:42:40.807+00:00", "line": "[honestwd     12.471] REGISTER ctrl pid 778258"}
+{"host_mono": 19928.4859, "utc": "2026-12-15T14:42:40.817+00:00", "line": "[honestwd     12.487] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19928.7603, "utc": "2026-12-15T14:42:41.091+00:00", "line": "[honestwd     12.757] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19928.7706, "utc": "2026-12-15T14:42:41.102+00:00", "line": "[honestwd     12.768] EXIT ctrl pid 778258 signal 11"}
+{"host_mono": 19928.7707, "utc": "2026-12-15T14:42:41.102+00:00", "line": "[honestwd     12.769] DETECT ctrl: ctrl died (progress age 141 ms, deadline 300 ms)"}
+{"host_mono": 19928.7707, "utc": "2026-12-15T14:42:41.102+00:00", "line": "[honestwd     12.770] RESTART ctrl -> pid 798738 (restart #3)"}
+{"host_mono": 19928.7708, "utc": "2026-12-15T14:42:41.102+00:00", "line": "[honestwd     12.771] REGISTER ctrl pid 798738"}
+{"host_mono": 19928.7913, "utc": "2026-12-15T14:42:41.122+00:00", "line": "[honestwd     12.787] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19929.0458, "utc": "2026-12-15T14:42:41.377+00:00", "line": "[honestwd     13.049] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19929.0663, "utc": "2026-12-15T14:42:41.397+00:00", "line": "[honestwd     13.068] EXIT ctrl pid 798738 signal 11"}
+{"host_mono": 19929.0665, "utc": "2026-12-15T14:42:41.398+00:00", "line": "[honestwd     13.069] ESCALATE ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19929.1072, "utc": "2026-12-15T14:42:41.438+00:00", "line": "[honestwd     13.111] WITHHOLD kicks permanently; hardware reset in <= 2998 ms"}
+{"host_mono": 19929.1176, "utc": "2026-12-15T14:42:41.449+00:00", "line": "[honestwd     13.112] NO-KICK: not every task proved progress"}
+{"host_mono": 19932.01, "utc": "2026-12-15T14:42:44.341+00:00", "line": ""}
+{"host_mono": 19932.0102, "utc": "2026-12-15T14:42:44.341+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19932.0102, "utc": "2026-12-15T14:42:44.341+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19932.0305, "utc": "2026-12-15T14:42:44.362+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19932.0407, "utc": "2026-12-15T14:42:44.372+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19932.2122, "utc": "2026-12-15T14:42:44.543+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19932.2123, "utc": "2026-12-15T14:42:44.543+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19932.4645, "utc": "2026-12-15T14:42:44.796+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19932.4646, "utc": "2026-12-15T14:42:44.796+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19932.8575, "utc": "2026-12-15T14:42:45.189+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19932.8577, "utc": "2026-12-15T14:42:45.189+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19932.8578, "utc": "2026-12-15T14:42:45.189+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19932.8579, "utc": "2026-12-15T14:42:45.189+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19932.8579, "utc": "2026-12-15T14:42:45.189+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19932.8681, "utc": "2026-12-15T14:42:45.199+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19932.8985, "utc": "2026-12-15T14:42:45.230+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19933.03, "utc": "2026-12-15T14:42:45.361+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19933.0705, "utc": "2026-12-15T14:42:45.402+00:00", "line": "---> Starting misc"}
+{"host_mono": 19933.101, "utc": "2026-12-15T14:42:45.432+00:00", "line": ""}
+{"host_mono": 19933.1011, "utc": "2026-12-15T14:42:45.432+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19933.1012, "utc": "2026-12-15T14:42:45.432+00:00", "line": ""}
+{"host_mono": 19933.1114, "utc": "2026-12-15T14:42:45.443+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19933.1117, "utc": "2026-12-15T14:42:45.443+00:00", "line": "Startup complete"}
+{"host_mono": 19933.1219, "utc": "2026-12-15T14:42:45.453+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19933.1321, "utc": "2026-12-15T14:42:45.463+00:00", "line": "honestwd: boot Tue Dec 15 14:42:44 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19933.1423, "utc": "2026-12-15T14:42:45.473+00:00", "line": "[wdtd      1.098] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19933.1424, "utc": "2026-12-15T14:42:45.474+00:00", "line": "[wdtd      1.101] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19933.1426, "utc": "2026-12-15T14:42:45.474+00:00", "line": "[wdtd      1.104] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19933.1527, "utc": "2026-12-15T14:42:45.484+00:00", "line": "[honestwd      1.109] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19933.1528, "utc": "2026-12-15T14:42:45.484+00:00", "line": "[wdtd      1.110] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19933.1529, "utc": "2026-12-15T14:42:45.484+00:00", "line": "[wdtd      1.111] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19933.1631, "utc": "2026-12-15T14:42:45.494+00:00", "line": "[honestwd      1.111] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19933.1632, "utc": "2026-12-15T14:42:45.494+00:00", "line": "[honestwd      1.111] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19933.1632, "utc": "2026-12-15T14:42:45.494+00:00", "line": "[honestwd      1.112] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19933.1742, "utc": "2026-12-15T14:42:45.505+00:00", "line": "[honestwd      1.114] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19933.1745, "utc": "2026-12-15T14:42:45.506+00:00", "line": "[honestwd      1.115] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19933.1745, "utc": "2026-12-15T14:42:45.506+00:00", "line": "[honestwd      1.116] REGISTER ctrl pid 405522"}
+{"host_mono": 19933.1745, "utc": "2026-12-15T14:42:45.506+00:00", "line": "[honestwd      1.117] REGISTER sensor pid 405525"}
+{"host_mono": 19933.1746, "utc": "2026-12-15T14:42:45.506+00:00", "line": "[honestwd      1.118] REGISTER comms pid 405526"}
+{"host_mono": 19933.1847, "utc": "2026-12-15T14:42:45.516+00:00", "line": "[honestwd      1.148] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19933.195, "utc": "2026-12-15T14:42:45.526+00:00", "line": "[honestwd      1.158] HEALTHY sensor (progress 1)"}
+{"host_mono": 19933.2761, "utc": "2026-12-15T14:42:45.607+00:00", "line": "[honestwd      1.238] HEALTHY comms (progress 1)"}
+{"host_mono": 19943.9829, "utc": "2026-12-15T14:42:56.314+00:00", "line": "[honestwd     11.941] MARK FAULT crashloop ctrl (from pid 749594)"}
+{"host_mono": 19944.0848, "utc": "2026-12-15T14:42:56.416+00:00", "line": "[honestwd     12.048] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19944.1561, "utc": "2026-12-15T14:42:56.487+00:00", "line": "[honestwd     12.117] EXIT ctrl pid 405522 signal 11"}
+{"host_mono": 19944.1665, "utc": "2026-12-15T14:42:56.498+00:00", "line": "[honestwd     12.118] DETECT ctrl: ctrl died (progress age 179 ms, deadline 300 ms)"}
+{"host_mono": 19944.1667, "utc": "2026-12-15T14:42:56.498+00:00", "line": "[honestwd     12.121] RESTART ctrl -> pid 774162 (restart #1)"}
+{"host_mono": 19944.1667, "utc": "2026-12-15T14:42:56.498+00:00", "line": "[honestwd     12.122] REGISTER ctrl pid 774162"}
+{"host_mono": 19944.177, "utc": "2026-12-15T14:42:56.508+00:00", "line": "[honestwd     12.141] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19944.4315, "utc": "2026-12-15T14:42:56.763+00:00", "line": "[honestwd     12.397] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19944.4518, "utc": "2026-12-15T14:42:56.783+00:00", "line": "[honestwd     12.417] EXIT ctrl pid 774162 signal 11"}
+{"host_mono": 19944.4621, "utc": "2026-12-15T14:42:56.793+00:00", "line": "[honestwd     12.418] DETECT ctrl: ctrl died (progress age 136 ms, deadline 300 ms)"}
+{"host_mono": 19944.4621, "utc": "2026-12-15T14:42:56.793+00:00", "line": "[honestwd     12.419] RESTART ctrl -> pid 794642 (restart #2)"}
+{"host_mono": 19944.4622, "utc": "2026-12-15T14:42:56.793+00:00", "line": "[honestwd     12.420] REGISTER ctrl pid 794642"}
+{"host_mono": 19944.4724, "utc": "2026-12-15T14:42:56.803+00:00", "line": "[honestwd     12.436] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19944.7167, "utc": "2026-12-15T14:42:57.048+00:00", "line": "[honestwd     12.680] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19944.7575, "utc": "2026-12-15T14:42:57.089+00:00", "line": "[honestwd     12.717] EXIT ctrl pid 794642 signal 11"}
+{"host_mono": 19944.7576, "utc": "2026-12-15T14:42:57.089+00:00", "line": "[honestwd     12.718] DETECT ctrl: ctrl died (progress age 141 ms, deadline 300 ms)"}
+{"host_mono": 19944.7679, "utc": "2026-12-15T14:42:57.099+00:00", "line": "[honestwd     12.720] RESTART ctrl -> pid 798738 (restart #3)"}
+{"host_mono": 19944.768, "utc": "2026-12-15T14:42:57.099+00:00", "line": "[honestwd     12.721] REGISTER ctrl pid 798738"}
+{"host_mono": 19944.7783, "utc": "2026-12-15T14:42:57.109+00:00", "line": "[honestwd     12.738] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19945.0327, "utc": "2026-12-15T14:42:57.364+00:00", "line": "[honestwd     12.996] DISCONNECT ctrl (process gone)"}
+{"host_mono": 19945.0532, "utc": "2026-12-15T14:42:57.384+00:00", "line": "[honestwd     13.017] EXIT ctrl pid 798738 signal 11"}
+{"host_mono": 19945.0635, "utc": "2026-12-15T14:42:57.395+00:00", "line": "[honestwd     13.018] ESCALATE ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19945.0941, "utc": "2026-12-15T14:42:57.425+00:00", "line": "[honestwd     13.057] WITHHOLD kicks permanently; hardware reset in <= 2998 ms"}
+{"host_mono": 19945.0942, "utc": "2026-12-15T14:42:57.425+00:00", "line": "[honestwd     13.058] NO-KICK: not every task proved progress"}
+{"host_mono": 19947.9973, "utc": "2026-12-15T14:43:00.328+00:00", "line": ""}
+{"host_mono": 19947.9975, "utc": "2026-12-15T14:43:00.329+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19947.9975, "utc": "2026-12-15T14:43:00.329+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19948.0177, "utc": "2026-12-15T14:43:00.349+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19948.0279, "utc": "2026-12-15T14:43:00.359+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19948.2095, "utc": "2026-12-15T14:43:00.541+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19948.2197, "utc": "2026-12-15T14:43:00.551+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19948.4617, "utc": "2026-12-15T14:43:00.793+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19948.4619, "utc": "2026-12-15T14:43:00.793+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19948.7946, "utc": "2026-12-15T14:43:01.126+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19948.7947, "utc": "2026-12-15T14:43:01.126+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19948.8049, "utc": "2026-12-15T14:43:01.136+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19948.805, "utc": "2026-12-15T14:43:01.136+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19948.805, "utc": "2026-12-15T14:43:01.136+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19948.8051, "utc": "2026-12-15T14:43:01.136+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19948.8455, "utc": "2026-12-15T14:43:01.177+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19948.9668, "utc": "2026-12-15T14:43:01.298+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19949.0073, "utc": "2026-12-15T14:43:01.338+00:00", "line": "---> Starting misc"}
+{"host_mono": 19949.0378, "utc": "2026-12-15T14:43:01.369+00:00", "line": ""}
+{"host_mono": 19949.0379, "utc": "2026-12-15T14:43:01.369+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19949.0379, "utc": "2026-12-15T14:43:01.369+00:00", "line": ""}
+{"host_mono": 19949.0582, "utc": "2026-12-15T14:43:01.389+00:00", "line": "\u001b[?7hProcess count:24"}
+{"host_mono": 19949.0583, "utc": "2026-12-15T14:43:01.389+00:00", "line": "Startup complete"}
+{"host_mono": 19949.0583, "utc": "2026-12-15T14:43:01.389+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19949.0685, "utc": "2026-12-15T14:43:01.400+00:00", "line": "honestwd: boot Tue Dec 15 14:43:00 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19949.0787, "utc": "2026-12-15T14:43:01.410+00:00", "line": "[wdtd      1.052] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19949.0788, "utc": "2026-12-15T14:43:01.410+00:00", "line": "[wdtd      1.055] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19949.0889, "utc": "2026-12-15T14:43:01.420+00:00", "line": "[wdtd      1.057] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19949.089, "utc": "2026-12-15T14:43:01.420+00:00", "line": "[honestwd      1.063] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 3s, still dying"}
+{"host_mono": 19949.089, "utc": "2026-12-15T14:43:01.420+00:00", "line": "[wdtd      1.063] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19949.0992, "utc": "2026-12-15T14:43:01.430+00:00", "line": "[wdtd      1.064] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19949.0993, "utc": "2026-12-15T14:43:01.430+00:00", "line": "[honestwd      1.064] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19949.0994, "utc": "2026-12-15T14:43:01.430+00:00", "line": "[honestwd      1.064] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19949.1095, "utc": "2026-12-15T14:43:01.441+00:00", "line": "[honestwd      1.065] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19949.1097, "utc": "2026-12-15T14:43:01.441+00:00", "line": "[honestwd      1.067] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19949.1098, "utc": "2026-12-15T14:43:01.441+00:00", "line": "[honestwd      1.068] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19949.1098, "utc": "2026-12-15T14:43:01.441+00:00", "line": "[honestwd      1.069] REGISTER ctrl pid 405522"}
+{"host_mono": 19949.1099, "utc": "2026-12-15T14:43:01.441+00:00", "line": "[honestwd      1.070] REGISTER sensor pid 405525"}
+{"host_mono": 19949.1099, "utc": "2026-12-15T14:43:01.441+00:00", "line": "[honestwd      1.070] REGISTER comms pid 405526"}
+{"host_mono": 19949.1303, "utc": "2026-12-15T14:43:01.461+00:00", "line": "[honestwd      1.099] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19949.1407, "utc": "2026-12-15T14:43:01.472+00:00", "line": "[honestwd      1.109] HEALTHY sensor (progress 1)"}
+{"host_mono": 19949.2123, "utc": "2026-12-15T14:43:01.543+00:00", "line": "[honestwd      1.189] HEALTHY comms (progress 1)"}
+{"host_mono": 19959.8999, "utc": "2026-12-15T14:43:12.231+00:00", "line": "[honestwd     11.876] MARK FAULT runaway fifo-max (from pid 733210)"}
+{"host_mono": 19962.9337, "utc": "2026-12-15T14:43:15.265+00:00", "line": ""}
+{"host_mono": 19962.9439, "utc": "2026-12-15T14:43:15.275+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19962.944, "utc": "2026-12-15T14:43:15.275+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19962.9642, "utc": "2026-12-15T14:43:15.295+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19962.9643, "utc": "2026-12-15T14:43:15.295+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19963.2163, "utc": "2026-12-15T14:43:15.547+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19963.2164, "utc": "2026-12-15T14:43:15.547+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19963.4584, "utc": "2026-12-15T14:43:15.789+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19963.4686, "utc": "2026-12-15T14:43:15.800+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19963.8013, "utc": "2026-12-15T14:43:16.132+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19963.8014, "utc": "2026-12-15T14:43:16.133+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19963.8015, "utc": "2026-12-15T14:43:16.133+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19963.8015, "utc": "2026-12-15T14:43:16.133+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19963.8117, "utc": "2026-12-15T14:43:16.143+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19963.8118, "utc": "2026-12-15T14:43:16.143+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19963.8522, "utc": "2026-12-15T14:43:16.183+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19963.9835, "utc": "2026-12-15T14:43:16.315+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19964.024, "utc": "2026-12-15T14:43:16.355+00:00", "line": "---> Starting misc"}
+{"host_mono": 19964.0545, "utc": "2026-12-15T14:43:16.386+00:00", "line": ""}
+{"host_mono": 19964.0547, "utc": "2026-12-15T14:43:16.386+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19964.0548, "utc": "2026-12-15T14:43:16.386+00:00", "line": ""}
+{"host_mono": 19964.075, "utc": "2026-12-15T14:43:16.406+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19964.0751, "utc": "2026-12-15T14:43:16.406+00:00", "line": "Startup complete"}
+{"host_mono": 19964.0752, "utc": "2026-12-15T14:43:16.406+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19964.0854, "utc": "2026-12-15T14:43:16.416+00:00", "line": "honestwd: boot Tue Dec 15 14:43:15 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19964.0956, "utc": "2026-12-15T14:43:16.427+00:00", "line": "[wdtd      1.128] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19964.1058, "utc": "2026-12-15T14:43:16.437+00:00", "line": "[wdtd      1.131] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19964.1059, "utc": "2026-12-15T14:43:16.437+00:00", "line": "[wdtd      1.133] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19964.106, "utc": "2026-12-15T14:43:16.437+00:00", "line": "[honestwd      1.139] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 19964.1162, "utc": "2026-12-15T14:43:16.447+00:00", "line": "[wdtd      1.139] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19964.1163, "utc": "2026-12-15T14:43:16.447+00:00", "line": "[wdtd      1.140] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19964.1164, "utc": "2026-12-15T14:43:16.447+00:00", "line": "[honestwd      1.140] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19964.1267, "utc": "2026-12-15T14:43:16.458+00:00", "line": "[honestwd      1.140] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19964.1269, "utc": "2026-12-15T14:43:16.458+00:00", "line": "[honestwd      1.141] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19964.127, "utc": "2026-12-15T14:43:16.458+00:00", "line": "[honestwd      1.143] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19964.1271, "utc": "2026-12-15T14:43:16.458+00:00", "line": "[honestwd      1.144] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19964.1271, "utc": "2026-12-15T14:43:16.458+00:00", "line": "[honestwd      1.145] REGISTER ctrl pid 405522"}
+{"host_mono": 19964.1272, "utc": "2026-12-15T14:43:16.458+00:00", "line": "[honestwd      1.146] REGISTER sensor pid 405525"}
+{"host_mono": 19964.1375, "utc": "2026-12-15T14:43:16.469+00:00", "line": "[honestwd      1.147] REGISTER comms pid 405526"}
+{"host_mono": 19964.1479, "utc": "2026-12-15T14:43:16.479+00:00", "line": "[honestwd      1.176] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19964.1582, "utc": "2026-12-15T14:43:16.489+00:00", "line": "[honestwd      1.186] HEALTHY sensor (progress 1)"}
+{"host_mono": 19964.2398, "utc": "2026-12-15T14:43:16.571+00:00", "line": "[honestwd      1.266] HEALTHY comms (progress 1)"}
+{"host_mono": 19974.9088, "utc": "2026-12-15T14:43:27.240+00:00", "line": "[honestwd     11.941] MARK FAULT runaway fifo-max (from pid 749594)"}
+{"host_mono": 19977.8585, "utc": "2026-12-15T14:43:30.190+00:00", "line": ""}
+{"host_mono": 19977.8587, "utc": "2026-12-15T14:43:30.190+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19977.8588, "utc": "2026-12-15T14:43:30.190+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19977.8892, "utc": "2026-12-15T14:43:30.220+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19977.8893, "utc": "2026-12-15T14:43:30.220+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19978.2121, "utc": "2026-12-15T14:43:30.543+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19978.2224, "utc": "2026-12-15T14:43:30.553+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19978.4644, "utc": "2026-12-15T14:43:30.795+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19978.4645, "utc": "2026-12-15T14:43:30.796+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19978.797, "utc": "2026-12-15T14:43:31.128+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19978.7971, "utc": "2026-12-15T14:43:31.128+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19978.7973, "utc": "2026-12-15T14:43:31.128+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19978.7973, "utc": "2026-12-15T14:43:31.128+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19978.8075, "utc": "2026-12-15T14:43:31.139+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19978.8076, "utc": "2026-12-15T14:43:31.139+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19978.8481, "utc": "2026-12-15T14:43:31.179+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19978.9794, "utc": "2026-12-15T14:43:31.311+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19979.0199, "utc": "2026-12-15T14:43:31.351+00:00", "line": "---> Starting misc"}
+{"host_mono": 19979.0504, "utc": "2026-12-15T14:43:31.381+00:00", "line": ""}
+{"host_mono": 19979.0505, "utc": "2026-12-15T14:43:31.382+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19979.0506, "utc": "2026-12-15T14:43:31.382+00:00", "line": ""}
+{"host_mono": 19979.0708, "utc": "2026-12-15T14:43:31.402+00:00", "line": "\u001b[?7hProcess count:24"}
+{"host_mono": 19979.071, "utc": "2026-12-15T14:43:31.402+00:00", "line": "Startup complete"}
+{"host_mono": 19979.071, "utc": "2026-12-15T14:43:31.402+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19979.0812, "utc": "2026-12-15T14:43:31.412+00:00", "line": "honestwd: boot Tue Dec 15 14:43:30 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19979.0914, "utc": "2026-12-15T14:43:31.422+00:00", "line": "[wdtd      1.201] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19979.0915, "utc": "2026-12-15T14:43:31.423+00:00", "line": "[wdtd      1.204] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19979.1017, "utc": "2026-12-15T14:43:31.433+00:00", "line": "[wdtd      1.207] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19979.1018, "utc": "2026-12-15T14:43:31.433+00:00", "line": "[honestwd      1.212] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 19979.1119, "utc": "2026-12-15T14:43:31.443+00:00", "line": "[wdtd      1.213] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19979.112, "utc": "2026-12-15T14:43:31.443+00:00", "line": "[wdtd      1.213] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19979.1121, "utc": "2026-12-15T14:43:31.443+00:00", "line": "[honestwd      1.214] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19979.1223, "utc": "2026-12-15T14:43:31.453+00:00", "line": "[honestwd      1.214] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19979.1226, "utc": "2026-12-15T14:43:31.454+00:00", "line": "[honestwd      1.215] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19979.1226, "utc": "2026-12-15T14:43:31.454+00:00", "line": "[honestwd      1.217] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19979.1227, "utc": "2026-12-15T14:43:31.454+00:00", "line": "[honestwd      1.219] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19979.1228, "utc": "2026-12-15T14:43:31.454+00:00", "line": "[honestwd      1.219] REGISTER ctrl pid 405522"}
+{"host_mono": 19979.1331, "utc": "2026-12-15T14:43:31.464+00:00", "line": "[honestwd      1.220] REGISTER sensor pid 405525"}
+{"host_mono": 19979.1333, "utc": "2026-12-15T14:43:31.464+00:00", "line": "[honestwd      1.221] REGISTER comms pid 405526"}
+{"host_mono": 19979.1435, "utc": "2026-12-15T14:43:31.475+00:00", "line": "[honestwd      1.251] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19979.1539, "utc": "2026-12-15T14:43:31.485+00:00", "line": "[honestwd      1.261] HEALTHY sensor (progress 1)"}
+{"host_mono": 19979.2355, "utc": "2026-12-15T14:43:31.567+00:00", "line": "[honestwd      1.341] HEALTHY comms (progress 1)"}
+{"host_mono": 19984.4145, "utc": "2026-12-15T14:43:36.746+00:00", "line": "[honestwd      6.522] MARK FAULT runaway fifo-max (from pid 712731)"}
+{"host_mono": 19987.4506, "utc": "2026-12-15T14:43:39.782+00:00", "line": ""}
+{"host_mono": 19987.4507, "utc": "2026-12-15T14:43:39.782+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 19987.4508, "utc": "2026-12-15T14:43:39.782+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 19987.4811, "utc": "2026-12-15T14:43:39.812+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 19987.4812, "utc": "2026-12-15T14:43:39.812+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 19988.2169, "utc": "2026-12-15T14:43:40.548+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 19988.2171, "utc": "2026-12-15T14:43:40.548+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 19988.4693, "utc": "2026-12-15T14:43:40.800+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 19988.4694, "utc": "2026-12-15T14:43:40.800+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 19988.853, "utc": "2026-12-15T14:43:41.184+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19988.8531, "utc": "2026-12-15T14:43:41.184+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 19988.8633, "utc": "2026-12-15T14:43:41.194+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 19988.8634, "utc": "2026-12-15T14:43:41.194+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 19988.8634, "utc": "2026-12-15T14:43:41.195+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 19988.8635, "utc": "2026-12-15T14:43:41.195+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 19988.9039, "utc": "2026-12-15T14:43:41.235+00:00", "line": "---> Starting Networking"}
+{"host_mono": 19989.0251, "utc": "2026-12-15T14:43:41.356+00:00", "line": "---> Starting sshd"}
+{"host_mono": 19989.0656, "utc": "2026-12-15T14:43:41.397+00:00", "line": "---> Starting misc"}
+{"host_mono": 19989.096, "utc": "2026-12-15T14:43:41.427+00:00", "line": ""}
+{"host_mono": 19989.0961, "utc": "2026-12-15T14:43:41.427+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 19989.0961, "utc": "2026-12-15T14:43:41.427+00:00", "line": ""}
+{"host_mono": 19989.1164, "utc": "2026-12-15T14:43:41.448+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 19989.1165, "utc": "2026-12-15T14:43:41.448+00:00", "line": "Startup complete"}
+{"host_mono": 19989.1166, "utc": "2026-12-15T14:43:41.448+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 19989.1267, "utc": "2026-12-15T14:43:41.458+00:00", "line": "honestwd: boot Tue Dec 15 14:43:40 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 19989.1369, "utc": "2026-12-15T14:43:41.468+00:00", "line": "[wdtd      1.655] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 19989.137, "utc": "2026-12-15T14:43:41.468+00:00", "line": "[wdtd      1.658] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 19989.1472, "utc": "2026-12-15T14:43:41.478+00:00", "line": "[wdtd      1.661] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 19989.1472, "utc": "2026-12-15T14:43:41.478+00:00", "line": "[honestwd      1.666] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 19989.1574, "utc": "2026-12-15T14:43:41.488+00:00", "line": "[wdtd      1.666] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 19989.1575, "utc": "2026-12-15T14:43:41.489+00:00", "line": "[wdtd      1.667] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 19989.1575, "utc": "2026-12-15T14:43:41.489+00:00", "line": "[honestwd      1.667] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 19989.1677, "utc": "2026-12-15T14:43:41.499+00:00", "line": "[honestwd      1.668] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 19989.1679, "utc": "2026-12-15T14:43:41.499+00:00", "line": "[honestwd      1.669] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 19989.1679, "utc": "2026-12-15T14:43:41.499+00:00", "line": "[honestwd      1.670] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 19989.1679, "utc": "2026-12-15T14:43:41.499+00:00", "line": "[honestwd      1.672] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 19989.168, "utc": "2026-12-15T14:43:41.499+00:00", "line": "[honestwd      1.673] REGISTER ctrl pid 405522"}
+{"host_mono": 19989.168, "utc": "2026-12-15T14:43:41.499+00:00", "line": "[honestwd      1.673] REGISTER sensor pid 405525"}
+{"host_mono": 19989.1783, "utc": "2026-12-15T14:43:41.509+00:00", "line": "[honestwd      1.674] REGISTER comms pid 405526"}
+{"host_mono": 19989.1886, "utc": "2026-12-15T14:43:41.520+00:00", "line": "[honestwd      1.703] HEALTHY ctrl (progress 1)"}
+{"host_mono": 19989.1989, "utc": "2026-12-15T14:43:41.530+00:00", "line": "[honestwd      1.713] HEALTHY sensor (progress 1)"}
+{"host_mono": 19989.2807, "utc": "2026-12-15T14:43:41.612+00:00", "line": "[honestwd      1.793] HEALTHY comms (progress 1)"}
+{"host_mono": 19999.9633, "utc": "2026-12-15T14:43:52.294+00:00", "line": "[honestwd     12.479] MARK FAULT runaway fifo-max (from pid 749594)"}
+{"host_mono": 20002.998, "utc": "2026-12-15T14:43:55.329+00:00", "line": ""}
+{"host_mono": 20002.9981, "utc": "2026-12-15T14:43:55.329+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 20002.9982, "utc": "2026-12-15T14:43:55.329+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 20003.0184, "utc": "2026-12-15T14:43:55.349+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 20003.0286, "utc": "2026-12-15T14:43:55.360+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 20003.2101, "utc": "2026-12-15T14:43:55.541+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 20003.2203, "utc": "2026-12-15T14:43:55.551+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 20003.4623, "utc": "2026-12-15T14:43:55.793+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 20003.4624, "utc": "2026-12-15T14:43:55.794+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 20003.7952, "utc": "2026-12-15T14:43:56.126+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20003.7954, "utc": "2026-12-15T14:43:56.126+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 20003.7955, "utc": "2026-12-15T14:43:56.127+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 20003.8057, "utc": "2026-12-15T14:43:56.137+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 20003.8058, "utc": "2026-12-15T14:43:56.137+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 20003.8059, "utc": "2026-12-15T14:43:56.137+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20003.8462, "utc": "2026-12-15T14:43:56.177+00:00", "line": "---> Starting Networking"}
+{"host_mono": 20003.9674, "utc": "2026-12-15T14:43:56.298+00:00", "line": "---> Starting sshd"}
+{"host_mono": 20004.0079, "utc": "2026-12-15T14:43:56.339+00:00", "line": "---> Starting misc"}
+{"host_mono": 20004.0484, "utc": "2026-12-15T14:43:56.379+00:00", "line": ""}
+{"host_mono": 20004.0485, "utc": "2026-12-15T14:43:56.380+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 20004.0485, "utc": "2026-12-15T14:43:56.380+00:00", "line": ""}
+{"host_mono": 20004.0587, "utc": "2026-12-15T14:43:56.390+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 20004.0588, "utc": "2026-12-15T14:43:56.390+00:00", "line": "Startup complete"}
+{"host_mono": 20004.0689, "utc": "2026-12-15T14:43:56.400+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 20004.0791, "utc": "2026-12-15T14:43:56.410+00:00", "line": "honestwd: boot Tue Dec 15 14:43:55 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 20004.0893, "utc": "2026-12-15T14:43:56.420+00:00", "line": "[wdtd      1.058] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 20004.0894, "utc": "2026-12-15T14:43:56.420+00:00", "line": "[wdtd      1.061] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 20004.0895, "utc": "2026-12-15T14:43:56.421+00:00", "line": "[wdtd      1.064] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 20004.0996, "utc": "2026-12-15T14:43:56.431+00:00", "line": "[honestwd      1.068] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 20004.0997, "utc": "2026-12-15T14:43:56.431+00:00", "line": "[wdtd      1.069] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 20004.0997, "utc": "2026-12-15T14:43:56.431+00:00", "line": "[wdtd      1.069] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 20004.1099, "utc": "2026-12-15T14:43:56.441+00:00", "line": "[honestwd      1.070] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 20004.11, "utc": "2026-12-15T14:43:56.441+00:00", "line": "[honestwd      1.070] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 20004.11, "utc": "2026-12-15T14:43:56.441+00:00", "line": "[honestwd      1.071] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 20004.1101, "utc": "2026-12-15T14:43:56.441+00:00", "line": "[honestwd      1.072] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 20004.1101, "utc": "2026-12-15T14:43:56.441+00:00", "line": "[honestwd      1.074] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 20004.1203, "utc": "2026-12-15T14:43:56.451+00:00", "line": "[honestwd      1.075] REGISTER ctrl pid 405522"}
+{"host_mono": 20004.1206, "utc": "2026-12-15T14:43:56.452+00:00", "line": "[honestwd      1.075] REGISTER sensor pid 405525"}
+{"host_mono": 20004.1206, "utc": "2026-12-15T14:43:56.452+00:00", "line": "[honestwd      1.076] REGISTER comms pid 405526"}
+{"host_mono": 20004.1309, "utc": "2026-12-15T14:43:56.462+00:00", "line": "[honestwd      1.105] HEALTHY ctrl (progress 1)"}
+{"host_mono": 20004.1412, "utc": "2026-12-15T14:43:56.472+00:00", "line": "[honestwd      1.115] HEALTHY sensor (progress 1)"}
+{"host_mono": 20004.2229, "utc": "2026-12-15T14:43:56.554+00:00", "line": "[honestwd      1.195] HEALTHY comms (progress 1)"}
+{"host_mono": 20014.9319, "utc": "2026-12-15T14:44:07.263+00:00", "line": "[honestwd     11.908] MARK FAULT runaway fifo-max (from pid 782362)"}
+{"host_mono": 20017.9451, "utc": "2026-12-15T14:44:10.276+00:00", "line": ""}
+{"host_mono": 20017.9453, "utc": "2026-12-15T14:44:10.276+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 20017.9454, "utc": "2026-12-15T14:44:10.276+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 20017.9657, "utc": "2026-12-15T14:44:10.297+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 20017.976, "utc": "2026-12-15T14:44:10.307+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 20018.208, "utc": "2026-12-15T14:44:10.539+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 20018.2183, "utc": "2026-12-15T14:44:10.549+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 20018.4604, "utc": "2026-12-15T14:44:10.792+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 20018.4605, "utc": "2026-12-15T14:44:10.792+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 20018.793, "utc": "2026-12-15T14:44:11.124+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20018.7932, "utc": "2026-12-15T14:44:11.124+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 20018.8034, "utc": "2026-12-15T14:44:11.134+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 20018.8035, "utc": "2026-12-15T14:44:11.135+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 20018.8036, "utc": "2026-12-15T14:44:11.135+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 20018.8036, "utc": "2026-12-15T14:44:11.135+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20018.8441, "utc": "2026-12-15T14:44:11.175+00:00", "line": "---> Starting Networking"}
+{"host_mono": 20018.9756, "utc": "2026-12-15T14:44:11.307+00:00", "line": "---> Starting sshd"}
+{"host_mono": 20019.0162, "utc": "2026-12-15T14:44:11.347+00:00", "line": "---> Starting misc"}
+{"host_mono": 20019.0568, "utc": "2026-12-15T14:44:11.388+00:00", "line": ""}
+{"host_mono": 20019.0569, "utc": "2026-12-15T14:44:11.388+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 20019.057, "utc": "2026-12-15T14:44:11.388+00:00", "line": ""}
+{"host_mono": 20019.0672, "utc": "2026-12-15T14:44:11.398+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 20019.0673, "utc": "2026-12-15T14:44:11.398+00:00", "line": "Startup complete"}
+{"host_mono": 20019.0775, "utc": "2026-12-15T14:44:11.409+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 20019.0878, "utc": "2026-12-15T14:44:11.419+00:00", "line": "honestwd: boot Tue Dec 15 14:44:10 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 20019.098, "utc": "2026-12-15T14:44:11.429+00:00", "line": "[wdtd      1.119] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 20019.0981, "utc": "2026-12-15T14:44:11.429+00:00", "line": "[wdtd      1.122] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 20019.0982, "utc": "2026-12-15T14:44:11.429+00:00", "line": "[wdtd      1.125] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 20019.1083, "utc": "2026-12-15T14:44:11.439+00:00", "line": "[honestwd      1.130] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 20019.1084, "utc": "2026-12-15T14:44:11.439+00:00", "line": "[wdtd      1.131] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 20019.1084, "utc": "2026-12-15T14:44:11.439+00:00", "line": "[wdtd      1.131] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 20019.1186, "utc": "2026-12-15T14:44:11.450+00:00", "line": "[honestwd      1.132] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 20019.1187, "utc": "2026-12-15T14:44:11.450+00:00", "line": "[honestwd      1.132] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 20019.1187, "utc": "2026-12-15T14:44:11.450+00:00", "line": "[honestwd      1.133] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 20019.1187, "utc": "2026-12-15T14:44:11.450+00:00", "line": "[honestwd      1.135] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 20019.1291, "utc": "2026-12-15T14:44:11.460+00:00", "line": "[honestwd      1.136] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 20019.1293, "utc": "2026-12-15T14:44:11.460+00:00", "line": "[honestwd      1.137] REGISTER ctrl pid 405522"}
+{"host_mono": 20019.1293, "utc": "2026-12-15T14:44:11.460+00:00", "line": "[honestwd      1.138] REGISTER sensor pid 405525"}
+{"host_mono": 20019.1294, "utc": "2026-12-15T14:44:11.460+00:00", "line": "[honestwd      1.138] REGISTER comms pid 405526"}
+{"host_mono": 20019.1395, "utc": "2026-12-15T14:44:11.471+00:00", "line": "[honestwd      1.168] HEALTHY ctrl (progress 1)"}
+{"host_mono": 20019.1499, "utc": "2026-12-15T14:44:11.481+00:00", "line": "[honestwd      1.178] HEALTHY sensor (progress 1)"}
+{"host_mono": 20019.2317, "utc": "2026-12-15T14:44:11.563+00:00", "line": "[honestwd      1.258] HEALTHY comms (progress 1)"}
+{"host_mono": 20029.9113, "utc": "2026-12-15T14:44:22.242+00:00", "line": "[honestwd     11.938] MARK FAULT killsup honestwd (from pid 733210)"}
+{"host_mono": 20029.9116, "utc": "2026-12-15T14:44:22.243+00:00", "line": "[wdtd     11.940] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 20032.9563, "utc": "2026-12-15T14:44:25.287+00:00", "line": ""}
+{"host_mono": 20032.9564, "utc": "2026-12-15T14:44:25.288+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 20032.9565, "utc": "2026-12-15T14:44:25.288+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 20032.9868, "utc": "2026-12-15T14:44:25.318+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 20032.987, "utc": "2026-12-15T14:44:25.318+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 20033.2088, "utc": "2026-12-15T14:44:25.540+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 20033.219, "utc": "2026-12-15T14:44:25.550+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 20033.4712, "utc": "2026-12-15T14:44:25.802+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 20033.4713, "utc": "2026-12-15T14:44:25.802+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 20033.804, "utc": "2026-12-15T14:44:26.135+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20033.8041, "utc": "2026-12-15T14:44:26.135+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 20033.8143, "utc": "2026-12-15T14:44:26.145+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 20033.8144, "utc": "2026-12-15T14:44:26.145+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 20033.8145, "utc": "2026-12-15T14:44:26.146+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 20033.8145, "utc": "2026-12-15T14:44:26.146+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20033.8549, "utc": "2026-12-15T14:44:26.186+00:00", "line": "---> Starting Networking"}
+{"host_mono": 20033.9863, "utc": "2026-12-15T14:44:26.317+00:00", "line": "---> Starting sshd"}
+{"host_mono": 20034.0268, "utc": "2026-12-15T14:44:26.358+00:00", "line": "---> Starting misc"}
+{"host_mono": 20034.0573, "utc": "2026-12-15T14:44:26.388+00:00", "line": ""}
+{"host_mono": 20034.0574, "utc": "2026-12-15T14:44:26.388+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 20034.0575, "utc": "2026-12-15T14:44:26.389+00:00", "line": ""}
+{"host_mono": 20034.0778, "utc": "2026-12-15T14:44:26.409+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 20034.0779, "utc": "2026-12-15T14:44:26.409+00:00", "line": "Startup complete"}
+{"host_mono": 20034.0881, "utc": "2026-12-15T14:44:26.419+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 20034.0983, "utc": "2026-12-15T14:44:26.429+00:00", "line": "honestwd: boot Tue Dec 15 14:44:25 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 20034.0984, "utc": "2026-12-15T14:44:26.429+00:00", "line": "[wdtd      1.113] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 20034.1086, "utc": "2026-12-15T14:44:26.440+00:00", "line": "[wdtd      1.116] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 20034.1086, "utc": "2026-12-15T14:44:26.440+00:00", "line": "[wdtd      1.119] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 20034.1087, "utc": "2026-12-15T14:44:26.440+00:00", "line": "[honestwd      1.124] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 20034.1188, "utc": "2026-12-15T14:44:26.450+00:00", "line": "[wdtd      1.124] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 20034.1189, "utc": "2026-12-15T14:44:26.450+00:00", "line": "[wdtd      1.125] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 20034.1189, "utc": "2026-12-15T14:44:26.450+00:00", "line": "[honestwd      1.125] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 20034.1204, "utc": "2026-12-15T14:44:26.452+00:00", "line": "[honestwd      1.126] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 20034.1307, "utc": "2026-12-15T14:44:26.462+00:00", "line": "[honestwd      1.127] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 20034.1308, "utc": "2026-12-15T14:44:26.462+00:00", "line": "[honestwd      1.128] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 20034.1309, "utc": "2026-12-15T14:44:26.462+00:00", "line": "[honestwd      1.130] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 20034.1309, "utc": "2026-12-15T14:44:26.462+00:00", "line": "[honestwd      1.130] REGISTER ctrl pid 405522"}
+{"host_mono": 20034.1309, "utc": "2026-12-15T14:44:26.462+00:00", "line": "[honestwd      1.131] REGISTER sensor pid 405525"}
+{"host_mono": 20034.131, "utc": "2026-12-15T14:44:26.462+00:00", "line": "[honestwd      1.132] REGISTER comms pid 405526"}
+{"host_mono": 20034.1513, "utc": "2026-12-15T14:44:26.482+00:00", "line": "[honestwd      1.161] HEALTHY ctrl (progress 1)"}
+{"host_mono": 20034.1618, "utc": "2026-12-15T14:44:26.493+00:00", "line": "[honestwd      1.171] HEALTHY sensor (progress 1)"}
+{"host_mono": 20034.2331, "utc": "2026-12-15T14:44:26.564+00:00", "line": "[honestwd      1.251] HEALTHY comms (progress 1)"}
+{"host_mono": 20044.9218, "utc": "2026-12-15T14:44:37.253+00:00", "line": "[honestwd     11.937] MARK FAULT killsup honestwd (from pid 716826)"}
+{"host_mono": 20044.922, "utc": "2026-12-15T14:44:37.253+00:00", "line": "[wdtd     11.939] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 20047.9573, "utc": "2026-12-15T14:44:40.288+00:00", "line": ""}
+{"host_mono": 20047.9574, "utc": "2026-12-15T14:44:40.289+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 20047.9575, "utc": "2026-12-15T14:44:40.289+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 20047.9878, "utc": "2026-12-15T14:44:40.319+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 20047.9879, "utc": "2026-12-15T14:44:40.319+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 20048.2098, "utc": "2026-12-15T14:44:40.541+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 20048.22, "utc": "2026-12-15T14:44:40.551+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 20048.4621, "utc": "2026-12-15T14:44:40.793+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 20048.4622, "utc": "2026-12-15T14:44:40.793+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 20048.8857, "utc": "2026-12-15T14:44:41.217+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20048.8858, "utc": "2026-12-15T14:44:41.217+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 20048.8859, "utc": "2026-12-15T14:44:41.217+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 20048.8859, "utc": "2026-12-15T14:44:41.217+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 20048.886, "utc": "2026-12-15T14:44:41.217+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 20048.8961, "utc": "2026-12-15T14:44:41.227+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20048.9366, "utc": "2026-12-15T14:44:41.268+00:00", "line": "---> Starting Networking"}
+{"host_mono": 20049.0782, "utc": "2026-12-15T14:44:41.409+00:00", "line": "---> Starting sshd"}
+{"host_mono": 20049.1187, "utc": "2026-12-15T14:44:41.450+00:00", "line": "---> Starting misc"}
+{"host_mono": 20049.1492, "utc": "2026-12-15T14:44:41.480+00:00", "line": ""}
+{"host_mono": 20049.1493, "utc": "2026-12-15T14:44:41.480+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 20049.1493, "utc": "2026-12-15T14:44:41.480+00:00", "line": ""}
+{"host_mono": 20049.1595, "utc": "2026-12-15T14:44:41.491+00:00", "line": "\u001b[?7hProcess count:23"}
+{"host_mono": 20049.1596, "utc": "2026-12-15T14:44:41.491+00:00", "line": "Startup complete"}
+{"host_mono": 20049.1698, "utc": "2026-12-15T14:44:41.501+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 20049.18, "utc": "2026-12-15T14:44:41.511+00:00", "line": "honestwd: boot Tue Dec 15 14:44:40 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 20049.1801, "utc": "2026-12-15T14:44:41.511+00:00", "line": "[wdtd      1.196] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 20049.1903, "utc": "2026-12-15T14:44:41.521+00:00", "line": "[wdtd      1.199] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 20049.1904, "utc": "2026-12-15T14:44:41.521+00:00", "line": "[wdtd      1.202] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 20049.1904, "utc": "2026-12-15T14:44:41.521+00:00", "line": "[honestwd      1.207] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 20049.2005, "utc": "2026-12-15T14:44:41.532+00:00", "line": "[wdtd      1.207] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 20049.2006, "utc": "2026-12-15T14:44:41.532+00:00", "line": "[wdtd      1.208] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 20049.2108, "utc": "2026-12-15T14:44:41.542+00:00", "line": "[honestwd      1.208] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 20049.2109, "utc": "2026-12-15T14:44:41.542+00:00", "line": "[honestwd      1.208] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 20049.2109, "utc": "2026-12-15T14:44:41.542+00:00", "line": "[honestwd      1.209] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 20049.211, "utc": "2026-12-15T14:44:41.542+00:00", "line": "[honestwd      1.211] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 20049.2111, "utc": "2026-12-15T14:44:41.542+00:00", "line": "[honestwd      1.212] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 20049.2112, "utc": "2026-12-15T14:44:41.542+00:00", "line": "[honestwd      1.213] REGISTER ctrl pid 405522"}
+{"host_mono": 20049.2215, "utc": "2026-12-15T14:44:41.553+00:00", "line": "[honestwd      1.214] REGISTER sensor pid 405525"}
+{"host_mono": 20049.2218, "utc": "2026-12-15T14:44:41.553+00:00", "line": "[honestwd      1.215] REGISTER comms pid 405526"}
+{"host_mono": 20049.2319, "utc": "2026-12-15T14:44:41.563+00:00", "line": "[honestwd      1.244] HEALTHY ctrl (progress 1)"}
+{"host_mono": 20049.2422, "utc": "2026-12-15T14:44:41.573+00:00", "line": "[honestwd      1.254] HEALTHY sensor (progress 1)"}
+{"host_mono": 20049.3232, "utc": "2026-12-15T14:44:41.654+00:00", "line": "[honestwd      1.334] HEALTHY comms (progress 1)"}
+{"host_mono": 20060.0452, "utc": "2026-12-15T14:44:52.376+00:00", "line": "[honestwd     12.054] MARK FAULT killsup honestwd (from pid 733209)"}
+{"host_mono": 20060.0454, "utc": "2026-12-15T14:44:52.376+00:00", "line": "[wdtd     12.056] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 20063.0503, "utc": "2026-12-15T14:44:55.381+00:00", "line": ""}
+{"host_mono": 20063.0504, "utc": "2026-12-15T14:44:55.381+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 20063.0504, "utc": "2026-12-15T14:44:55.381+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 20063.0706, "utc": "2026-12-15T14:44:55.402+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 20063.0707, "utc": "2026-12-15T14:44:55.402+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 20063.2119, "utc": "2026-12-15T14:44:55.543+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 20063.212, "utc": "2026-12-15T14:44:55.543+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 20063.4641, "utc": "2026-12-15T14:44:55.795+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 20063.4642, "utc": "2026-12-15T14:44:55.795+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 20063.8272, "utc": "2026-12-15T14:44:56.158+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20063.8273, "utc": "2026-12-15T14:44:56.158+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 20063.8274, "utc": "2026-12-15T14:44:56.158+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 20063.8274, "utc": "2026-12-15T14:44:56.159+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 20063.8275, "utc": "2026-12-15T14:44:56.159+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 20063.8377, "utc": "2026-12-15T14:44:56.169+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20063.8782, "utc": "2026-12-15T14:44:56.209+00:00", "line": "---> Starting Networking"}
+{"host_mono": 20063.9995, "utc": "2026-12-15T14:44:56.331+00:00", "line": "---> Starting sshd"}
+{"host_mono": 20064.04, "utc": "2026-12-15T14:44:56.371+00:00", "line": "---> Starting misc"}
+{"host_mono": 20064.0704, "utc": "2026-12-15T14:44:56.402+00:00", "line": ""}
+{"host_mono": 20064.0705, "utc": "2026-12-15T14:44:56.402+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 20064.0706, "utc": "2026-12-15T14:44:56.402+00:00", "line": ""}
+{"host_mono": 20064.0908, "utc": "2026-12-15T14:44:56.422+00:00", "line": "\u001b[?7hProcess count:24"}
+{"host_mono": 20064.0909, "utc": "2026-12-15T14:44:56.422+00:00", "line": "Startup complete"}
+{"host_mono": 20064.091, "utc": "2026-12-15T14:44:56.422+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 20064.1011, "utc": "2026-12-15T14:44:56.432+00:00", "line": "honestwd: boot Tue Dec 15 14:44:55 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 20064.1112, "utc": "2026-12-15T14:44:56.442+00:00", "line": "[wdtd      1.033] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 20064.1113, "utc": "2026-12-15T14:44:56.442+00:00", "line": "[wdtd      1.036] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 20064.1114, "utc": "2026-12-15T14:44:56.442+00:00", "line": "[wdtd      1.038] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 20064.1215, "utc": "2026-12-15T14:44:56.453+00:00", "line": "[honestwd      1.043] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 20064.1216, "utc": "2026-12-15T14:44:56.453+00:00", "line": "[wdtd      1.044] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 20064.1317, "utc": "2026-12-15T14:44:56.463+00:00", "line": "[wdtd      1.044] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 20064.1318, "utc": "2026-12-15T14:44:56.463+00:00", "line": "[honestwd      1.045] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 20064.1318, "utc": "2026-12-15T14:44:56.463+00:00", "line": "[honestwd      1.045] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 20064.1318, "utc": "2026-12-15T14:44:56.463+00:00", "line": "[honestwd      1.046] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 20064.142, "utc": "2026-12-15T14:44:56.473+00:00", "line": "[honestwd      1.047] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 20064.1421, "utc": "2026-12-15T14:44:56.473+00:00", "line": "[honestwd      1.049] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 20064.1422, "utc": "2026-12-15T14:44:56.473+00:00", "line": "[honestwd      1.050] REGISTER ctrl pid 405522"}
+{"host_mono": 20064.1422, "utc": "2026-12-15T14:44:56.473+00:00", "line": "[honestwd      1.050] REGISTER sensor pid 405525"}
+{"host_mono": 20064.1422, "utc": "2026-12-15T14:44:56.473+00:00", "line": "[honestwd      1.051] REGISTER comms pid 405526"}
+{"host_mono": 20064.1525, "utc": "2026-12-15T14:44:56.484+00:00", "line": "[honestwd      1.080] HEALTHY ctrl (progress 1)"}
+{"host_mono": 20064.1627, "utc": "2026-12-15T14:44:56.494+00:00", "line": "[honestwd      1.090] HEALTHY sensor (progress 1)"}
+{"host_mono": 20064.2445, "utc": "2026-12-15T14:44:56.576+00:00", "line": "[honestwd      1.170] HEALTHY comms (progress 1)"}
+{"host_mono": 20074.9672, "utc": "2026-12-15T14:45:07.298+00:00", "line": "[honestwd     11.887] MARK FAULT killsup honestwd (from pid 733210)"}
+{"host_mono": 20074.9673, "utc": "2026-12-15T14:45:07.298+00:00", "line": "[wdtd     11.889] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 20077.9701, "utc": "2026-12-15T14:45:10.301+00:00", "line": ""}
+{"host_mono": 20077.9702, "utc": "2026-12-15T14:45:10.301+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 20077.9702, "utc": "2026-12-15T14:45:10.301+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 20077.9905, "utc": "2026-12-15T14:45:10.322+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 20077.9906, "utc": "2026-12-15T14:45:10.322+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 20078.2124, "utc": "2026-12-15T14:45:10.543+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 20078.2125, "utc": "2026-12-15T14:45:10.544+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 20078.4653, "utc": "2026-12-15T14:45:10.796+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 20078.4654, "utc": "2026-12-15T14:45:10.796+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 20078.8182, "utc": "2026-12-15T14:45:11.149+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20078.8284, "utc": "2026-12-15T14:45:11.159+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 20078.8285, "utc": "2026-12-15T14:45:11.160+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 20078.8285, "utc": "2026-12-15T14:45:11.160+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 20078.8285, "utc": "2026-12-15T14:45:11.160+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 20078.8286, "utc": "2026-12-15T14:45:11.160+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20078.869, "utc": "2026-12-15T14:45:11.200+00:00", "line": "---> Starting Networking"}
+{"host_mono": 20079.0003, "utc": "2026-12-15T14:45:11.331+00:00", "line": "---> Starting sshd"}
+{"host_mono": 20079.0408, "utc": "2026-12-15T14:45:11.372+00:00", "line": "---> Starting misc"}
+{"host_mono": 20079.0711, "utc": "2026-12-15T14:45:11.402+00:00", "line": ""}
+{"host_mono": 20079.0713, "utc": "2026-12-15T14:45:11.402+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 20079.0713, "utc": "2026-12-15T14:45:11.402+00:00", "line": ""}
+{"host_mono": 20079.0815, "utc": "2026-12-15T14:45:11.413+00:00", "line": "\u001b[?7hProcess count:24"}
+{"host_mono": 20079.0815, "utc": "2026-12-15T14:45:11.413+00:00", "line": "Startup complete"}
+{"host_mono": 20079.0917, "utc": "2026-12-15T14:45:11.423+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 20079.1019, "utc": "2026-12-15T14:45:11.433+00:00", "line": "honestwd: boot Tue Dec 15 14:45:10 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 20079.1121, "utc": "2026-12-15T14:45:11.443+00:00", "line": "[wdtd      1.110] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 20079.1122, "utc": "2026-12-15T14:45:11.443+00:00", "line": "[wdtd      1.113] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 20079.1122, "utc": "2026-12-15T14:45:11.443+00:00", "line": "[wdtd      1.116] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 20079.1224, "utc": "2026-12-15T14:45:11.453+00:00", "line": "[honestwd      1.122] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 20079.1224, "utc": "2026-12-15T14:45:11.453+00:00", "line": "[wdtd      1.122] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 20079.1225, "utc": "2026-12-15T14:45:11.454+00:00", "line": "[wdtd      1.122] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 20079.1326, "utc": "2026-12-15T14:45:11.464+00:00", "line": "[honestwd      1.123] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 20079.1327, "utc": "2026-12-15T14:45:11.464+00:00", "line": "[honestwd      1.123] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 20079.1327, "utc": "2026-12-15T14:45:11.464+00:00", "line": "[honestwd      1.124] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 20079.1327, "utc": "2026-12-15T14:45:11.464+00:00", "line": "[honestwd      1.126] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 20079.1328, "utc": "2026-12-15T14:45:11.464+00:00", "line": "[honestwd      1.127] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 20079.1429, "utc": "2026-12-15T14:45:11.474+00:00", "line": "[honestwd      1.128] REGISTER ctrl pid 405522"}
+{"host_mono": 20079.1431, "utc": "2026-12-15T14:45:11.474+00:00", "line": "[honestwd      1.129] REGISTER sensor pid 405525"}
+{"host_mono": 20079.1431, "utc": "2026-12-15T14:45:11.474+00:00", "line": "[honestwd      1.130] REGISTER comms pid 405526"}
+{"host_mono": 20079.1533, "utc": "2026-12-15T14:45:11.484+00:00", "line": "[honestwd      1.158] HEALTHY ctrl (progress 1)"}
+{"host_mono": 20079.1637, "utc": "2026-12-15T14:45:11.495+00:00", "line": "[honestwd      1.168] HEALTHY sensor (progress 1)"}
+{"host_mono": 20079.2454, "utc": "2026-12-15T14:45:11.576+00:00", "line": "[honestwd      1.248] HEALTHY comms (progress 1)"}
+{"host_mono": 20089.9389, "utc": "2026-12-15T14:45:22.270+00:00", "line": "[honestwd     11.939] MARK FAULT killsup honestwd (from pid 815130)"}
+{"host_mono": 20089.9391, "utc": "2026-12-15T14:45:22.270+00:00", "line": "[wdtd     11.941] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms"}
+{"host_mono": 20092.9704, "utc": "2026-12-15T14:45:25.302+00:00", "line": ""}
+{"host_mono": 20092.9706, "utc": "2026-12-15T14:45:25.302+00:00", "line": "non UEFI or UEFI+CSM boot"}
+{"host_mono": 20092.9707, "utc": "2026-12-15T14:45:25.302+00:00", "line": "ACPI table not found (0x4746434d)"}
+{"host_mono": 20092.991, "utc": "2026-12-15T14:45:25.322+00:00", "line": "System behaves poorly without PCID support."}
+{"host_mono": 20093.0013, "utc": "2026-12-15T14:45:25.332+00:00", "line": "overriding mask for controller 2, vector_base 0"}
+{"host_mono": 20093.2131, "utc": "2026-12-15T14:45:25.544+00:00", "line": "---> Starting slogger2"}
+{"host_mono": 20093.2132, "utc": "2026-12-15T14:45:25.544+00:00", "line": "---> Starting PCI Services"}
+{"host_mono": 20093.4654, "utc": "2026-12-15T14:45:25.796+00:00", "line": "\u0011---> Starting fsevmgr"}
+{"host_mono": 20093.4655, "utc": "2026-12-15T14:45:25.797+00:00", "line": "# ---> Starting devb"}
+{"host_mono": 20093.8385, "utc": "2026-12-15T14:45:26.170+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20093.8386, "utc": "2026-12-15T14:45:26.170+00:00", "line": "Path=0 - Intel 82371SB"}
+{"host_mono": 20093.8387, "utc": "2026-12-15T14:45:26.170+00:00", "line": " target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+"}
+{"host_mono": 20093.8387, "utc": "2026-12-15T14:45:26.170+00:00", "line": "Path=1 - Intel 82371SB"}
+{"host_mono": 20093.8388, "utc": "2026-12-15T14:45:26.170+00:00", "line": " target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+"}
+{"host_mono": 20093.8389, "utc": "2026-12-15T14:45:26.170+00:00", "line": "---> Mounting file systems"}
+{"host_mono": 20093.8793, "utc": "2026-12-15T14:45:26.210+00:00", "line": "---> Starting Networking"}
+{"host_mono": 20094.0107, "utc": "2026-12-15T14:45:26.342+00:00", "line": "---> Starting sshd"}
+{"host_mono": 20094.0513, "utc": "2026-12-15T14:45:26.382+00:00", "line": "---> Starting misc"}
+{"host_mono": 20094.0817, "utc": "2026-12-15T14:45:26.413+00:00", "line": ""}
+{"host_mono": 20094.0818, "utc": "2026-12-15T14:45:26.413+00:00", "line": "To exit QEMU, type <ctrl>a x"}
+{"host_mono": 20094.0818, "utc": "2026-12-15T14:45:26.413+00:00", "line": ""}
+{"host_mono": 20094.1021, "utc": "2026-12-15T14:45:26.433+00:00", "line": "\u001b[?7hProcess count:24"}
+{"host_mono": 20094.1022, "utc": "2026-12-15T14:45:26.433+00:00", "line": "Startup complete"}
+{"host_mono": 20094.1123, "utc": "2026-12-15T14:45:26.443+00:00", "line": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+{"host_mono": 20094.1124, "utc": "2026-12-15T14:45:26.443+00:00", "line": "honestwd: boot Tue Dec 15 14:45:25 UTC 2026 mode=honest backend=esb"}
+{"host_mono": 20094.1225, "utc": "2026-12-15T14:45:26.454+00:00", "line": "[wdtd      1.123] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00"}
+{"host_mono": 20094.1226, "utc": "2026-12-15T14:45:26.454+00:00", "line": "[wdtd      1.126] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG"}
+{"host_mono": 20094.1327, "utc": "2026-12-15T14:45:26.464+00:00", "line": "[wdtd      1.129] /dev/wdt0 ready (disarmed until an owner sends START)"}
+{"host_mono": 20094.1328, "utc": "2026-12-15T14:45:26.464+00:00", "line": "[honestwd      1.134] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)"}
+{"host_mono": 20094.1429, "utc": "2026-12-15T14:45:26.474+00:00", "line": "[wdtd      1.135] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03"}
+{"host_mono": 20094.143, "utc": "2026-12-15T14:45:26.474+00:00", "line": "[wdtd      1.135] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)"}
+{"host_mono": 20094.1431, "utc": "2026-12-15T14:45:26.474+00:00", "line": "[honestwd      1.136] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts"}
+{"host_mono": 20094.1533, "utc": "2026-12-15T14:45:26.484+00:00", "line": "[honestwd      1.136] POLICY crash-loop = 3 restarts within 3000 ms, then escalate"}
+{"host_mono": 20094.1534, "utc": "2026-12-15T14:45:26.484+00:00", "line": "[honestwd      1.137] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz"}
+{"host_mono": 20094.1534, "utc": "2026-12-15T14:45:26.485+00:00", "line": "[honestwd      1.139] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz"}
+{"host_mono": 20094.1535, "utc": "2026-12-15T14:45:26.485+00:00", "line": "[honestwd      1.140] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz"}
+{"host_mono": 20094.1535, "utc": "2026-12-15T14:45:26.485+00:00", "line": "[honestwd      1.141] REGISTER ctrl pid 405522"}
+{"host_mono": 20094.1638, "utc": "2026-12-15T14:45:26.495+00:00", "line": "[honestwd      1.142] REGISTER sensor pid 405525"}
+{"host_mono": 20094.1639, "utc": "2026-12-15T14:45:26.495+00:00", "line": "[honestwd      1.143] REGISTER comms pid 405526"}
+{"host_mono": 20094.1742, "utc": "2026-12-15T14:45:26.505+00:00", "line": "[honestwd      1.173] HEALTHY ctrl (progress 1)"}
+{"host_mono": 20094.1846, "utc": "2026-12-15T14:45:26.516+00:00", "line": "[honestwd      1.183] HEALTHY sensor (progress 1)"}
+{"host_mono": 20094.2662, "utc": "2026-12-15T14:45:26.597+00:00", "line": "[honestwd      1.263] HEALTHY comms (progress 1)"}

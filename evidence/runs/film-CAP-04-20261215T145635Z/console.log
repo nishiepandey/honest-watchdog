@@ -1,0 +1,104 @@
+2026-12-15T14:56:50.687034Z 20778.355459 | [honestwd     65.587] MARK FAULT crashloop ctrl (from pid 753694)
+2026-12-15T14:56:50.987980Z 20778.656407 | [honestwd     65.885] DISCONNECT ctrl (process gone)
+2026-12-15T14:56:50.988175Z 20778.656606 | [honestwd     65.939] EXIT ctrl pid 405522 signal 11
+2026-12-15T14:56:50.988252Z 20778.656683 | [honestwd     65.940] DETECT ctrl: ctrl died (progress age 360 ms, deadline 300 ms)
+2026-12-15T14:56:50.988331Z 20778.656761 | [honestwd     65.941] RESTART ctrl -> pid 778258 (restart #1)
+2026-12-15T14:56:50.988398Z 20778.656829 | [honestwd     65.942] REGISTER ctrl pid 778258
+2026-12-15T14:56:51.088767Z 20778.757194 | [honestwd     65.959] HEALTHY ctrl (progress 1)
+2026-12-15T14:56:51.289538Z 20778.957964 | [honestwd     66.236] DISCONNECT ctrl (process gone)
+2026-12-15T14:56:51.289779Z 20778.958210 | [honestwd     66.239] EXIT ctrl pid 778258 signal 11
+2026-12-15T14:56:51.290099Z 20778.958529 | [honestwd     66.239] DETECT ctrl: ctrl died (progress age 140 ms, deadline 300 ms)
+2026-12-15T14:56:51.290233Z 20778.958664 | [honestwd     66.241] RESTART ctrl -> pid 782354 (restart #2)
+2026-12-15T14:56:51.290357Z 20778.958788 | [honestwd     66.242] REGISTER ctrl pid 782354
+2026-12-15T14:56:51.290469Z 20778.958899 | [honestwd     66.258] HEALTHY ctrl (progress 1)
+2026-12-15T14:56:51.691400Z 20779.359826 | [honestwd     66.629] DISCONNECT ctrl (process gone)
+2026-12-15T14:56:51.691682Z 20779.360112 | [honestwd     66.639] EXIT ctrl pid 782354 signal 11
+2026-12-15T14:56:51.691823Z 20779.360253 | [honestwd     66.640] DETECT ctrl: ctrl died (progress age 241 ms, deadline 300 ms)
+2026-12-15T14:56:51.691948Z 20779.360379 | [honestwd     66.641] RESTART ctrl -> pid 786450 (restart #3)
+2026-12-15T14:56:51.692072Z 20779.360502 | [honestwd     66.642] REGISTER ctrl pid 786450
+2026-12-15T14:56:51.692312Z 20779.360742 | [honestwd     66.658] HEALTHY ctrl (progress 1)
+2026-12-15T14:56:51.993014Z 20779.661441 | [honestwd     66.913] DISCONNECT ctrl (process gone)
+2026-12-15T14:56:51.993285Z 20779.661715 | [honestwd     66.939] EXIT ctrl pid 786450 signal 11
+2026-12-15T14:56:51.993417Z 20779.661847 | [honestwd     66.940] ESCALATE ctrl: 3 restarts in 60s, still dying
+2026-12-15T14:56:52.093888Z 20779.762314 | [honestwd     66.983] WITHHOLD kicks permanently; hardware reset in <= 2998 ms
+2026-12-15T14:56:52.094077Z 20779.762507 | [honestwd     66.984] NO-KICK: not every task proved progress
+2026-12-15T14:56:54.999372Z 20782.667799 | non UEFI or UEFI+CSM boot
+2026-12-15T14:56:54.999568Z 20782.667998 | ACPI table not found (0x4746434d)
+2026-12-15T14:56:54.999679Z 20782.668110 | System behaves poorly without PCID support.
+2026-12-15T14:56:54.999756Z 20782.668187 | overriding mask for controller 2, vector_base 0
+2026-12-15T14:56:55.601052Z 20783.269479 | ---> Starting slogger2
+2026-12-15T14:56:55.601254Z 20783.269685 | ---> Starting PCI Services
+2026-12-15T14:56:55.902429Z 20783.570855 | ---> Starting fsevmgr
+2026-12-15T14:56:55.902648Z 20783.571079 | # ---> Starting devb
+2026-12-15T14:56:56.303506Z 20783.971932 | ---> Mounting file systems
+2026-12-15T14:56:56.303715Z 20783.972146 | Path=0 - Intel 82371SB
+2026-12-15T14:56:56.303786Z 20783.972217 |  target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+2026-12-15T14:56:56.303850Z 20783.972281 | Path=1 - Intel 82371SB
+2026-12-15T14:56:56.303910Z 20783.972341 |  target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+2026-12-15T14:56:56.303970Z 20783.972401 | ---> Mounting file systems
+2026-12-15T14:56:56.304041Z 20783.972472 | ---> Starting Networking
+2026-12-15T14:56:56.504765Z 20784.173193 | ---> Starting sshd
+2026-12-15T14:56:56.605239Z 20784.273664 | ---> Starting misc
+2026-12-15T14:56:56.605457Z 20784.273887 | To exit QEMU, type <ctrl>a x
+2026-12-15T14:56:56.605775Z 20784.274204 | [?7hProcess count:23
+2026-12-15T14:56:56.706132Z 20784.374559 | Startup complete
+2026-12-15T14:56:56.706365Z 20784.374795 | QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+2026-12-15T14:56:56.706461Z 20784.374892 | honestwd: boot Tue Dec 15 14:56:56 UTC 2026 mode=honest backend=esb
+2026-12-15T14:56:56.706665Z 20784.375096 | [wdtd      1.682] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+2026-12-15T14:56:56.707441Z 20784.375871 | [wdtd      1.685] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+2026-12-15T14:56:56.708153Z 20784.376581 | [wdtd      1.688] /dev/wdt0 ready (disarmed until an owner sends START)
+2026-12-15T14:56:56.708262Z 20784.376693 | [honestwd      1.694] BOOT previous reset: WATCHDOG: ctrl: 3 restarts in 60s, still dying
+2026-12-15T14:56:56.708358Z 20784.376789 | [wdtd      1.695] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+2026-12-15T14:56:56.708441Z 20784.376872 | [wdtd      1.695] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+2026-12-15T14:56:56.708521Z 20784.376952 | [honestwd      1.695] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode HONEST (kicks only on progress), period 100 ms, max 3 restarts
+2026-12-15T14:56:56.708934Z 20784.377364 | [honestwd      1.696] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+2026-12-15T14:56:56.709065Z 20784.377496 | [honestwd      1.697] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+2026-12-15T14:56:56.709205Z 20784.377636 | [honestwd      1.699] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+2026-12-15T14:56:56.709347Z 20784.377777 | [honestwd      1.700] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+2026-12-15T14:56:56.709999Z 20784.378428 | [honestwd      1.701] REGISTER ctrl pid 405522
+2026-12-15T14:56:56.710883Z 20784.379312 | [honestwd      1.702] REGISTER sensor pid 405525
+2026-12-15T14:56:56.711011Z 20784.379442 | [honestwd      1.703] REGISTER comms pid 405526
+2026-12-15T14:56:56.711115Z 20784.379546 | [honestwd      1.732] HEALTHY ctrl (progress 1)
+2026-12-15T14:56:56.711217Z 20784.379647 | [honestwd      1.743] HEALTHY sensor (progress 1)
+2026-12-15T14:56:56.811647Z 20784.480071 | [honestwd      1.822] HEALTHY comms (progress 1)
+2026-12-15T14:59:46.850478Z 20954.518905 | [honestwd    171.853] MARK FAULT killsup honestwd (from pid 733214)
+2026-12-15T14:59:46.850730Z 20954.519161 | [wdtd    171.855] owner closed /dev/wdt0 while ARMED: nobody can kick now; hardware reset in <= 2998 ms
+2026-12-15T14:59:49.855689Z 20957.524115 | non UEFI or UEFI+CSM boot
+2026-12-15T14:59:49.855916Z 20957.524346 | ACPI table not found (0x4746434d)
+2026-12-15T14:59:49.856033Z 20957.524463 | System behaves poorly without PCID support.
+2026-12-15T14:59:49.856149Z 20957.524579 | overriding mask for controller 2, vector_base 0
+2026-12-15T14:59:50.557665Z 20958.226092 | ---> Starting slogger2
+2026-12-15T14:59:50.557884Z 20958.226314 | ---> Starting PCI Services
+2026-12-15T14:59:50.858576Z 20958.526996 | ---> Starting fsevmgr
+2026-12-15T14:59:50.858756Z 20958.527186 | # ---> Starting devb
+2026-12-15T14:59:51.259577Z 20958.927993 | ---> Mounting file systems
+2026-12-15T14:59:51.259803Z 20958.928234 | Path=0 - Intel 82371SB
+2026-12-15T14:59:51.260012Z 20958.928441 |  target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+2026-12-15T14:59:51.260143Z 20958.928573 | Path=1 - Intel 82371SB
+2026-12-15T14:59:51.260267Z 20958.928697 |  target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+2026-12-15T14:59:51.260363Z 20958.928794 | ---> Mounting file systems
+2026-12-15T14:59:51.360873Z 20959.029303 | ---> Starting Networking
+2026-12-15T14:59:51.461347Z 20959.129774 | ---> Starting sshd
+2026-12-15T14:59:51.561898Z 20959.230323 | ---> Starting misc
+2026-12-15T14:59:51.562119Z 20959.230548 | To exit QEMU, type <ctrl>a x
+2026-12-15T14:59:51.562223Z 20959.230654 | [?7hProcess count:23
+2026-12-15T14:59:51.562405Z 20959.230835 | Startup complete
+2026-12-15T14:59:51.562500Z 20959.230931 | QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+2026-12-15T14:59:51.662829Z 20959.331257 | honestwd: boot Tue Dec 15 14:59:51 UTC 2026 mode=naive backend=esb
+2026-12-15T14:59:51.663042Z 20959.331473 | [wdtd      1.736] esb: config 0x60 <- 0x0003 (16-bit cycle), lock 0x68 <- 0x00 (8-bit cycle), lock now 0x00
+2026-12-15T14:59:51.663599Z 20959.332027 | [wdtd      1.739] esb: found 8086:25ab at bdf 0x20, BAR0 mem 0xfeb82000 size 16, boot cause WATCHDOG
+2026-12-15T14:59:51.663724Z 20959.332155 | [wdtd      1.742] /dev/wdt0 ready (disarmed until an owner sends START)
+2026-12-15T14:59:51.663802Z 20959.332232 | [honestwd      1.749] BOOT previous reset: WATCHDOG: no last words (supervisor could not run)
+2026-12-15T14:59:51.663894Z 20959.332325 | [wdtd      1.749] esb: lock 0x68 <- 0x03 (8-bit cycle), register now 0x03
+2026-12-15T14:59:51.663966Z 20959.332397 | [wdtd      1.750] ARMED backend=i6300esb timeout=2998 ms owner pid 282643 (no way out until reset)
+2026-12-15T14:59:51.664035Z 20959.332465 | [honestwd      1.750] ARMED hardware watchdog: Intel 6300ESB (PCI), timeout 2998 ms, mode NAIVE (kicks on a timer), period 100 ms, max 3 restarts
+2026-12-15T14:59:51.664116Z 20959.332547 | [honestwd      1.751] POLICY crash-loop = 3 restarts within 60000 ms, then escalate
+2026-12-15T14:59:51.664183Z 20959.332614 | [honestwd      1.752] SPAWN ctrl pid 405522 deadline 300 ms rate 100 Hz
+2026-12-15T14:59:51.664252Z 20959.332683 | [honestwd      1.754] SPAWN sensor pid 405525 deadline 500 ms rate 50 Hz
+2026-12-15T14:59:51.664318Z 20959.332749 | [honestwd      1.756] SPAWN comms pid 405526 deadline 1000 ms rate 10 Hz
+2026-12-15T14:59:51.664384Z 20959.332815 | [honestwd      1.758] REGISTER ctrl pid 405522
+2026-12-15T14:59:51.664447Z 20959.332878 | [honestwd      1.758] REGISTER sensor pid 405525
+2026-12-15T14:59:51.664508Z 20959.332939 | [honestwd      1.759] REGISTER comms pid 405526
+2026-12-15T14:59:51.664580Z 20959.333010 | [honestwd      1.796] HEALTHY ctrl (progress 1)
+2026-12-15T14:59:51.665110Z 20959.333539 | [honestwd      1.806] HEALTHY sensor (progress 1)
+2026-12-15T14:59:51.765441Z 20959.433867 | [honestwd      1.886] HEALTHY comms (progress 1)

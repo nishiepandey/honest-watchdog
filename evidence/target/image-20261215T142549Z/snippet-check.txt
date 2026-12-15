@@ -1,0 +1,3 @@
+output/build/post_startup.sh:9:# persistent /data partition. Without /data/hw/autostart.sh this does nothing.
+output/build/post_startup.sh:10:if [ -x /data/hw/autostart.sh ]; then
+output/build/post_startup.sh:11:    /data/hw/autostart.sh &

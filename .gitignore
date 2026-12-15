@@ -1,0 +1,17 @@
+/build/
+/out/
+*.o
+__pycache__/
+node_modules/
+# generated media and local run output
+/film/out/
+/film/score/*.wav
+/film/score/stems/
+/film/captures/*/browser/
+/film/captures/.hwdash.pid
+/film/narration/audition/
+# local tooling state
+/ops/builder.lock
+/ops/builder.tmp
+/ops/thermal.pid
+/ops/thermal.log
